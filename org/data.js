@@ -77,7 +77,7 @@ window.KONG = {
 
   zen: {
     total: 163, playlist: 'https://suno.com/s/YovJjYaOkGBR7bf8',
-    /* d: 일차 (0은 노래), t: 제목, id: Suno 곡 번호, s: 길이(초), a: 사이트에 올린 음원(없으면 Suno로 연결). 새 날은 끝에 한 줄씩 더하면 됩니다. */
+    /* d: 일차, t: 제목, id: Suno 곡 번호, s: 길이(초), a: 사이트에 올린 음원(없으면 Suno로 연결). 새 날은 끝에 한 줄씩 더하면 됩니다. */
     days: [
     { d: 1, t: '자리를 정하는 일', id: '06b87edc-eaa2-4f32-b37b-cb51145d9132', s: 127, a: 'assets/zen/01.mp3' },
     { d: 2, t: '몸을 풀고 앉기', id: 'fff1b7fa-fba4-4acd-982f-729335339843', s: 238, a: 'assets/zen/02.mp3' },
@@ -86,7 +86,6 @@ window.KONG = {
     { d: 5, t: '이 뭣꼬? 화두와의 첫 만남', id: 'ecca76c5-55ce-457c-8e4c-470803cec6ea', s: 300, a: 'assets/zen/05.mp3' },
     { d: 6, t: '이 뭣고', id: '5b2a1750-1a1e-4b18-91b8-d809d45e1cc7', s: 413, a: 'assets/zen/06.mp3' },
     { d: 7, t: '이 뭣꼬', id: '05d6b3e3-50d1-46f3-8992-77b28faaaaf1', s: 434, a: 'assets/zen/07.mp3' },
-    { d: 0, t: '道는 원래 내 안에 있었네', id: '053f1277-0519-4262-bc2e-138810a3479c', s: 410, a: 'assets/zen/song.mp3' },
     { d: 8, t: '자신과 차 한잔', id: 'b05a2172-796a-4c50-a6fb-8525e0808298', s: 470, a: 'assets/zen/08.mp3' },
     { d: 9, t: '이 뭣꼬', id: '67871da6-ed8c-40f9-a290-2a1658137822', s: 399, a: 'assets/zen/09.mp3' },
     { d: 10, t: '이 뭣꼬', id: '3d045b36-210a-455e-81bf-1a4973963c09', s: 455, a: 'assets/zen/10.mp3' },
