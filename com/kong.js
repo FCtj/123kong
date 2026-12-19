@@ -1,0 +1,429 @@
+/* 123KONG 공통 화면 코드. window.Kong.mount(root, {mode:'v1'|'com'|'org', links:{shop, org}}) */
+{
+const K = window.KONG, HAND = window.KONG_HAND || [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const won = n => n.toLocaleString('ko-KR') + '원';
+const ALL = [...HAND.map(h => ({ ...h, brand: 'LDWDC 수공예', ref: h.id, ask: true })), ...K.goods];
+const byId = Object.fromEntries(ALL.map(p => [p.id, p]));
+const CATN = { ...Object.fromEntries(K.cats.map(c => [c.id, c.name])), fav: '관심 상품' };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth = reduce ? 'auto' : 'smooth';
+
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('kong-fav') || '[]')); } catch (e) {}
+const saveFav = () => { try { localStorage.setItem('kong-fav', JSON.stringify([...favs])); } catch (e) {} };
+
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2f7d52"/><path d="M12.5 23.5c0-6.6 4.6-12 10.6-12 3.7 0 5.9 2.6 5.9 5.6 0 2.3-1.4 3.4-3.1 3.9-2 .6-3 2-3.1 4-.1 3.3-2.3 5.9-5.2 5.9-3 0-5.1-2.9-5.1-7.4z" fill="#ffffff"/><path d="M22.6 11.6c.4-2.6 2.3-4.4 5-4.6-.3 2.6-2.2 4.4-5 4.6z" fill="#a8dc8c"/></svg>';
+const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+
+const minPrice = p => p.opts ? Math.min(...p.opts.map(o => o[1])) : p.price;
+const priceHTML = p => {
+  if (p.wait) return '<div class="pr ask">브랜드 확인 중</div>';
+  if (p.ask) return '<div class="pr ask">가격 협의 중</div>';
+  return `<div class="pr">${won(minPrice(p))}${p.opts ? '부터' : ''}<span class="tag">임시</span></div>`;
+};
+const imgHTML = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.ko)}" loading="lazy">` : `<div class="noimg">${esc(p.ko)}<br><small>사진 준비 중</small></div>`;
+
+/* ---------- links ---------- */
+let MODE = 'v1', LINKS = {};
+const to = (view, label, cls = 'btn') => MODE === 'v1'
+  ? `<a class="${cls}" href="#${view}">${label}</a>`
+  : `<a class="${cls}" href="${esc(LINKS[view] || '#')}">${label}</a>`;
+
+/* ---------- header / footer ---------- */
+const ICO = {
+  ilto: '<path d="M12 4.5c1.9 2.4 1.9 6.1 0 8.5-1.9-2.4-1.9-6.1 0-8.5z"/><path d="M12 13c-.9-3.3-3.2-5.3-6.4-5.6.4 3.4 2.9 5.4 6.4 5.6z"/><path d="M12 13c.9-3.3 3.2-5.3 6.4-5.6-.4 3.4-2.9 5.4-6.4 5.6z"/><path d="M4 14.5c2.2 2.4 4.9 3.5 8 3.5s5.8-1.1 8-3.5"/><path d="M8.5 20.5h7"/>',
+  shop: '<path d="M4 9.5 5.6 4h12.8L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.2 11.6V20h13.6v-8.4"/><path d="M10 20v-4.8h4V20"/>',
+  org: '<path d="M13 10.6s-3.6-2.2-3.6-4.8a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.6-3.6 4.8-3.6 4.8z"/><path d="M2.5 13.5h3v7h-3z"/><path d="M5.5 14.5h2.8l3.7 1.4h2.6a1.4 1.4 0 0 1 0 2.8h-3.3"/><path d="M14.4 18.5l4.4-2.2a1.5 1.5 0 0 1 1.6 2.5L15.2 21H9.3l-3.8-1.3"/>'
+};
+const ic = v => `<svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${ICO[v]}</svg>`;
+const SITES = [['ilto', '일토선명상', '사자선원 · 본원'], ['shop', '123kong.com', '라오스 상점'], ['org', '123kong.org', '1·2·3 공심 후원']];
+function headHTML() {
+  const favBtn = `<button class="ico" id="favBtn" aria-label="관심 상품 보기">${HEART}<i id="favn" hidden></i></button>`;
+  const logo = (t, s, href) => `<a class="logo" href="${href}">${LOGO}<div><b>${t}</b><span>${s}</span></div></a>`;
+  let menu, tools;
+  if (MODE === 'v1') {
+    menu = SITES.map(s => `<a class="site" href="#${s[0]}" data-v="${s[0]}"><i class="ib">${ic(s[0])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join('');
+    tools = favBtn;
+    return `<div class="strip">기획 시안 · 침향·커피·망고 가격은 임시 가격입니다</div><header class="top"><div class="bar">${logo('123KONG', '123 Kindness in Action', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+  }
+  if (MODE === 'com') {
+    tools = `${favBtn}<a class="pill" href="${esc(LINKS.org)}"><span class="lg">123kong.org&nbsp;</span>후원 ↗</a>`;
+    return `<div class="strip">기획 시안 · 침향·커피·망고 가격은 임시 가격입니다</div><header class="top mall"><div class="bar">${logo('123kong.com', '라오스 상점', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
+  }
+  menu = [['about', '123KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
+  tools = `<a class="pill" href="${esc(LINKS.shop)}"><span class="lg">123kong.com&nbsp;</span>상점 ↗</a>`;
+  return `<div class="strip">기획 시안 · 후원 계좌는 개설 준비 중입니다</div><header class="top"><div class="bar">${logo('123kong.org', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+}
+const MALLMENU = [['c', '도자기'], ['p', '페이퍼'], ['s', '봉제·섬유'], ['g', '침향'], ['k', '커피'], ['m', '망고']];
+const searchHTML = () => `<label class="hsearch"><span hidden>상품 검색</span><input class="qin" type="search" placeholder="상품 검색 (예: 머그, 염주, 아파스)" autocomplete="off">${SEARCH}</label>`;
+const mallNavHTML = () => `<div class="mnav"><button class="allcat" id="allcat" aria-expanded="false" aria-controls="catpanel"><span class="burger" aria-hidden="true"></span>카테고리</button>
+  <nav class="menu" aria-label="상점 분류">${MALLMENU.map(c => `<button data-cat-go="${c[0]}">${c[1]}</button>`).join('')}<button data-go="brands">브랜드관</button><button data-go="best">베스트</button><button data-go="give">수익 환원</button></nav></div>
+  <div class="catpanel" id="catpanel" hidden><div class="in">${K.cats.map(c => `<button data-cat-go="${c.id}"><img src="${esc(c.img)}" alt="" loading="lazy">${esc(c.name)}</button>`).join('')}</div></div>`;
+const dockHTML = () => MODE === 'v1' ? `<nav class="dock" aria-label="사이트">${SITES.map(s => `<button data-v="${s[0]}">${ic(s[0])}${s[1]}<span>${s[2]}</span></button>`).join('')}</nav>` : '';
+const footHTML = () => `<footer><div class="in">
+  <div><b>123KONG · 123 Kindness in Action</b><p>운영 ${esc(K.org.name)} (${esc(K.org.kind)})</p><p>고유번호 ${esc(K.org.no)} · 대표 ${esc(K.org.ceo)}</p><p>${esc(K.org.addr)}</p></div>
+  <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', '123kong.com 라오스 상점', '')}</p><p>${to('org', '123kong.org 1·2·3 후원', '')}</p></div>
+  <div><b>1인 1환우 전달 협력처</b><p>${esc(K.fund.name)}</p><p>${esc(K.fund.bank)} ${esc(K.fund.acct)}</p><p>전화 ${esc(K.fund.tel)}</p></div>
+  <p class="fine">기획 시안입니다. 가격 옆 '임시' 표시는 단가 확정 전 값입니다. 수공예품 사진·정보: WWDA / LDWDC Catalogue. 자유 이용 사진: ${K.credits.map(c => esc(c[0] + ' — ' + c[1])).join(' / ')}.</p>
+</div></footer>`;
+
+/* ---------- views ---------- */
+const SLIDES = [
+  { img: 'assets/h/kuangsi.webp', kick: '라오스 청정 자연', k: '#ffffff', kc: '#23683f', h: '라오스 청정 자연이<br>키운 선물', p: '에메랄드빛 꽝시 폭포와 메콩강의 숲. 그 자연에서 자란 침향, 커피, 망고와 현지 장인의 손길을 한국으로 잇습니다.', go: 'c', btn: '수공예품 보기', cred: '꽝시 폭포 · 사진 Basile Morin, CC BY-SA 4.0' },
+  { collage: ['015', '051', '025', '055'], kick: 'LDWDC 수공예 76종', k: '#ffffff', kc: '#8b4a2f', h: '여성 장애인 장인의<br>손끝에서 온 그릇과 천', p: '라오스 여성 장애인 기술학교의 도자기, 업사이클링 페이퍼, 바나나섬유 제품입니다. 정당한 노무의 대가가 자립으로 이어집니다.', go: 'c', btn: '수공예품 보기' },
+  { img: 'assets/h/farm.webp', kick: '라오스 침향', h: '숲에서 기른<br>라오스 침향 한 줄기', p: '그린아그로 유기농 침향 농장부터 아파스 골드, 아가로얄, 아가그린까지 한곳에 모았습니다.', go: 'g', btn: '침향 보러 가기', cred: '그린아그로 침향 농장' },
+  { img: 'assets/h/bolaven.webp', kick: '볼라벤 고원', h: '해발 1,200m에서 온<br>커피와 망고', p: '라오스 볼라벤 고원의 원두와 생두, 현지 농가와 함께 만든 무첨가 건망고.', go: 'k', btn: '커피·망고 보기', cred: '사진 Wikimedia Commons, CC BY-SA 4.0' }
+];
+const NATURE = `<div class="nature">
+  <figure><img src="assets/h/kuangsi2.webp" alt="계단처럼 이어진 꽝시 폭포의 청록빛 물웅덩이" loading="lazy"><figcaption>꽝시 폭포<small>루앙프라방 · 사진 Basile Morin, CC BY-SA 4.0</small></figcaption></figure>
+  <figure><img src="assets/h/mekong.webp" alt="구름이 걸린 산과 메콩강, 루앙프라방 마을" loading="lazy"><figcaption>메콩강의 아침<small>푸시산에서 · 사진 Basile Morin, CC BY-SA 4.0</small></figcaption></figure>
+  <figure><img src="assets/h/pirogue.webp" alt="숲과 산을 끼고 흐르는 강 위의 나룻배" loading="lazy"><figcaption>남칸강과 메콩강<small>사진 Basile Morin, CC BY-SA 4.0</small></figcaption></figure>
+  <figure><img src="assets/h/namou.webp" alt="푸른 산이 비치는 남우강 위의 배" loading="lazy"><figcaption>남우강<small>퐁살리 · 사진 Christian Pirkl, CC BY-SA 4.0</small></figcaption></figure>
+  <figure><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이 남우강 굽이에 자리한 농키아우 마을" loading="lazy"><figcaption>농키아우<small>루앙프라방주 · 사진 Ekrem Canli, CC BY-SA 4.0</small></figcaption></figure>
+</div>`;
+function shopHTML() {
+  const counts = {}; ALL.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+  const slide = (s, i) => `<section class="banner" id="sl${i}" aria-roledescription="slide" aria-label="${i + 1} / ${SLIDES.length}">
+    ${s.collage ? `<div class="collage">${s.collage.map(r => `<img src="assets/p/${r}.webp" alt="">`).join('')}</div>` : `<img src="${s.img}" alt="">`}
+    <div class="in"><div class="txt"><span class="kick" style="${s.k ? `--k:${s.k};--kc:${s.kc}` : ''}">${s.kick}</span><h1>${s.h}</h1><p class="lead">${s.p}</p>
+    <div class="row"><button class="btn light" data-cat-go="${s.go}">${s.btn}</button>${to('org', '수익은 어디로 가나요', 'btn ghost')}</div></div></div>
+    ${s.cred ? `<span class="cred">${s.cred}</span>` : ''}</section>`;
+  const pick = ids => ids.map(i => byId[i]).filter(Boolean);
+  const BEST = { c: ['015', '051', '055', '025', '070'], g: ['G05', 'B01', 'G06', 'G01', 'G10'], k: ['K01', 'M01', 'K02', 'M02', 'G04'] };
+  const FAIRS = [
+    ['c', '자립 장인전', '여성 장애인 장인의\n수공예 76종', 'assets/p/015.webp', '#8b4a2f'],
+    ['g', '침향 기획전', '라오스 숲이 키운\n침향 모음', 'assets/g/oil.webp', '#2f6b4a'],
+    ['k', '볼라벤 고원전', '해발 1,200m의\n커피와 건망고', 'assets/a/coffee-roasted.webp', '#5e8f34'],
+    ['org', '수익 환원', '구매가 곧\n1·2·3 후원이 됩니다', 'assets/f/kids.webp', '#167a86']
+  ];
+  return `${MODE === 'v1' ? `<div class="subnav">${mallNavHTML()}<div class="srow">${searchHTML()}</div></div>` : ''}
+<div class="slider" aria-roledescription="carousel" aria-label="기획전">
+  <div class="slides" id="slides">${SLIDES.map(slide).join('')}</div>
+  <div class="sctl"><button class="arr" data-sl="-1" aria-label="이전">‹</button><span class="sno" id="sno">01 / ${String(SLIDES.length).padStart(2, '0')}</span><div class="dots">${SLIDES.map((_, i) => `<button data-dot="${i}" aria-label="${i + 1}번 배너" aria-current="${!i}"></button>`).join('')}</div><button class="arr" data-sl="1" aria-label="다음">›</button></div>
+</div>
+
+<section class="catband" aria-label="카테고리"><div class="cats" role="group" aria-label="분류">${K.cats.map(c => `<button data-c="${c.id}" data-scroll aria-pressed="false"><span class="c"><img src="${esc(c.img)}" alt="" loading="lazy"></span>${esc(c.name)}<small>${counts[c.id] || 0}개</small></button>`).join('')}</div></section>
+
+<section class="band tight"><div class="in">
+  <div class="sh"><h2>금주의 추천 상품</h2><button class="more-l" data-go="goods">상품 더 보기 →</button></div>
+  <div class="rail">${pick(['015', '051', 'B01', '055', 'G05', '025', 'K01', 'M01']).map(p => cardHTML(p)).join('')}</div>
+</div></section>
+
+<section class="band tight" style="padding-top:0"><div class="in"><div class="fairs">${FAIRS.map(f => `<button class="fair" style="--fc:${f[4]}" ${f[0] === 'org' ? 'data-org' : `data-cat-go="${f[0]}"`}><div><b>${f[1]}</b><span>${esc(f[2]).replace('\n', '<br>')}</span><em>view →</em></div><img src="${f[3]}" alt="" loading="lazy"></button>`).join('')}</div></div></section>
+
+<section class="band nat-band"><div class="in">
+  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>숲과 강이 지켜 온 땅에서 왔습니다</h2><p class="mut">메콩강과 남우강, 석회암 폭포가 흐르는 라오스의 숲. 123kong.com의 상품은 이 자연과 그 곁에 사는 이웃의 삶에서 나옵니다.</p></div></div>
+  ${NATURE}
+</div></section>
+
+<section class="band tight" id="best"><div class="in">
+  <div class="sh best-h"><h2>지금 제일 잘 나가는 상품</h2><div class="btabs" role="tablist" aria-label="베스트 분류">${[['c', '수공예'], ['g', '침향'], ['k', '커피·망고']].map((t, i) => `<button role="tab" data-best="${t[0]}" aria-selected="${!i}">${t[1]}</button>`).join('')}</div></div>
+  <div class="bestbox">${Object.entries(BEST).map(([k, ids], i) => `<div class="rank" data-bp="${k}" ${i ? 'hidden' : ''}>${pick(ids).map((p, n) => cardHTML(p, n + 1)).join('')}</div>`).join('')}</div>
+</div></section>
+
+<section class="band tight" id="brands"><div class="in">
+  <div class="sh"><div><h2>침향 브랜드관</h2><p class="mut">라오스 침향을 다루는 네 브랜드. 누르면 그 브랜드 상품만 보여 드립니다.</p></div></div>
+  <div class="brands">${K.brands.map(b => `<button class="brand" data-brand="${esc(b[0])}"><img src="${esc(b[2])}" alt="" loading="lazy"><div><b>${esc(b[0])}</b><span>${esc(b[1])} · ${ALL.filter(p => p.brand === b[0]).length}개</span></div></button>`).join('')}</div>
+</div></section>
+
+<section class="band pale" id="goods"><div class="in">
+  <div class="sh"><div><h2>상품</h2><p class="mut">라오스 여성 장애인 기술학교(LDWDC) 수공예품을 먼저 보여 드립니다. 분류를 누르면 그 분류만, 한 번 더 누르면 다시 모두 나옵니다.</p></div></div>
+  <div class="chips" role="group" aria-label="분류">${K.cats.map(c => `<button data-c="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}<button data-c="fav" aria-pressed="false">♥ 관심</button></div>
+  <div class="bar2"><p class="count" id="cnt" aria-live="polite"></p><label class="search">${SEARCH}<span hidden>상품 검색</span><input id="q" class="qin" type="search" placeholder="이 목록에서 검색" autocomplete="off"></label></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty"></p>
+  <p class="sm mut" style="margin-top:28px">수공예품은 공급 단가 협의 전이라 '가격 협의 중'으로 표시합니다. 사진·제품 정보 출처 WWDA (Women with Disability Association) / LDWDC Catalogue · Ref 001–076.</p>
+</div></section>
+
+<section class="banner"><img src="assets/h/farm.webp" alt="라오스 침향나무 농장" loading="lazy">
+  <div class="in"><div class="txt"><span class="kick" style="--k:#ffffff;--kc:#23683f">대한불교조계종 승소 브랜드 수록</span><h2 style="font-size:clamp(30px,4vw,48px);margin-bottom:16px">조계종의 선택을 받은<br>그린아그로 침향</h2>
+  <p class="lead">대한불교조계종이 골라 '승소' 브랜드에 넣은 침향입니다. A등급 침향을 유기농 농장에서 기르고, 국제 품질 기준에 맞춘 현지 공장과 자체 연구소에서 오일·선향·차로 만듭니다. 라오스에서 처음 세운 현대식 침향 공장입니다.</p></div></div></section>
+<section class="band" style="padding-top:20px"><div class="in">
+  <div class="story">
+    <figure><img src="assets/g/logs.webp" alt="수지가 밴 침향 원목 단면" loading="lazy"><figcaption>수지가 밴 원목</figcaption></figure>
+    <figure><img src="assets/g/factory.webp" alt="침향 오일 증류 설비" loading="lazy"><figcaption>오일 증류 공장</figcaption></figure>
+    <figure><img src="assets/g/lab.webp" alt="자체 연구소 추출 장비" loading="lazy"><figcaption>자체 연구소</figcaption></figure>
+    <figure><img src="assets/g/incense-box.webp" alt="침향 선향 선물 세트" loading="lazy"><figcaption>선향 선물 세트</figcaption></figure>
+  </div>
+  <p class="sm mut" style="margin-top:14px">Lao Agarwood Biotech Sole Co., Ltd (Green Agro) 소개 자료 기준. 침향(Aquilaria)은 CITES 부속서 II 수종이라 수입 허가 서류를 함께 갖춥니다.</p>
+</div></section>
+
+<section class="band fband" id="give"><div class="in">
+  <div class="sh"><div><h2>이 상점의 수익은 어디로 가나요?</h2><p>123kong.com에서 생긴 수익금과 기부 물품은 123kong.org의 세 가지 후원 현장에 쓰입니다.</p></div>${to('org', '후원 현장 자세히 보기', 'btn')}</div>
+  <div class="flow">${K.programs.map(p => `<div><b>${p.n} · ${esc(p.t)}</b><span class="mut">${esc(p.s)} · ${esc(p.where)}</span></div>`).join('')}</div>
+</div></section>`;
+}
+
+function orgHTML(withIlto) {
+  return `
+<section class="banner"><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이로 남우강이 흐르는 라오스 농키아우 마을">
+  <div class="in"><div class="txt"><span class="kick" style="--k:#93cc84;--kc:#10240d">123 Kindness in Action</span><h1>작은 콩 하나,<br>세상을 바꾸는 힘</h1>
+  <p class="lead">우리가 나누고자 하는 것은 단순한 물질이 아니라 스스로 살아갈 수 있는 기회와 인간으로서의 존엄, 그리고 함께 살아가는 세상입니다.</p>
+  <div class="row">${to('shop', '제품 구매로 돕기', 'btn light')}<button class="btn ghost" data-go="patient">1인 1환우 돕기</button></div></div></div>
+  <span class="cred">라오스 농키아우 · 사진 Ekrem Canli, CC BY-SA 4.0</span></section>
+
+<section class="band" id="about"><div class="in">
+  <h2 style="margin-bottom:22px">123KONG이 품은 네 가지 뜻</h2>
+  <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고, 그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다. 그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
+  <div class="kong">${K.kong.map(k => `<div><b>${k[0]}</b><span>${esc(k[1])}</span><span class="mut">${esc(k[2])}</span></div>`).join('')}</div>
+  <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 123KONG의 정신입니다.</p>
+</div></section>
+
+<section class="band nat-band"><div class="in">
+  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>우리가 함께 지키고 싶은 라오스</h2><p class="mut">숲과 강이 그대로 살아 있는 땅. 그 곁의 이웃이 자연을 해치지 않고도 스스로 살아가도록 돕습니다.</p></div></div>
+  ${NATURE}
+  <div class="strip3"><figure><img src="assets/h/school.webp" alt="라오스 학교 나무 심기 행사에 함께한 스님과 아이들" loading="lazy"><figcaption>라오스 학교 나무 심기 행사</figcaption></figure><figure><img src="assets/f/kids.webp" alt="현장의 아이들" loading="lazy"><figcaption>현장의 아이들</figcaption></figure><figure><img src="assets/f/forest.webp" alt="숲길" loading="lazy"><figcaption>숲길</figcaption></figure></div>
+</div></section>
+
+<section class="band pale" id="programs"><div class="in">
+  <div class="sh"><div><h2>1·2·3 후원 사업</h2><p>일회성 시혜가 아니라, 라오스 이웃이 정당한 노무의 대가로 자립하도록 돕습니다.</p></div></div>
+  <div class="progs">${K.programs.map(p => `<article class="prog"><div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="noimg">현장 사진 준비 중</div>'}<span class="n">${p.n}</span></div><div class="bd"><h3>${esc(p.t)} <span class="mut sm">${esc(p.s)}</span></h3><p>${esc(p.d)}</p><div class="row"><span class="st">${esc(p.st)}</span><span class="sm mut">${esc(p.where)}</span></div></div></article>`).join('')}</div>
+</div></section>
+
+<section class="band gband" id="return"><div class="in">
+  <div class="sh"><div><h2>상점 수익이 후원이 되는 길</h2><p class="mut">123kong.com의 수익금과 기부 물품이 1·2·3 현장으로 갑니다.</p></div>${to('shop', '123kong.com 상점 가기', 'btn light')}</div>
+  <div class="flow">
+    <div><b>① 123kong.com 구매</b><span class="mut">라오스 수공예품 · 침향 · 커피 · 망고</span></div>
+    <div><b>② 일토선명상 공식 계좌</b><span class="mut">수익금 · 후원금 · 기부 물품 취합</span></div>
+    <div><b>③ 1·2·3 후원 현장</b><span class="mut">기술학교 · 불발탄 재활 · 급식</span></div>
+  </div>
+</div></section>
+
+<section class="band pale" id="patient"><div class="in">
+  <div class="sh"><div><h2>라오스 백혈병·난치병 어린이<br>1인 1환우 지정 후원</h2><p>대한불교조계종 사회복지재단은 2011년 비엔티안 라오스 지부를 세운 뒤 라오스 국립아동병원과 함께 백혈병·소아암 어린이의 치료비와 환아·가족 쉼터를 지원해 왔습니다. 후원자가 "나는 이 아이를 돕고 싶다"고 정한 환우와 1:1로 이어집니다.</p></div></div>
+  <div class="slots">${[1, 2, 3, 4].map(n => `<div class="slot"><div class="av">${n}호</div><b>환우 ${n}호 · 결연 대기</b><span class="sm mut">사진·나이·치료 현황이 등록되면 후원자 한 분과 1:1로 이어집니다.</span><button data-pt="환우 ${n}호">이 아이 돕기</button></div>`).join('')}</div>
+  <div class="acct" id="acct">
+    <div>
+      <h3>일토선명상 공식 후원 계좌</h3>
+      <p class="sm mut" style="margin-top:6px">비영리 활동, 1·2·3 후원, 1인 1환우 후원금이 모이는 계좌입니다. 1인 1환우 후원금은 일토선명상이 모아 재단에 전달합니다.</p>
+      <p class="num">개설 준비 중</p>
+      <dl><dt>단체명</dt><dd>${esc(K.org.name)} (${esc(K.org.kind)})</dd><dt>고유번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>입금자명</dt><dd>1인 1환우 후원 시 '환우 번호·성함'</dd></dl>
+      <p class="sm" id="ptnote" role="status"></p>
+    </div>
+    <div>
+      <h3>전달 협력처</h3>
+      <p class="sm mut" style="margin-top:6px">1인 1환우 후원금은 일토선명상 계좌로 받은 뒤 일괄 전달합니다.</p>
+      <p class="num">${esc(K.fund.bank)} ${esc(K.fund.acct)}</p>
+      <dl><dt>예금주</dt><dd>${esc(K.fund.name)}</dd><dt>전화</dt><dd>${esc(K.fund.tel)}</dd></dl>
+      <div class="row"><button class="btn fill" id="cpAcct">계좌번호 복사</button><a class="btn" href="${esc(K.fund.url)}" target="_blank" rel="noopener">재단 홈페이지</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="field"><div class="in">
+  <div class="sh"><div><h2>현장 기록 · 스님과 아이들</h2><p class="mut">현장에서 이어 온 인연을 담은 사진입니다. 몇 초마다 한 칸씩 다른 사진으로 바뀝니다.</p></div></div>
+  <div class="gal" id="gal"></div>
+  <p class="sm mut" style="margin-top:12px">사진: 일토스님 페이스북 사진첩</p>
+</div></section>
+${withIlto ? iltoHTML(true) : ''}`;
+}
+
+function iltoHTML(asSection) {
+  return `
+<section class="banner" ${asSection ? 'id="ilto"' : ''}><img src="assets/h/jecheon-window.webp" alt="사자선원 창밖으로 보이는 제천의 산">
+  <div class="in"><div class="txt"><span class="kick" style="--k:#8b3a2b;--kc:#fff6f2">${asSection ? '운영 주체' : '본원 · 비영리 공심 단체'}</span>
+  ${asSection ? '<h2 style="font-size:clamp(30px,4.4vw,52px);margin-bottom:16px">일토선명상<br>제천 사자선원</h2>' : '<h1>일토선명상<br>제천 사자선원</h1>'}
+  <p class="lead">한국 충북 제천의 간화선·선명상 도량에서 시작해, 작은 콩 한 알(123KONG)의 마음으로 라오스 현지 이웃의 자립과 한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
+  ${asSection ? '' : `<div class="row">${to('shop', '123kong.com 상점 가기', 'btn light')}${to('org', '123kong.org 후원 보기', 'btn ghost')}</div>`}</div></div>
+  <span class="cred">제천 사자선원</span></section>
+${asSection ? '' : `<section class="band"><div class="in two">
+  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 자립할 수 있도록, 한국 온라인 판로(123kong.com)와 투명한 후원·교류(123kong.org)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
+  ${LOOP}</div></section>`}
+<section class="band ${asSection ? '' : 'pale'}"><div class="in">
+  <div class="facts">
+    <div><h3>단체 법적 지위</h3><dl><dt>지위</dt><dd>국세청 '법인으로 보는 단체'</dd><dt>고유번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>소재지</dt><dd>${esc(K.org.addr)}</dd></dl></div>
+    <div><h3>투명한 운영과 서약</h3><ul><li>모든 후원·교류 기금은 공식 계좌로 투명하게 관리합니다.</li><li>비영리 운영규정과 윤리강령을 지킵니다.</li><li>모든 현지 협력자는 한국어·영어·라오어 3개 국어 준수 서약서를 씁니다.</li><li>공금을 개인 용도로 쓰지 않습니다.</li></ul></div>
+  </div>
+  <div class="strip3">
+    <figure><img src="assets/h/jecheon-temple.webp" alt="사자선원 전경" loading="lazy"><figcaption>사자선원 전경</figcaption></figure>
+    <figure><img src="assets/h/jecheon-sunset.webp" alt="선원 뒤 산마루의 노을" loading="lazy"><figcaption>산마루의 노을</figcaption></figure>
+    <figure><img src="assets/f/monk.webp" alt="일토스님" loading="lazy"><figcaption>일토스님</figcaption></figure>
+  </div>
+</div></section>`;
+}
+
+const LOOP = `<svg class="loop" viewBox="0 0 520 370" role="img" aria-label="일토선명상이 운영·보증하고, 123kong.com 판매 수익이 123kong.org 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
+ <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+ <g stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#ah)"><path d="M214 134 Q170 165 157 210"/><path d="M184 288 Q260 312 336 288"/><path d="M364 212 Q352 165 306 136"/></g>
+ <g font-size="15" fill="currentColor" font-weight="600"><text x="166" y="158" text-anchor="end">운영·보증</text><text x="260" y="336" text-anchor="middle">판매 수익 · 기부 물품</text><text x="356" y="158">현장 기록 · 투명 보고</text><text x="260" y="218" text-anchor="middle" font-size="16" font-weight="800">123 Kindness</text><text x="260" y="238" text-anchor="middle" font-size="16" font-weight="800">in Action</text></g>
+ <circle cx="260" cy="80" r="66" fill="#8b3a2b"/><circle cx="110" cy="270" r="66" fill="#2f7d52"/><circle cx="410" cy="270" r="66" fill="#167a86"/>
+ <g text-anchor="middle" font-weight="800" font-size="20"><text x="260" y="78" fill="#fff">일토선명상</text><text x="110" y="268" fill="#fff">123kong.com</text><text x="410" y="268" fill="#fff">123kong.org</text></g>
+ <g text-anchor="middle" font-size="15"><text x="260" y="101" fill="#f6dfe2">운영 주체 · 신뢰</text><text x="110" y="291" fill="#def2e4">라오스 상점</text><text x="410" y="291" fill="#dcf3f5">1·2·3 후원</text></g>
+</svg>`;
+
+/* ---------- shop behaviour ---------- */
+let cat = 'all', query = '';
+const badge = p => p.cat === 'g' || p.cat === 'k' || p.cat === 'm' ? '<span class="bdg">수익 환원</span>' : '<span class="bdg r">장애인 자립</span>';
+function cardHTML(p, rank) {
+  return `<div class="card">${rank ? `<span class="rk">${rank}</span>` : ''}<button class="open" data-p="${esc(p.id)}"><div class="ph">${imgHTML(p)}</div><div class="br">${esc(p.ref ? 'Ref ' + p.ref : p.brand)}</div><div class="nm">${esc(p.ko)}</div>${priceHTML(p)}${badge(p)}</button><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="${esc(p.ko)} 관심">${HEART}</button></div>`;
+}
+function setQuery(v) { query = v; document.querySelectorAll('.qin').forEach(i => { if (i.value !== v) i.value = v; }); drawGrid(); }
+function drawGrid() {
+  const grid = document.getElementById('grid'); if (!grid) return;
+  const q = query.trim().toLowerCase();
+  const toks = q.split(/\s+/).filter(Boolean);
+  const list = ALL.filter(p => (cat === 'all' || (cat === 'fav' ? favs.has(p.id) : p.cat === cat)) && toks.every(t => [p.id, p.ko, p.en, p.brand, p.desc, CATN[p.cat]].join(' ').toLowerCase().includes(t)));
+  grid.innerHTML = list.map(p => cardHTML(p)).join('');
+  document.getElementById('cnt').innerHTML = (cat === 'all' ? '' : `<b>${esc(CATN[cat])}</b> `) + `${list.length}개` + (q ? ` · "${esc(q)}" 검색` : '');
+  const em = document.getElementById('empty');
+  em.textContent = cat === 'fav' && !q ? '아직 담은 관심 상품이 없습니다. 상품 사진 위 하트를 눌러 담아 보세요.' : "찾는 상품이 없습니다. 다른 검색어를 넣거나 고른 분류를 한 번 더 눌러 주세요.";
+  em.classList.toggle('show', !list.length);
+}
+function setCat(c) {
+  cat = c;
+  document.querySelectorAll('button[data-c][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
+  drawGrid();
+}
+const toGoods = () => document.getElementById('goods')?.scrollIntoView({ behavior: smooth });
+function favCount() { const el = document.getElementById('favn'); if (el) { el.textContent = favs.size; el.hidden = !favs.size; } }
+function toggleFav(id) {
+  favs.has(id) ? favs.delete(id) : favs.add(id); saveFav();
+  document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.setAttribute('aria-pressed', favs.has(id)));
+  favCount();
+  if (cat === 'fav') drawGrid();
+}
+
+function openProduct(id) {
+  const p = byId[id]; if (!p) return;
+  const d = document.getElementById('pd');
+  const basis = p.ask ? '공급 단가 협의가 끝나면 가격을 표시합니다.' : p.guess ? '단가표가 없어 임시로 넣은 가격입니다.' : p.cat === 'g' ? '그린아그로 단가표(USD)를 1달러 1,400원으로 환산한 임시 가격입니다.' : '시장가를 참고한 임시 가격입니다.';
+  d.querySelector('.pd').innerHTML = `
+   <div class="ph">${imgHTML(p)}</div>
+   <div class="bd">
+     <div class="mut sm">${esc(p.ref ? 'Ref ' + p.ref + ' · ' + CATN[p.cat] : p.brand + ' · ' + CATN[p.cat])}</div>
+     <h3>${esc(p.ko)}</h3><div class="mut">${esc(p.en)}</div>
+     <p>${esc(p.desc)}</p>
+     ${p.size ? `<div><span class="mut">크기·구성</span> ${esc(p.size)}</div>` : ''}
+     ${p.opts ? `<div class="opts" role="radiogroup" aria-label="옵션">${p.opts.map((o, i) => `<label><span><input type="radio" name="opt" value="${i}" ${i ? '' : 'checked'}>${esc(o[0])}</span><b>${won(o[1])}</b></label>`).join('')}</div>` : ''}
+     <div class="big" id="pdPrice">${p.ask ? '가격 협의 중' : won(p.opts ? p.opts[0][1] : p.price)}</div>
+     <div class="row"><button class="btn fill" id="ask">구매 문의 문구 복사</button><button class="btn" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" id="pdFav">${favs.has(p.id) ? '관심 상품' : '관심 담기'}</button></div>
+     <p class="note">${basis}</p>
+   </div>`;
+  d.dataset.id = id;
+  d.showModal();
+}
+function optLabel() {
+  const d = document.getElementById('pd'), p = byId[d.dataset.id];
+  const r = d.querySelector('input[name=opt]:checked');
+  return p.opts && r ? p.opts[+r.value] : null;
+}
+
+/* slider */
+let slTimer, slIdx = 0;
+function slideTo(i) {
+  const s = document.getElementById('slides'); if (!s) return;
+  slIdx = (i + SLIDES.length) % SLIDES.length;
+  s.scrollTo({ left: s.clientWidth * slIdx, behavior: smooth });
+}
+function startSlider() {
+  const s = document.getElementById('slides'); if (!s) return;
+  slIdx = 0;
+  const sync = () => {
+    const i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth)); slIdx = i;
+    document.querySelectorAll('.dots button').forEach(b => b.setAttribute('aria-current', +b.dataset.dot === i));
+    const no = document.getElementById('sno'); if (no) no.textContent = `${String(i + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+  };
+  s.addEventListener('scroll', () => { clearTimeout(s._t); s._t = setTimeout(sync, 80); }, { passive: true });
+  clearInterval(slTimer);
+  if (!reduce) slTimer = setInterval(() => { if (!document.getElementById('slides')) return clearInterval(slTimer); if (!document.hidden) slideTo(slIdx + 1); }, 6000);
+  s.addEventListener('pointerdown', () => clearInterval(slTimer), { once: true });
+}
+
+/* ---------- org behaviour ---------- */
+let galTimer;
+function startGallery() {
+  const g = document.getElementById('gal'); if (!g) return;
+  const P = K.photos, shown = P.slice(0, 8).map((_, i) => i);
+  const fig = i => `<figure><img src="assets/f/${esc(P[i][0])}.webp" alt="${esc(P[i][1])}" loading="lazy"><figcaption>${esc(P[i][1])}</figcaption></figure>`;
+  g.innerHTML = shown.map(fig).join('');
+  clearInterval(galTimer);
+  if (reduce) return;
+  galTimer = setInterval(() => {
+    if (!document.getElementById('gal')) return clearInterval(galTimer);
+    const hidden = P.map((_, i) => i).filter(i => !shown.includes(i));
+    const slot = Math.floor(Math.random() * shown.length), next = hidden[Math.floor(Math.random() * hidden.length)];
+    const f = g.children[slot], img = f.querySelector('img');
+    img.classList.add('fade');
+    setTimeout(() => { img.src = `assets/f/${P[next][0]}.webp`; img.alt = P[next][1]; f.querySelector('figcaption').textContent = P[next][1]; img.classList.remove('fade'); }, 600);
+    shown[slot] = next;
+  }, 3500);
+}
+
+function closePanels() { document.querySelectorAll('.catpanel').forEach(p => p.hidden = true); document.querySelectorAll('#allcat').forEach(b => b.setAttribute('aria-expanded', 'false')); }
+let toastT;
+function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+async function copy(text, ok) {
+  try { await navigator.clipboard.writeText(text); toast(ok); } catch (e) { toast('복사가 막혀 있습니다: ' + text); }
+}
+
+/* ---------- mount ---------- */
+window.Kong = {
+  mount(root, opt) {
+    MODE = opt.mode; LINKS = opt.links || {};
+    document.body.classList.add(MODE);
+    root.innerHTML = headHTML() + '<main id="main"></main>' + footHTML() + dockHTML() + '<dialog id="pd" aria-label="상품 상세"><button class="x" id="pdX" aria-label="닫기">×</button><div class="pd"></div></dialog><div class="toast" id="toast" role="status"></div>';
+    const main = document.getElementById('main');
+    const views = { ilto: () => iltoHTML(false), shop: shopHTML, org: () => orgHTML(MODE === 'org') };
+    let pendingFav = false;
+    const show = v => {
+      main.innerHTML = views[v]();
+      if (v === 'shop') { cat = 'all'; query = ''; document.querySelectorAll('.qin').forEach(i => i.value = ''); drawGrid(); startSlider(); if (pendingFav) { pendingFav = false; setCat('fav'); setTimeout(toGoods, 50); } }
+      if (v === 'org') startGallery();
+      document.querySelectorAll('[data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+    };
+    if (MODE === 'v1') {
+      const route = () => { const v = (location.hash || '#ilto').slice(1); show(views[v] ? v : 'ilto'); };
+      addEventListener('hashchange', () => { route(); if (!pendingFav) scrollTo(0, 0); });
+      route();
+    } else show(MODE === 'com' ? 'shop' : 'org');
+
+    root.addEventListener('click', e => {
+      const t = e.target.closest('button,a'); if (!t) return;
+      if (t.dataset.fav) { e.stopPropagation(); toggleFav(t.dataset.fav); if (t.id === 'pdFav') t.textContent = favs.has(t.dataset.fav) ? '관심 상품' : '관심 담기'; return; }
+      if (t.dataset.p) return openProduct(t.dataset.p);
+      if (t.dataset.c) { setCat(t.dataset.c === cat && !('scroll' in t.dataset) ? 'all' : t.dataset.c); if ('scroll' in t.dataset) toGoods(); return; }
+      if (t.dataset.best) { document.querySelectorAll('[data-best]').forEach(b => b.setAttribute('aria-selected', b === t)); document.querySelectorAll('[data-bp]').forEach(r => r.hidden = r.dataset.bp !== t.dataset.best); return; }
+      if ('org' in t.dataset && t.tagName === 'BUTTON') { if (MODE === 'v1') location.hash = 'org'; else location.href = LINKS.org; return; }
+      if (t.id === 'allcat') { const pn = t.closest('header,.subnav').querySelector('.catpanel'); pn.hidden = !pn.hidden; t.setAttribute('aria-expanded', !pn.hidden); return; }
+      if (t.dataset.v && t.tagName === 'BUTTON') { location.hash = t.dataset.v; return; }
+      if (t.id === 'favBtn') {
+        if (document.getElementById('grid')) { setCat('fav'); toGoods(); }
+        else { pendingFav = true; location.hash = 'shop'; }
+        return;
+      }
+      if (t.dataset.catGo) { closePanels(); query = ''; setQuery(''); setCat(t.dataset.catGo); toGoods(); return; }
+      if (t.dataset.brand) { setCat('g'); setQuery(t.dataset.brand); toGoods(); return; }
+      if (t.dataset.sl) { clearInterval(slTimer); return slideTo(slIdx + +t.dataset.sl); }
+      if (t.dataset.dot) { clearInterval(slTimer); return slideTo(+t.dataset.dot); }
+      if (t.dataset.go) { e.preventDefault(); document.getElementById(t.dataset.go)?.scrollIntoView({ behavior: smooth }); return; }
+      if (t.dataset.pt) {
+        document.getElementById('ptnote').textContent = `${t.dataset.pt} 지정 후원을 고르셨습니다. 공식 계좌가 열리면 입금자명에 '${t.dataset.pt}·성함'을 적어 주세요. 조계종 사회복지재단에 전달됩니다.`;
+        document.getElementById('acct').scrollIntoView({ behavior: smooth, block: 'center' }); return;
+      }
+      if (t.id === 'cpAcct') return copy(K.fund.acct, '계좌번호를 복사했습니다.');
+      if (t.id === 'pdX') return document.getElementById('pd').close();
+      if (t.id === 'ask') {
+        const p = byId[document.getElementById('pd').dataset.id], o = optLabel();
+        return copy(`[123kong.com 구매 문의] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.');
+      }
+    });
+    root.addEventListener('input', e => {
+      if (!e.target.classList.contains('qin')) return;
+      if (e.target.id !== 'q' && cat !== 'all') { cat = 'all'; document.querySelectorAll('button[data-c][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === 'all')); }
+      setQuery(e.target.value);
+    });
+    root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('qin') && e.target.id !== 'q') { e.preventDefault(); toGoods(); } });
+    root.addEventListener('change', e => {
+      if (e.target.name === 'opt') { const o = optLabel(); if (o) document.getElementById('pdPrice').textContent = won(o[1]); }
+    });
+    document.getElementById('pd').addEventListener('click', e => { if (e.target.id === 'pd') e.target.close(); });
+    addEventListener('keydown', e => { if (!document.getElementById('slides') || document.getElementById('pd').open) return; if (e.key === 'ArrowRight' && e.target === document.body) slideTo(slIdx + 1); if (e.key === 'ArrowLeft' && e.target === document.body) slideTo(slIdx - 1); });
+    favCount();
+    const hd = root.querySelector('header.top');
+    const setH = () => document.documentElement.style.setProperty('--hh', (getComputedStyle(hd).position === 'sticky' ? hd.offsetHeight : 0) + 'px');
+    setH(); if (window.ResizeObserver) new ResizeObserver(setH).observe(hd); addEventListener('resize', setH);
+  }
+};
+}
