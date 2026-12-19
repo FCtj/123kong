@@ -301,16 +301,31 @@ function zenHTML() {
     <p class="zc-copy">낭독 원고와 음원 ⓒ 일토 日土 · 제천 사자선원 · <a href="${esc(ZEN.playlist)}" target="_blank" rel="noopener">Suno 재생목록</a></p>
   </div></section>`;
 }
-function drawZen(scroll) {
+const zpara = s => s.split(/\n{2,}/).map(p => /^\[[^\]]+\]$/.test(p.trim()) ? `<p class="zc-tag">${esc(p.trim().slice(1, -1))}</p>` : (p.match(/^\[([^\]]+)\]\n/) ? `<p class="zc-tag">${esc(p.match(/^\[([^\]]+)\]/)[1])}</p><p>${esc(p.replace(/^\[[^\]]+\]\n/, '')).replace(/\n/g, '<br>')}</p>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)).join('');
+const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z';
+function drawZen(scroll, autoplay) {
   const z = ZEN.days[zsel]; if (!z) return;
+  const prev = document.getElementById('zaudio'); if (prev && !prev.paused) { autoplay = true; prev.pause(); }
+  const txt = (K.zenText || {})[z.d];
   const url = `https://suno.com/song/${encodeURIComponent(z.id)}`;
   const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
   document.getElementById('zplay').innerHTML = `<div class="zc-play">
   <p class="zc-day">${z.d ? `${z.d}일차` : '노래'} <span>· ${ZD.length} / ${ZEN.total}</span></p>
   <h1 class="zc-title">${esc(z.t)}</h1>
   <p class="zc-sub">일토스님 낭독 · ${fmt(z.s)}</p>
-  ${CAN_FRAME ? `<iframe class="zc-frame" src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : `<a class="zc-btn" href="${url}" target="_blank" rel="noopener" aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic('M8 5v14l11-7z')}</a>`}
-  <div class="zc-nav"><button data-zgo="-1"${zsel === 0 ? ' disabled' : ''}>이전 날</button>${z.d ? `<button class="zc-done" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '오늘의 명상을 마쳤습니다' : '명상을 마쳤어요'}</button>` : '<span></span>'}<button data-zgo="1"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>다음 날</button></div></div>`;
+  ${z.a ? `<button class="zc-btn" data-zplay aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic(PLAY)}</button><audio id="zaudio" src="${esc(z.a)}" preload="metadata"></audio><div class="zc-bar" id="zbar"><i id="zfill"></i></div><p class="zc-time"><span id="zcur">0:00</span> / ${fmt(z.s)}</p>` : CAN_FRAME ? `<iframe class="zc-frame" src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : `<a class="zc-btn" href="${url}" target="_blank" rel="noopener" aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic('M8 5v14l11-7z')}</a>`}
+  <div class="zc-nav"><button data-zgo="-1"${zsel === 0 ? ' disabled' : ''}>이전 날</button>${z.d ? `<button class="zc-done" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '오늘의 명상을 마쳤습니다' : '명상을 마쳤어요'}</button>` : '<span></span>'}<button data-zgo="1"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>다음 날</button></div>
+  ${txt ? `<details class="zc-script"><summary>${z.d ? '낭독 원고 함께 읽기' : '노랫말 보기'}</summary><div class="zc-text">${zpara(txt)}</div></details>` : ''}</div>`;
+  const au = document.getElementById('zaudio');
+  if (au) {
+    const b = document.querySelector('[data-zplay]'), fill = document.getElementById('zfill'), cur = document.getElementById('zcur');
+    const sync = () => { b.innerHTML = ic(au.paused ? PLAY : PAUSE); b.classList.toggle('on', !au.paused); b.setAttribute('aria-label', au.paused ? `${zlabel(z)} ${z.t} 듣기` : '잠시 멈춤'); };
+    au.addEventListener('play', sync); au.addEventListener('pause', sync);
+    au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); });
+    document.getElementById('zbar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (au.duration || z.s) * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); });
+    au.addEventListener('ended', () => { if (z.d) { zdone.add(z.d); saveZen(); } const n = ZEN.days.findIndex((x, k) => k > zsel && x.a); if (n > 0) { zsel = n; drawZen(false, true); } else drawZen(); });
+    if (autoplay) au.play().catch(() => {});
+  }
   document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span>${zlabel(x)}</span>${esc(x.t)}${x.d && zdone.has(x.d) ? ' <i>·</i>' : ''}</button></li>`).join('');
   const m = ZD.filter(x => zdone.has(x.d)).length;
   document.getElementById('zmine').textContent = m ? `· 함께한 날 ${m}일` : '';
@@ -462,6 +477,7 @@ window.Kong = {
       const t = e.target.closest('button,a'); if (!t) return;
       if (t.dataset.fav) { e.stopPropagation(); toggleFav(t.dataset.fav); if (t.id === 'pdFav') t.textContent = favs.has(t.dataset.fav) ? '관심 상품' : '관심 담기'; return; }
       if (t.dataset.p) return openProduct(t.dataset.p);
+      if ('zplay' in t.dataset) { const a = document.getElementById('zaudio'); if (a) a.paused ? a.play().catch(() => {}) : a.pause(); return; }
       if (t.dataset.zsel) { zsel = +t.dataset.zsel; return drawZen(true); }
       if (t.dataset.zgo) { zsel = Math.min(ZEN.days.length - 1, Math.max(0, zsel + +t.dataset.zgo)); return drawZen(); }
       if (t.dataset.zdone) { const n = +t.dataset.zdone; zdone.has(n) ? zdone.delete(n) : zdone.add(n); saveZen(); drawZen(); return; }

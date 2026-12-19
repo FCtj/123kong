@@ -625,6 +625,19 @@ button.zd:hover{background:var(--mar);color:#fff}
 @keyframes zring{0%,100%{transform:scale(.94);opacity:.2}50%{transform:scale(1.08);opacity:.7}}
 .zc-btn svg{width:34px;height:34px;fill:currentColor;margin-left:5px}
 .zc-btn:hover{background:rgba(251,245,239,.18);transform:scale(1.03)}
+.zc-btn.on::after{animation-duration:2.6s}
+.zc-bar{position:relative;width:min(100%,340px);height:18px;margin:-14px 0 6px;cursor:pointer}
+.zc-bar::before{content:"";position:absolute;left:0;right:0;top:8px;height:2px;border-radius:2px;background:rgba(251,245,239,.22)}
+.zc-bar i{position:absolute;left:0;top:8px;height:2px;width:0;border-radius:2px;background:#efd9cb;transition:width .25s linear}
+.zc-time{margin:0 0 26px;font-size:12px;letter-spacing:.08em;color:rgba(251,245,239,.6);font-variant-numeric:tabular-nums}
+.zc-script{margin-top:30px;width:100%}
+.zc-script summary{list-style:none;cursor:pointer;font-size:13px;color:rgba(251,245,239,.7);letter-spacing:.06em}
+.zc-script summary::-webkit-details-marker{display:none}
+.zc-script summary:hover{color:#fbf5ef}
+.zc-text{margin-top:16px;max-height:46vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(43,22,17,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;font-size:15.5px;line-height:1.95;color:rgba(251,245,239,.9)}
+.zc-text p{margin:0 0 1em}.zc-text p:last-child{margin:0}
+.zc-text .zc-tag{margin:1.4em 0 .3em;font-size:12px;letter-spacing:.14em;color:#efd9cb}
+.zc-text .zc-tag:first-child{margin-top:0}
 .zc-frame{width:100%;height:200px;border:0;border-radius:16px;margin:32px 0 28px;background:rgba(255,255,255,.06)}
 .zc-nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
 .zc-nav button{border:0;background:none;color:rgba(251,245,239,.7);font:inherit;font-size:14px;cursor:pointer;padding:8px 4px;transition:color .4s}
