@@ -793,10 +793,10 @@ button.zd:hover{background:var(--mar);color:#fff}
 .ptdlg{border:0;padding:0;border-radius:24px;width:min(560px,calc(100vw - 24px));max-height:calc(100svh - 24px);background:#fffdf9;color:#1f2a24;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .ptdlg::backdrop{background:rgba(20,26,22,.55);backdrop-filter:blur(4px)}
 .pd-in{position:relative;padding:22px 26px 26px}
-.pd-test{margin:-22px -26px 18px;padding:9px 16px;background:#fff1d6;color:#7a5410;font-size:13px;font-weight:700;text-align:center;border-radius:24px 24px 0 0}
-.pd-x{position:absolute;top:44px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:none;font-size:24px;cursor:pointer;color:#6b746e}
+.pd-test{margin:-22px -26px 18px;padding:9px 44px;background:#fff1d6;color:#7a5410;font-size:13px;font-weight:700;text-align:center;border-radius:24px 24px 0 0}
+.pd-x{position:absolute;top:0;right:4px;width:38px;height:38px;color:#7a5410!important;border:0;border-radius:50%;background:none;font-size:24px;cursor:pointer;color:#6b746e}
 .pd-steps{list-style:none;display:flex;gap:6px;margin:0 0 20px;padding:0;font-size:12px;color:#9aa39d}
-.pd-steps li{display:flex;align-items:center;gap:5px;flex:1}
+.pd-steps li{display:flex;align-items:center;gap:5px;flex:1;white-space:nowrap;min-width:0}
 .pd-steps i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-size:11px}
 .pd-steps li.on{color:#1f2a24;font-weight:700}.pd-steps li.on i{background:#1f2a24;color:#fff;border-color:#1f2a24}
 .pd-steps li.done{color:var(--grntx)}.pd-steps li.done i{background:var(--grntx);color:#fff;border-color:var(--grntx)}
@@ -862,3 +862,18 @@ footer .in{grid-template-columns:1.4fr 1fr}
 .langsw button[aria-pressed=true]{background:#1f2a24;color:#fff}
 :lang(lo) body{font-family:'Noto Sans Lao','Pretendard Variable',Pretendard,sans-serif}
 @media(max-width:700px){.langsw button{padding:5px 8px;font-size:12px}}
+
+/* 1인 1환우 · 좁은 화면 정리 */
+.pt-bd button{white-space:nowrap;padding:0 12px}
+@media (max-width:600px){
+  .pt-bd button{font-size:14px}
+  .ptdlg{width:calc(100vw - 20px)}
+  .pd-in{padding:20px 18px 20px}
+  .pd-test{margin:-20px -18px 16px;font-size:12px}
+  .pd-steps{gap:2px;font-size:11px}
+  .pd-steps li{flex-direction:column;gap:4px;text-align:center}
+  .pd-kid img{width:64px;height:64px}
+  .pd-act{flex-direction:column-reverse;gap:8px}
+  .pd-act .btn{width:100%;justify-content:center}
+}
+.pt-facts span{word-break:keep-all}

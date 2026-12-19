@@ -3,6 +3,10 @@
    라오어 번역은 초안이라 현지 원어민 검수가 필요합니다. */
 (() => {
 const T = {
+'결연 대기': ['Waiting for a sponsor', 'ລໍຖ້າຜູ້ອຸປະຖຳ'],
+'1인 1환우 · 결연 대기': ['One-to-one · waiting for a sponsor', 'ອຸປະຖຳ 1 ຕໍ່ 1 · ລໍຖ້າຜູ້ອຸປະຖຳ'],
+'이름과 이야기는 재단 확인 후 알려 드립니다': ['We will share the child\'s name and story once the foundation confirms them', 'ຊື່ ແລະ ເລື່ອງຂອງເດັກ ຈະແຈ້ງໃຫ້ຊາບ ຫຼັງມູນນິທິຢືນຢັນ'],
+'아이들의 사진은 재단이 보호자 동의를 받아 보내 온 것입니다. 이름과 이야기는 재단 확인을 거쳐 등록합니다.': ['These photos were provided by the foundation with the guardians\' consent. Names and stories will be added once the foundation confirms them.', 'ຮູບເຫຼົ່ານີ້ ມູນນິທິສົ່ງມາ ໂດຍໄດ້ຮັບການຍິນຍອມຈາກຜູ້ປົກຄອງ. ຊື່ ແລະ ເລື່ອງ ຈະເພີ່ມຫຼັງມູນນິທິຢືນຢັນ.'],
 '축구공을 늘 품에 안고 다니는 아이. 병원에서도 친구들에게 공 차는 법을 가르쳐 줍니다.': ['Always hugging a football. Even in hospital he teaches his friends how to kick.', 'ເດັກທີ່ກອດໝາກບານຕະຫຼອດ. ຢູ່ໂຮງໝໍກໍສອນໝູ່ເຕະບານ.'],
 '그림 그리기를 좋아해 병실 창문에 메콩강과 코끼리를 그려 붙였습니다.': ['She loves drawing and stuck pictures of the Mekong and elephants on the ward window.', 'ມັກແຕ້ມຮູບ ແລະ ຕິດຮູບແມ່ນ້ຳຂອງ ແລະ ຊ້າງໄວ້ທີ່ປ່ອງຢ້ຽມ.'],
 '동생을 아끼는 의젓한 누나. 치료가 끝나면 다시 학교에 가는 날을 손꼽아 기다립니다.': ['A grown-up big sister who cares for her siblings, counting the days until she can go back to school.', 'ເອື້ອຍທີ່ຮັກນ້ອງ. ນັບມື້ລໍຖ້າກັບໄປໂຮງຮຽນຫຼັງປິ່ນປົວແລ້ວ.'],
@@ -243,6 +247,8 @@ const R = [
   [/^(\d+)개$/, m => [`${m[1]} items`, `${m[1]} ລາຍການ`]],
   [/^상품 더 보기 \((\d+) \/ (\d+)\)$/, m => [`More products (${m[1]} / ${m[2]})`, `ສິນຄ້າເພີ່ມ (${m[1]} / ${m[2]})`]],
   [/^환우 (\d+)호 · 예시$/, m => [`Child no. ${m[1]} · example`, `ເດັກເລກ ${m[1]} · ຕົວຢ່າງ`]],
+  [/^환우 (\d+)호$/, m => [`Child no. ${m[1]}`, `ເດັກເລກ ${m[1]}`]],
+  [/^(.+)님, 환우 (\d+)호와 이어졌습니다$/, m => [`${m[1]}, you are now connected with child no. ${m[2]}`, `${m[1]}, ທ່ານໄດ້ເຊື່ອມກັບເດັກເລກ ${m[2]} ແລ້ວ`]],
   [/^(.+), (\d+)살$/, m => { const n = T[m[1]] ? T[m[1]] : [m[1], m[1]]; return [`${n[0]}, age ${m[2]}`, `${n[1]}, ອາຍຸ ${m[2]} ປີ`]; }],
   [/^꿈 · (.+)$/, m => { const n = T[m[1]] ? T[m[1]] : [m[1], m[1]]; return [`Dream · ${n[0]}`, `ຄວາມຝັນ · ${n[1]}`]; }],
   [/^일토스님 낭독 · (\d+:\d+)$/, m => [`Read by Venerable Ilto · ${m[1]}`, `ອ່ານໂດຍພະອິນໂຕ · ${m[1]}`]],

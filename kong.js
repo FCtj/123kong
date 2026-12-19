@@ -154,21 +154,11 @@ function shopHTML() {
 </div></section>`;
 }
 
-/* 1인 1환우 예시 카드: 사진(assets/k, AI 생성)과 이름·이야기는 모두 지어낸 예시입니다. 실제 환우 정보가 오면 이 목록을 바꿉니다. */
-const PTX = [
-  ['솜폰', 9, '축구공을 늘 품에 안고 다니는 아이. 병원에서도 친구들에게 공 차는 법을 가르쳐 줍니다.', '체육 선생님', '#2c1a10', '#e9dccb'],
-  ['녹', 6, '그림 그리기를 좋아해 병실 창문에 메콩강과 코끼리를 그려 붙였습니다.', '화가', '#1a1410', '#dfe6d8'],
-  ['캄라', 11, '동생을 아끼는 의젓한 누나. 치료가 끝나면 다시 학교에 가는 날을 손꼽아 기다립니다.', '간호사', '#20140c', '#e8d6cf'],
-  ['분미', 7, '노래를 부르면 병실이 환해지는 아이. 라오스 민요를 가장 좋아합니다.', '가수', '#2a1b12', '#dde3ea'],
-  ['씨부', 10, '수학 문제 푸는 시간을 가장 좋아합니다. 의사 선생님께 덧셈 퀴즈를 내곤 합니다.', '의사', '#18120c', '#ece2cf'],
-  ['라타', 5, '엄마 손을 꼭 잡고 잠드는 막내. 쉼터 마당의 닭들과 노는 것을 좋아합니다.', '동물 친구', '#2b1d14', '#e4ddea'],
-  ['퐁', 8, '스님께 배운 짧은 명상을 아침마다 혼자서도 해 봅니다.', '스님', '#16100a', '#dfe9e2'],
-  ['마니', 12, '영어 단어장을 늘 들고 다니는 아이. 한국어 인사말도 배우고 있습니다.', '통역사', '#241710', '#efe0d3']
-];
-const SKIN = ['#c98d62', '#b97d55', '#d29a6e', '#a96f4a', '#c48759', '#b5784f', '#cf9466', '#ad7350'];
-const SHIRT = ['#3f7d63', '#c46b4b', '#5a74a8', '#d1a23f', '#7d5aa0', '#3f8f9a', '#a8553f', '#5e8a3e'];
-const ptFace = (x, i) => { const k = SKIN[i % 8], c = SHIRT[i % 8], h = x[4], g = i % 2 === 1;
-  return `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M14 110c2-24 17-36 36-36s34 12 36 36z" fill="${c}"/><rect x="43" y="62" width="14" height="14" rx="5" fill="${k}"/><circle cx="50" cy="44" r="21" fill="${k}"/>${g ? `<path d="M27 46c-3-18 8-29 23-29s27 11 23 29c-2-9-9-15-23-15s-21 6-23 15z" fill="${h}"/><path d="M27 44c-2 10-1 20 3 26M73 44c2 10 1 20-3 26" stroke="${h}" stroke-width="6" stroke-linecap="round" fill="none"/>` : `<path d="M29 41c0-14 9-22 21-22s21 8 21 22c-5-7-12-9-21-9s-16 2-21 9z" fill="${h}"/>`}<circle cx="42" cy="46" r="2.2" fill="#2a1a10"/><circle cx="58" cy="46" r="2.2" fill="#2a1a10"/><path d="M43 54c4 4 10 4 14 0" stroke="#7a3d2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="37" cy="52" r="3.5" fill="#e88" opacity=".35"/><circle cx="63" cy="52" r="3.5" fill="#e88" opacity=".35"/></svg>`; };
+/* 1인 1환우 카드: 사진(assets/pt/1~11)은 재단이 보호자 동의를 받아 보내 온 실제 환우 사진입니다.
+   이름·나이·이야기는 재단이 확인해 주면 그대로 넣습니다. 지어내서 넣지 않습니다. 사진이 늘면 PTN만 바꿉니다. */
+const PTN = 11;
+const PTX = Array.from({ length: PTN }, (_, i) => i);
+const ptImg = i => `assets/pt/${i + 1}.webp`;
 /* ---------- 1인 1환우 결연 흐름 (테스트 모드) ----------
    실제 결제·입금·전송은 일어나지 않습니다. 결연 기록은 이 기기의 브라우저에만 저장됩니다. */
 const PT_KEY = 'kong-pt-test';
@@ -178,7 +168,7 @@ const ptTaken = i => !!ptLoad()[i];
 const PT_AMT = [30000, 50000, 100000];
 let ptState = null;
 function ptOpen(i) {
-  const x = PTX[i]; if (!x) return;
+  if (!(i >= 0 && i < PTN)) return;
   let dlg = document.getElementById('ptdlg');
   if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'ptdlg'; dlg.className = 'ptdlg'; dlg.setAttribute('aria-label', '1인 1환우 결연'); document.body.append(dlg);
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
@@ -188,16 +178,16 @@ function ptOpen(i) {
   ptDraw(); if (!dlg.open) dlg.showModal();
 }
 function ptDraw() {
-  const st = ptState, x = PTX[st.i], dlg = document.getElementById('ptdlg');
+  const st = ptState, dlg = document.getElementById('ptdlg');
   const steps = ['아이 확인', '후원 금액', '후원자 정보', '결연 완료'];
   const head = `<div class="pd-test">테스트 모드 · 실제 결제·입금은 일어나지 않습니다</div><button class="pd-x" data-ptclose aria-label="닫기">×</button>
   <ol class="pd-steps">${steps.map((t, k) => `<li class="${k + 1 === st.step ? 'on' : k + 1 < st.step ? 'done' : ''}"><i>${k + 1}</i>${t}</li>`).join('')}</ol>`;
-  const kid = `<div class="pd-kid"><img src="assets/k/${st.i + 1}.webp" alt=""><div><small>환우 ${st.i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><span>꿈 · ${esc(x[3])}</span></div></div>`;
+  const kid = `<div class="pd-kid"><img src="${ptImg(st.i)}" alt=""><div><small>1인 1환우 · 결연 대기</small><b>환우 ${st.i + 1}호</b><span>이름과 이야기는 재단 확인 후 알려 드립니다</span></div></div>`;
   let body = '';
-  if (st.step === 1) body = `${kid}<p class="pd-p">${esc(x[2])}</p><p class="pd-s">한 아이와 1:1로 이어져 치료가 끝날 때까지 매달 함께합니다. 후원금은 일토선명상이 모아 대한불교조계종 사회복지재단에 전달합니다.</p><div class="pd-act"><button class="btn" data-ptclose>다음에 할게요</button><button class="btn fill" data-ptstep="2">이 아이와 결연하기</button></div>`;
+  if (st.step === 1) body = `${kid}<p class="pd-s">한 아이와 1:1로 이어져 치료가 끝날 때까지 매달 함께합니다. 후원금은 일토선명상이 모아 대한불교조계종 사회복지재단에 전달합니다.</p><div class="pd-act"><button class="btn" data-ptclose>다음에 할게요</button><button class="btn fill" data-ptstep="2">이 아이와 결연하기</button></div>`;
   if (st.step === 2) body = `${kid}<p class="pd-q">매달 얼마를 함께할까요?</p><div class="pd-amts">${PT_AMT.map(a => `<button type="button" data-ptamt="${a}" aria-pressed="${st.amt === a}">${(a / 10000)}만 원<small>매달</small></button>`).join('')}</div><label class="pd-own">직접 입력 <input id="ptown" type="number" min="10000" step="10000" inputmode="numeric" placeholder="예: 20000" value="${PT_AMT.includes(st.amt) ? '' : st.amt}"> 원</label><div class="pd-act"><button class="btn" data-ptstep="1">이전</button><button class="btn fill" data-ptstep="3">다음</button></div>`;
-  if (st.step === 3) body = `<form class="pd-form"><p class="pd-q">후원자 정보</p><label>이름 <input id="ptname" required maxlength="20" value="${esc(st.name)}" placeholder="홍길동"></label><label>연락처 <input id="pttel" type="tel" maxlength="20" value="${esc(st.tel)}" placeholder="010-0000-0000 (선택)"></label><p class="pd-s">테스트 모드에서는 입력한 정보가 어디에도 보내지지 않고 이 기기의 브라우저에만 남습니다.</p><div class="pd-sum"><span>${esc(x[0])} · 환우 ${st.i + 1}호</span><b>매달 ${st.amt.toLocaleString('ko-KR')}원</b></div><div class="pd-act"><button type="button" class="btn" data-ptstep="2">이전</button><button class="btn fill" type="submit">결연 신청하기</button></div></form>`;
-  if (st.step === 4) body = `<div class="pd-done"><div class="pd-ok" aria-hidden="true">✓</div><p class="pd-q">${esc(st.name)}님, ${esc(x[0])}와 이어졌습니다</p>${kid}<dl class="pd-dl"><dt>후원 금액</dt><dd>매달 ${st.amt.toLocaleString('ko-KR')}원</dd><dt>입금자명</dt><dd>환우 ${st.i + 1}호·${esc(st.name)}</dd><dt>신청일</dt><dd>${esc(st.at)}</dd></dl><p class="pd-s">실제 운영에서는 여기서 공식 후원 계좌 안내와 첫 소식 안내가 이어집니다. 지금은 테스트라 입금 안내를 보여 드리지 않습니다.</p><div class="pd-act"><button class="btn" data-ptcancel>테스트 결연 취소</button><button class="btn fill" data-ptclose>확인</button></div></div>`;
+  if (st.step === 3) body = `<form class="pd-form"><p class="pd-q">후원자 정보</p><label>이름 <input id="ptname" required maxlength="20" value="${esc(st.name)}" placeholder="홍길동"></label><label>연락처 <input id="pttel" type="tel" maxlength="20" value="${esc(st.tel)}" placeholder="010-0000-0000 (선택)"></label><p class="pd-s">테스트 모드에서는 입력한 정보가 어디에도 보내지지 않고 이 기기의 브라우저에만 남습니다.</p><div class="pd-sum"><span>환우 ${st.i + 1}호</span><b>매달 ${st.amt.toLocaleString('ko-KR')}원</b></div><div class="pd-act"><button type="button" class="btn" data-ptstep="2">이전</button><button class="btn fill" type="submit">결연 신청하기</button></div></form>`;
+  if (st.step === 4) body = `<div class="pd-done"><div class="pd-ok" aria-hidden="true">✓</div><p class="pd-q">${esc(st.name)}님, 환우 ${st.i + 1}호와 이어졌습니다</p>${kid}<dl class="pd-dl"><dt>후원 금액</dt><dd>매달 ${st.amt.toLocaleString('ko-KR')}원</dd><dt>입금자명</dt><dd>환우 ${st.i + 1}호·${esc(st.name)}</dd><dt>신청일</dt><dd>${esc(st.at)}</dd></dl><p class="pd-s">실제 운영에서는 여기서 공식 후원 계좌 안내와 첫 소식 안내가 이어집니다. 지금은 테스트라 입금 안내를 보여 드리지 않습니다.</p><div class="pd-act"><button class="btn" data-ptcancel>테스트 결연 취소</button><button class="btn fill" data-ptclose>확인</button></div></div>`;
   dlg.innerHTML = `<div class="pd-in">${head}${body}</div>`;
   const f = dlg.querySelector('input'); if (f && st.step === 3) setTimeout(() => f.focus(), 30);
 }
@@ -257,8 +247,8 @@ function orgHTML(withIlto) {
     <div class="pt-facts"><div><b>2011</b><span>비엔티안 라오스 지부</span></div><div><b>1 : 1</b><span>후원자 한 분 · 환우 한 명</span></div><div><b>국립아동병원</b><span>치료비 · 가족 쉼터</span></div></div></div>
   </div>
 </div>
-<p class="pt-note">아래 카드는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 사진은 AI로 만든 이미지이고 이야기도 지어낸 것으로, 실제 환우가 아닙니다. 실제 사진과 이야기는 재단이 보호자 동의를 받은 뒤 등록합니다.</p>
-<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card${ptTaken(i) ? ' taken' : ''}" data-ptc="${i}"><div class="pt-ph" style="--bg:${x[5]}"><img src="assets/k/${i + 1}.webp" alt="${esc(x[0])}, ${x[1]}살 (AI로 만든 예시 사진)" loading="lazy" width="640" height="640"><span>AI 생성 예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button data-ptx="${i}"${dup ? ' tabindex="-1"' : ''}>${ptTaken(i) ? '결연 중 · 테스트' : '이 아이와 결연하기 · 테스트'}</button></div></article>`).join('')}</div>`).join('')}</div>
+<p class="pt-note">아이들의 사진은 재단이 보호자 동의를 받아 보내 온 것입니다. 이름과 이야기는 재단 확인을 거쳐 등록합니다.</p>
+<div class="pt-rail" aria-label="결연을 기다리는 아이들">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card${ptTaken(i) ? ' taken' : ''}" data-ptc="${i}"><div class="pt-ph"><img src="${ptImg(i)}" alt="환우 ${i + 1}호" loading="lazy" width="720" height="720"></div><div class="pt-bd"><small>결연 대기</small><b>환우 ${i + 1}호</b><button data-ptx="${i}"${dup ? ' tabindex="-1"' : ''}>${ptTaken(i) ? '결연 중 · 테스트' : '이 아이와 결연하기 · 테스트'}</button></div></article>`).join('')}</div>`).join('')}</div>
 <div class="in">
   <ol class="pt-flow" aria-label="결연 순서">
     <li><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><small>01</small><b>한 아이와 인연을 맺습니다</b><span>마음이 닿는 환우 한 명을 정합니다.</span></li>
