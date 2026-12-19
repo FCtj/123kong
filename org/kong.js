@@ -46,13 +46,13 @@ function headHTML() {
   if (MODE === 'v1') {
     menu = SITES.map(s => `<a class="site" href="#${s[0]}" data-v="${s[0]}"><i class="ib">${ic(s[0])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join('');
     tools = favBtn;
-    return `<header class="top"><div class="bar">${logo('KONG', 'Eat · Drink · Shop · Give', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+    return `<header class="top"><div class="bar">${logo('123KONG', 'Eat · Drink · Shop · Give', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
   }
   if (MODE === 'com') {
     tools = `${favBtn}<a class="pill" href="${esc(LINKS.org)}"><span class="lg">KONG FOUNDATION&nbsp;</span>후원 ↗</a>`;
     return `<header class="top mall"><div class="bar">${logo('KONG MARKET', '라오스 나눔마켓', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
   }
-  menu = [['about', 'KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
+  menu = [['about', '123KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
   tools = `<a class="pill" href="${esc(LINKS.shop)}"><span class="lg">KONG MARKET&nbsp;</span>상점 ↗</a>`;
   return `<header class="top"><div class="bar">${logo('KONG FOUNDATION', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
 }
@@ -63,10 +63,9 @@ const mallNavHTML = () => `<div class="mnav"><button class="allcat" id="allcat" 
   <div class="catpanel" id="catpanel" hidden><div class="in">${K.cats.map(c => `<button data-cat-go="${c.id}"><img src="${esc(c.img)}" alt="" loading="lazy">${esc(c.name)}</button>`).join('')}</div></div>`;
 const dockHTML = () => MODE === 'v1' ? `<nav class="dock" aria-label="사이트">${SITES.map(s => `<button data-v="${s[0]}">${ic(s[0])}${s[1]}<span>${s[2]}</span></button>`).join('')}</nav>` : '';
 const footHTML = () => `<footer><div class="in">
-  <div><b>KONG · Eat · Drink · Shop · Give</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
+  <div><b>123KONG · Eat · Drink · Shop · Give</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
   <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', 'KONG MARKET 라오스 상점', '')}</p><p>${to('org', 'KONG FOUNDATION 1·2·3 후원', '')}</p></div>
   <div><b>1인 1환우 전달 협력처</b><p>${esc(K.fund.name)}</p><p>${esc(K.fund.bank)} ${esc(K.fund.acct)}</p><p>전화 ${esc(K.fund.tel)}</p></div>
-  <p class="fine">수공예품 사진·정보: WWDA / LDWDC Catalogue. 자유 이용 사진: ${K.credits.map(c => esc(c[0] + ' — ' + c[1])).join(' / ')}.</p>
 </div></footer>`;
 
 /* ---------- views ---------- */
@@ -165,10 +164,10 @@ function orgHTML(withIlto) {
   <span class="cred">라오스 농키아우 · 사진 Ekrem Canli, CC BY-SA 4.0</span></section>
 
 <section class="band" id="about"><div class="in">
-  <h2 style="margin-bottom:22px">KONG이 품은 네 가지 뜻</h2>
+  <h2 style="margin-bottom:22px">123KONG이 품은 네 가지 뜻</h2>
   <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고, 그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다. 그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
   <div class="kong">${K.kong.map(k => `<div><b>${k[0]}</b><span>${esc(k[1])}</span><span class="mut">${esc(k[2])}</span></div>`).join('')}</div>
-  <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 KONG의 정신입니다.</p>
+  <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 123KONG의 정신입니다.</p>
 </div></section>
 
 <section class="band nat-band"><div class="in">
@@ -178,7 +177,7 @@ function orgHTML(withIlto) {
 </div></section>
 
 <section class="band pale" id="programs"><div class="in">
-  <div class="sh"><div><h2>1·2·3 후원 사업</h2><p>일회성 시혜가 아니라, 라오스 이웃이 정당한 노무의 대가로 자립하도록 돕습니다.</p></div></div>
+  <div class="sh"><div><h2>1·2·3 후원 사업</h2><p>한 번 베풀고 끝나는 도움이 아니라, 라오스 이웃이 정당한 노무의 대가로 자립하도록 돕습니다.</p></div></div>
   <div class="progs">${K.programs.map(p => `<article class="prog"><div class="ph">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="noimg">현장 사진 준비 중</div>'}<span class="n">${p.n}</span></div><div class="bd"><h3>${esc(p.t)} <span class="mut sm">${esc(p.s)}</span></h3><p>${esc(p.d)}</p><div class="row"><span class="st">${esc(p.st)}</span><span class="sm mut">${esc(p.where)}</span></div></div></article>`).join('')}</div>
 </div></section>
 
@@ -221,15 +220,16 @@ ${withIlto ? iltoHTML(true) : ''}`;
 }
 
 function iltoHTML(asSection) {
-  return `
+  return `${asSection ? '' : ztabs('ilto')}
 <section class="banner" ${asSection ? 'id="ilto"' : ''}><img src="assets/h/jecheon-window.webp" alt="사자선원 창밖으로 보이는 제천의 산">
   <div class="in"><div class="txt"><span class="kick" style="--k:#8b3a2b;--kc:#fff6f2">${asSection ? '운영 주체' : '본원 · 비영리 공심 단체'}</span>
   ${asSection ? '<h2 style="font-size:clamp(30px,4.4vw,52px);margin-bottom:16px">일토선명상<br>제천 사자선원</h2>' : '<h1>일토선명상<br>제천 사자선원</h1>'}
-  <p class="lead" style="max-width:40em">한국 충북 제천의 간화선·선명상 도량에서 시작해,<br>작은 콩 한 알(KONG)의 마음으로 라오스 현지 이웃의 자립과<br>한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
+  <p class="lead" style="max-width:40em">한국 충북 제천의 간화선·선명상 도량에서 시작해,<br>작은 콩 한 알(123KONG)의 마음으로<br>라오스 현지 이웃의 자립과<br>한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
   ${asSection ? '' : `<div class="row">${to('shop', 'KONG MARKET 상점 가기', 'btn light')}${to('org', 'KONG FOUNDATION 후원 보기', 'btn ghost')}</div>`}</div></div>
   <span class="cred">제천 사자선원</span></section>
-${asSection ? '' : `<section class="band"><div class="in two">
-  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 <span style="white-space:nowrap">자립할 수 있도록,</span><br>한국 온라인 판로(KONG MARKET)와 투명한 후원·교류(KONG FOUNDATION)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
+${asSection || MODE !== 'v1' ? '' : zteaserHTML()}
+${asSection ? '' : `<section class="band"><div class="in two two-l">
+  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead l2"><span>한 번 베풀고 끝나는 도움이 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 자립할 수 있도록,</span><br><span>한국 온라인 판로(KONG MARKET)와 투명한 후원·교류(KONG FOUNDATION)의 다리를 놓습니다.</span></p><span class="st">라오스 현지 협력 추진 중</span></div>
   ${LOOP}</div></section>`}
 <section class="band ${asSection ? '' : 'pale'}"><div class="in">
   <div class="facts">
@@ -241,6 +241,64 @@ ${asSection ? '' : `<section class="band"><div class="in two">
     <figure><img src="assets/h/jecheon-sunset.webp" alt="선원 뒤 산마루의 노을" loading="lazy"><figcaption>산마루의 노을</figcaption></figure>
   </div>
 </div></section>`;
+}
+
+
+/* ---------- 163일간의 일토禪 명상 ---------- */
+const ZEN = K.zen || { total: 163, days: [] };
+const ZD = ZEN.days.filter(z => z.d);
+const CAN_FRAME = !/claude/i.test(location.hostname);
+const fmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const zlabel = z => z.d ? `${z.d}일차` : '노래';
+let zdone = new Set();
+try { zdone = new Set(JSON.parse(localStorage.getItem('kong-zen') || '[]')); } catch (e) {}
+const saveZen = () => { try { localStorage.setItem('kong-zen', JSON.stringify([...zdone])); } catch (e) {} };
+let zsel = 0;
+const ztabs = v => MODE === 'v1' ? `<nav class="ztabs" aria-label="일토선명상"><a href="#ilto"${v === 'ilto' ? ' aria-current="page"' : ''}>사자선원 소개</a><a href="#zen"${v === 'zen' ? ' aria-current="page"' : ''}>163일간의 일토禪 명상</a></nav>` : '';
+const zdots = () => Array.from({ length: ZEN.total }, (_, i) => { const n = i + 1, z = ZD.find(x => x.d === n); return `<i class="${z ? (zdone.has(n) ? 'on' : 'pub') : ''}"></i>`; }).join('');
+const STEPS = [['자리를 정합니다', '매일 같은 시간, 같은 자리에 앉습니다. 방석 하나면 충분합니다.'], ['낭독을 따라 듣습니다', '스님의 목소리를 따라 몸을 풀고, 숨을 세고, 화두를 듭니다.'], ['하루 한 편을 이어 갑니다', '하루를 놓쳤다면 그다음 날부터 다시 이어 가면 됩니다.']];
+function zteaserHTML() {
+  const last = ZD[ZD.length - 1];
+  return `<section class="band zteaser"><div class="in two">
+  <div><span class="eyebrow">매일매일 함께하는 명상</span><h2>163일간의 일토禪 명상</h2><p class="lead">일토스님의 낭독을 들으며 하루 한 편, 각자의 자리에서 함께 앉습니다.${last ? ` 지금 ${last.d}일차까지 공개되었습니다.` : ''}</p><div class="row"><a class="btn light" href="#zen">명상 시작하기</a></div></div>
+  <div class="zdots" aria-hidden="true">${zdots()}</div></div></section>`;
+}
+function zenHTML() {
+  zsel = Math.max(0, ZEN.days.findIndex(z => z.d && !zdone.has(z.d)));
+  if (ZD.length && ZD.every(z => zdone.has(z.d))) zsel = ZEN.days.length - 1;
+  return `${ztabs('zen')}
+<section class="zhero"><div class="in two">
+  <div><span class="eyebrow">일토선명상 · 제천 사자선원</span><h1>163일간의<br>일토禪 명상</h1>
+  <p class="lead">매일매일 함께하는 명상. 일토스님이 하루 한 편씩 읽어 드리는 낭독을 들으며, 같은 하루를 각자의 자리에서 함께 앉습니다.</p>
+  <div class="zstat"><b>${ZD.length}</b><span>/ ${ZEN.total}일 공개</span></div><div class="zbar"><i style="width:${(ZD.length / ZEN.total * 100).toFixed(1)}%"></i></div>
+  <p class="sm" id="zmine" role="status"></p></div>
+  <div class="zplay" id="zplay"></div></div></section>
+<section class="band"><div class="in">
+  <div class="sh"><div><h2>163일 명상 달력</h2><p class="mut">공개된 날을 누르면 위 플레이어에서 바로 듣습니다. 다 들은 날은 초록으로 바뀝니다(이 기기에만 기록됩니다).</p></div><a class="btn" href="${esc(ZEN.playlist)}" target="_blank" rel="noopener">Suno 재생목록 ↗</a></div>
+  <div class="zcal" id="zcal"></div></div></section>
+<section class="band pale"><div class="in">
+  <h2 style="margin-bottom:20px">공개된 낭독</h2><ol class="zlist" id="zlist"></ol></div></section>
+<section class="band"><div class="in">
+  <div class="zsteps">${STEPS.map(s => `<div><h3>${s[0]}</h3><p class="mut">${s[1]}</p></div>`).join('')}</div>
+  <p class="zcopy sm mut">낭독 원고와 음원 ⓒ 일토 日土 · 제천 사자선원. 책 출간과 저작권 등록을 준비 중인 원고이므로 허락 없이 복제·배포할 수 없습니다. 음원은 Suno에서 재생됩니다.</p>
+</div></section>`;
+}
+function drawZen(scroll) {
+  const z = ZEN.days[zsel]; if (!z) return;
+  const url = `https://suno.com/song/${encodeURIComponent(z.id)}`;
+  const latest = ZD.length && z.d === ZD[ZD.length - 1].d;
+  document.getElementById('zplay').innerHTML = `<div class="zcard"><span class="st">${zlabel(z)}${latest ? ' · 가장 최근' : ''}</span><h2>${esc(z.t)}</h2><p class="mut">${fmt(z.s)} · 일토스님 낭독</p>
+  ${CAN_FRAME ? `<iframe src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : ''}
+  <div class="row"><a class="btn fill" href="${url}" target="_blank" rel="noopener">${CAN_FRAME ? 'Suno에서 열기' : '▶ Suno에서 듣기'} ↗</a>${z.d ? `<button class="btn" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '✓ 명상 마침' : '명상 마침 표시'}</button>` : ''}</div>
+  <div class="znav"><button data-zgo="-1"${zsel === 0 ? ' disabled' : ''}>← 이전</button><button data-zgo="1"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>다음 →</button></div></div>`;
+  document.getElementById('zcal').innerHTML = Array.from({ length: ZEN.total }, (_, i) => {
+    const n = i + 1, k = ZEN.days.findIndex(x => x.d === n), x = ZEN.days[k];
+    return x ? `<button class="zd${zdone.has(n) ? ' on' : ''}" data-zsel="${k}" title="${n}일차 · ${esc(x.t)}"${k === zsel ? ' aria-current="true"' : ''}>${n}</button>` : `<span class="zd" title="${n}일차 · 준비 중">${n}</span>`;
+  }).join('');
+  document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span class="zn">${zlabel(x)}</span><b>${esc(x.t)}</b><span class="mut">${fmt(x.s)}${x.d && zdone.has(x.d) ? ' <i>✓</i>' : ''}</span></button></li>`).join('');
+  const m = ZD.filter(x => zdone.has(x.d)).length;
+  document.getElementById('zmine').textContent = m ? `내가 함께한 날: ${m}일` : '';
+  if (scroll) document.getElementById('zplay').scrollIntoView({ behavior: smooth, block: 'center' });
 }
 
 const LOOP = `<svg class="loop" viewBox="-30 -12 580 392" overflow="visible" role="img" aria-label="일토선명상이 운영·보증하고, KONG MARKET 판매 수익이 KONG FOUNDATION 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
@@ -367,13 +425,15 @@ window.Kong = {
     document.body.classList.add(MODE);
     root.innerHTML = headHTML() + '<main id="main"></main>' + footHTML() + dockHTML() + '<dialog id="pd" aria-label="상품 상세"><button class="x" id="pdX" aria-label="닫기">×</button><div class="pd"></div></dialog><div class="toast" id="toast" role="status"></div>';
     const main = document.getElementById('main');
-    const views = { ilto: () => iltoHTML(false), shop: shopHTML, org: () => orgHTML(MODE === 'org') };
+    const views = { ilto: () => iltoHTML(false), zen: zenHTML, shop: shopHTML, org: () => orgHTML(MODE === 'org') };
     let pendingFav = false;
     const show = v => {
       main.innerHTML = views[v]();
       if (v === 'shop') { cat = 'all'; query = ''; document.querySelectorAll('.qin').forEach(i => i.value = ''); drawGrid(); startSlider(); if (pendingFav) { pendingFav = false; setCat('fav'); setTimeout(toGoods, 50); } }
       if (v === 'org') startGallery();
-      document.querySelectorAll('[data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+      if (v === 'zen') drawZen();
+      const cv = v === 'zen' ? 'ilto' : v;
+      document.querySelectorAll('[data-v]').forEach(b => b.dataset.v === cv ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
     };
     if (MODE === 'v1') {
       const route = () => { const v = (location.hash || '#ilto').slice(1); show(views[v] ? v : 'ilto'); };
@@ -385,6 +445,9 @@ window.Kong = {
       const t = e.target.closest('button,a'); if (!t) return;
       if (t.dataset.fav) { e.stopPropagation(); toggleFav(t.dataset.fav); if (t.id === 'pdFav') t.textContent = favs.has(t.dataset.fav) ? '관심 상품' : '관심 담기'; return; }
       if (t.dataset.p) return openProduct(t.dataset.p);
+      if (t.dataset.zsel) { zsel = +t.dataset.zsel; return drawZen(true); }
+      if (t.dataset.zgo) { zsel = Math.min(ZEN.days.length - 1, Math.max(0, zsel + +t.dataset.zgo)); return drawZen(); }
+      if (t.dataset.zdone) { const n = +t.dataset.zdone; zdone.has(n) ? zdone.delete(n) : zdone.add(n); saveZen(); drawZen(); return; }
       if (t.dataset.c) { setCat(t.dataset.c === cat && !('scroll' in t.dataset) ? 'all' : t.dataset.c); if ('scroll' in t.dataset) toGoods(); return; }
       if (t.dataset.best) { document.querySelectorAll('[data-best]').forEach(b => b.setAttribute('aria-selected', b === t)); document.querySelectorAll('[data-bp]').forEach(r => r.hidden = r.dataset.bp !== t.dataset.best); return; }
       if ('org' in t.dataset && t.tagName === 'BUTTON') { if (MODE === 'v1') location.hash = 'org'; else location.href = LINKS.org; return; }
