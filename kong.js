@@ -14,7 +14,7 @@ try { favs = new Set(JSON.parse(localStorage.getItem('kong-fav') || '[]')); } ca
 const saveFav = () => { try { localStorage.setItem('kong-fav', JSON.stringify([...favs])); } catch (e) {} };
 
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
-const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2f7d52"/><path d="M12.5 23.5c0-6.6 4.6-12 10.6-12 3.7 0 5.9 2.6 5.9 5.6 0 2.3-1.4 3.4-3.1 3.9-2 .6-3 2-3.1 4-.1 3.3-2.3 5.9-5.2 5.9-3 0-5.1-2.9-5.1-7.4z" fill="#ffffff"/><path d="M22.6 11.6c.4-2.6 2.3-4.4 5-4.6-.3 2.6-2.2 4.4-5 4.6z" fill="#a8dc8c"/></svg>';
+const LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2f7d52"/><defs><path id="kb" d="M-8.2 2.5c0-6.6 4.6-12 10.6-12 3.7 0 5.9 2.6 5.9 5.6 0 2.3-1.4 3.4-3.1 3.9-2 .6-3 2-3.1 4-.1 3.3-2.3 5.9-5.2 5.9-3 0-5.1-2.9-5.1-7.4z"/></defs><g fill="#fff"><use href="#kb" transform="translate(20.2 15.4) scale(.5)"/><use href="#kb" transform="translate(13.8 26.4) scale(.5)"/><use href="#kb" transform="translate(26.6 26.4) scale(.5)"/></g><path d="M22.4 9.6c.5-2.1 2.2-3.4 4.5-3.5-.4 2.2-2.2 3.5-4.5 3.5z" fill="#a8dc8c"/></svg>';
 const SEARCH = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
 
 const minPrice = p => p.opts ? Math.min(...p.opts.map(o => o[1])) : p.price;
