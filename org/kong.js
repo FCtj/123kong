@@ -259,15 +259,16 @@ const zdots = () => Array.from({ length: ZEN.total }, (_, i) => { const n = i + 
 const STEPS = [['자리를 정합니다', '매일 같은 시간, 같은 자리에 앉습니다. 방석 하나면 충분합니다.'], ['낭독을 따라 듣습니다', '스님의 목소리를 따라 몸을 풀고, 숨을 세고, 화두를 듭니다.'], ['하루 한 편을 이어 갑니다', '하루를 놓쳤다면 그다음 날부터 다시 이어 가면 됩니다.']];
 function zteaserHTML() {
   const last = ZD[ZD.length - 1];
-  return `<section class="band zteaser zphoto"><img class="zbg" src="assets/h/jecheon-sunset.webp" alt="사자선원 뒤 산마루의 새벽, 멀리 안아 있는 좌상" loading="lazy"><div class="in two">
-  <div><span class="eyebrow">매일매일 함께하는 명상</span><h2>163일간의 일토禪 명상</h2><p class="lead">일토스님의 낭독을 들으며 하루 한 편, 각자의 자리에서 함께 앉습니다.${last ? ` 지금 ${last.d}일차까지 공개되었습니다.` : ''}</p><div class="row"><a class="btn light" href="#zen">명상 시작하기</a></div></div>
-  <div class="zdots" aria-hidden="true">${zdots()}</div></div></section>`;
+  return `<section class="band zteaser zlite"><div class="in two">
+  <div><span class="eyebrow">매일매일 함께하는 명상</span><h2>163일간의 일토禪 명상</h2><p class="lead">일토스님의 낭독을 들으며 하루 한 편, 각자의 자리에서 함께 앉습니다.${last ? ` 지금 ${last.d}일차까지 공개되었습니다.` : ''}</p><div class="row"><a class="btn fill" href="#zen">명상 시작하기</a></div>
+  <div class="zprog"><b>${ZD.length}</b><span>/ ${ZEN.total}일 공개</span></div><div class="zdots" aria-hidden="true">${zdots()}</div></div>
+  <figure class="zpic"><img src="assets/h/jecheon-sunset.webp" alt="사자선원 뒤 산마루의 새벽, 멀리 앉아 있는 좌상" loading="lazy"><figcaption>사자선원 산마루의 새벽</figcaption></figure></div></section>`;
 }
 function zenHTML() {
   zsel = Math.max(0, ZEN.days.findIndex(z => z.d && !zdone.has(z.d)));
   if (ZD.length && ZD.every(z => zdone.has(z.d))) zsel = ZEN.days.length - 1;
   return `${ztabs('zen')}
-<section class="zhero zphoto"><img class="zbg" src="assets/h/jecheon-sunset.webp" alt="사자선원 뒤 산마루의 새벽, 멀리 안아 있는 좌상"><div class="in two">
+<section class="zhero zphoto"><img class="zbg" src="assets/h/jecheon-sunset.webp" alt="사자선원 뒤 산마루의 새벽, 멀리 앉아 있는 좌상"><div class="in two">
   <div><span class="eyebrow">일토선명상 · 제천 사자선원</span><h1>163일간의<br>일토禪 명상</h1>
   <p class="lead">매일매일 함께하는 명상. 일토스님이 하루 한 편씩 읽어 드리는 낭독을 들으며, 같은 하루를 각자의 자리에서 함께 앉습니다.</p>
   <div class="zstat"><b>${ZD.length}</b><span>/ ${ZEN.total}일 공개</span></div><div class="zbar"><i style="width:${(ZD.length / ZEN.total * 100).toFixed(1)}%"></i></div>
