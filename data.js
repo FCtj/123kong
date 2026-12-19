@@ -62,14 +62,14 @@ window.KONG = {
   /* 현장 기록 (일토스님 페이스북 사진첩에서 고름) */
   photos: [
     ['school', '라오스 학교 나무 심기 행사'], ['kids', '공양 전 합장하는 아이들'], ['novices1', '동자승 공양 시간'],
-    ['thatluang1', '비엔티안 탓루앙'], ['monk', '일토스님'], ['hut', '숲 속 수행처'], ['novices2', '줄지어 앉은 동자승'],
+    ['thatluang1', '비엔티안 탓루앙'], ['hut', '숲 속 수행처'], ['novices2', '줄지어 앉은 동자승'],
     ['buddha', '언덕 위 입불상'], ['forest', '숲 속 쉼터'], ['offering', '공양 올린 과일'], ['river', '현장 가는 길의 계곡'],
     ['novices3', '합장하는 동자승'], ['thatluang2', '탓루앙 앞 잔디'], ['hut-tree', '마을 집과 큰 나무'], ['rock', '숲 속 바위'], ['cows', '마을 풍경']
   ],
 
   programs: [
     { n: 1, t: '여성 장애인 기술학교', s: 'LDWDC', d: '직업 훈련과 수공예 제작으로 여성 장애인이 스스로 생계를 꾸리도록 판로와 수익 환원을 지원합니다.', st: '통합 협약 동의 회신 접수', where: '수공예품 76종', img: 'assets/p/051.webp' },
-    { n: 2, t: '불발탄 피해자 재활', s: 'COPE', d: '라오스 전쟁 불발탄(UXO) 피해자에게 의족·의수와 재활 치료를 지원하는 COPE 센터와 연대합니다.', st: '협력 MOU 제안 준비', where: '비엔티안' },
+    { n: 2, t: '불발탄 피해자 재활', s: 'COPE', d: '라오스 전쟁 불발탄(UXO) 피해자에게 의족·의수와 재활 치료를 지원하는 COPE 센터와 연대합니다.', st: 'MOU 진행 중', where: '비엔티안', img: 'assets/f/cope.webp' },
     { n: 3, t: '맹아학교 · 초등학교 급식', s: '급식 지원', d: '시각장애 학생들의 배움과 외곽 초등학교 아이들의 따뜻한 한 끼 급식을 돕습니다.', st: '현장 연계 확대', where: '라오스 전역', img: 'assets/f/novices1.webp' }
   ],
 
@@ -86,6 +86,7 @@ window.KONG = {
   ],
 
   credits: [
+    ['COPE 재활센터 사진', 'Jim Holmes for AusAID (Department of Foreign Affairs and Trade), CC BY 4.0, Wikimedia Commons'],
     ['볼라벤 고원 배너', 'Coffee plantations Bolaven Plateau 01, CC BY-SA 4.0, Wikimedia Commons'],
     ['꽝시 폭포·메콩강·남칸강 사진', 'Basile Morin, CC BY-SA 4.0, Wikimedia Commons'],
     ['농키아우 사진', 'Ekrem Canli, Nong Khiaw pano, CC BY-SA 4.0, Wikimedia Commons'],

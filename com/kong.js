@@ -21,7 +21,7 @@ const minPrice = p => p.opts ? Math.min(...p.opts.map(o => o[1])) : p.price;
 const priceHTML = p => {
   if (p.wait) return '<div class="pr ask">브랜드 확인 중</div>';
   if (p.ask) return '<div class="pr ask">가격 협의 중</div>';
-  return `<div class="pr">${won(minPrice(p))}${p.opts ? '부터' : ''}<span class="tag">임시</span></div>`;
+  return `<div class="pr">${won(minPrice(p))}${p.opts ? '부터' : ''}</div>`;
 };
 const imgHTML = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.ko)}" loading="lazy">` : `<div class="noimg">${esc(p.ko)}<br><small>사진 준비 중</small></div>`;
 
@@ -46,15 +46,15 @@ function headHTML() {
   if (MODE === 'v1') {
     menu = SITES.map(s => `<a class="site" href="#${s[0]}" data-v="${s[0]}"><i class="ib">${ic(s[0])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join('');
     tools = favBtn;
-    return `<div class="strip">기획 시안 · 침향·커피·망고 가격은 임시 가격입니다</div><header class="top"><div class="bar">${logo('123KONG', '123 Kindness in Action', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+    return `<header class="top"><div class="bar">${logo('123KONG', '123 Kindness in Action', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
   }
   if (MODE === 'com') {
     tools = `${favBtn}<a class="pill" href="${esc(LINKS.org)}"><span class="lg">123kong.org&nbsp;</span>후원 ↗</a>`;
-    return `<div class="strip">기획 시안 · 침향·커피·망고 가격은 임시 가격입니다</div><header class="top mall"><div class="bar">${logo('123kong.com', '라오스 상점', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
+    return `<header class="top mall"><div class="bar">${logo('123kong.com', '라오스 상점', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
   }
   menu = [['about', '123KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
   tools = `<a class="pill" href="${esc(LINKS.shop)}"><span class="lg">123kong.com&nbsp;</span>상점 ↗</a>`;
-  return `<div class="strip">기획 시안 · 후원 계좌는 개설 준비 중입니다</div><header class="top"><div class="bar">${logo('123kong.org', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+  return `<header class="top"><div class="bar">${logo('123kong.org', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
 }
 const MALLMENU = [['c', '도자기'], ['p', '페이퍼'], ['s', '봉제·섬유'], ['g', '침향'], ['k', '커피'], ['m', '망고']];
 const searchHTML = () => `<label class="hsearch"><span hidden>상품 검색</span><input class="qin" type="search" placeholder="상품 검색 (예: 머그, 염주, 아파스)" autocomplete="off">${SEARCH}</label>`;
@@ -63,10 +63,10 @@ const mallNavHTML = () => `<div class="mnav"><button class="allcat" id="allcat" 
   <div class="catpanel" id="catpanel" hidden><div class="in">${K.cats.map(c => `<button data-cat-go="${c.id}"><img src="${esc(c.img)}" alt="" loading="lazy">${esc(c.name)}</button>`).join('')}</div></div>`;
 const dockHTML = () => MODE === 'v1' ? `<nav class="dock" aria-label="사이트">${SITES.map(s => `<button data-v="${s[0]}">${ic(s[0])}${s[1]}<span>${s[2]}</span></button>`).join('')}</nav>` : '';
 const footHTML = () => `<footer><div class="in">
-  <div><b>123KONG · 123 Kindness in Action</b><p>운영 ${esc(K.org.name)} (${esc(K.org.kind)})</p><p>고유번호 ${esc(K.org.no)} · 대표 ${esc(K.org.ceo)}</p><p>${esc(K.org.addr)}</p></div>
+  <div><b>123KONG · 123 Kindness in Action</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
   <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', '123kong.com 라오스 상점', '')}</p><p>${to('org', '123kong.org 1·2·3 후원', '')}</p></div>
   <div><b>1인 1환우 전달 협력처</b><p>${esc(K.fund.name)}</p><p>${esc(K.fund.bank)} ${esc(K.fund.acct)}</p><p>전화 ${esc(K.fund.tel)}</p></div>
-  <p class="fine">기획 시안입니다. 가격 옆 '임시' 표시는 단가 확정 전 값입니다. 수공예품 사진·정보: WWDA / LDWDC Catalogue. 자유 이용 사진: ${K.credits.map(c => esc(c[0] + ' — ' + c[1])).join(' / ')}.</p>
+  <p class="fine">수공예품 사진·정보: WWDA / LDWDC Catalogue. 자유 이용 사진: ${K.credits.map(c => esc(c[0] + ' — ' + c[1])).join(' / ')}.</p>
 </div></footer>`;
 
 /* ---------- views ---------- */
@@ -111,7 +111,7 @@ function shopHTML() {
   <div class="rail">${pick(['015', '051', 'B01', '055', 'G05', '025', 'K01', 'M01']).map(p => cardHTML(p)).join('')}</div>
 </div></section>
 
-<section class="band tight" style="padding-top:0"><div class="in"><div class="fairs">${FAIRS.map(f => `<button class="fair" style="--fc:${f[4]}" ${f[0] === 'org' ? 'data-org' : `data-cat-go="${f[0]}"`}><div><b>${f[1]}</b><span>${esc(f[2]).replace('\n', '<br>')}</span><em>view →</em></div><img src="${f[3]}" alt="" loading="lazy"></button>`).join('')}</div></div></section>
+<section class="band tight" style="padding-top:0"><div class="in"><div class="sh"><h2>기획전</h2></div><div class="fairs">${FAIRS.map(f => `<button class="fair" style="--fc:${f[4]}" ${f[0] === 'org' ? 'data-org' : `data-cat-go="${f[0]}"`}><div><b>${f[1]}</b><span>${esc(f[2]).replace('\n', '<br>')}</span><em>view →</em></div><img src="${f[3]}" alt="" loading="lazy"></button>`).join('')}</div></div></section>
 
 <section class="band nat-band"><div class="in">
   <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>숲과 강이 지켜 온 땅에서 왔습니다</h2><p class="mut">메콩강과 남우강, 석회암 폭포가 흐르는 라오스의 숲. 123kong.com의 상품은 이 자연과 그 곁에 사는 이웃의 삶에서 나옵니다.</p></div></div>
@@ -129,12 +129,12 @@ function shopHTML() {
 </div></section>
 
 <section class="band pale" id="goods"><div class="in">
-  <div class="sh"><div><h2>상품</h2><p class="mut">라오스 여성 장애인 기술학교(LDWDC) 수공예품을 먼저 보여 드립니다. 분류를 누르면 그 분류만, 한 번 더 누르면 다시 모두 나옵니다.</p></div></div>
+  <div class="sh"><div><h2>상품</h2></div></div>
   <div class="chips" role="group" aria-label="분류">${K.cats.map(c => `<button data-c="${c.id}" aria-pressed="false">${esc(c.name)}</button>`).join('')}<button data-c="fav" aria-pressed="false">♥ 관심</button></div>
   <div class="bar2"><p class="count" id="cnt" aria-live="polite"></p><label class="search">${SEARCH}<span hidden>상품 검색</span><input id="q" class="qin" type="search" placeholder="이 목록에서 검색" autocomplete="off"></label></div>
   <div class="grid" id="grid"></div>
+  <div style="display:flex;justify-content:center;margin-top:36px"><button class="btn" id="moreBtn" hidden></button></div>
   <p class="empty" id="empty"></p>
-  <p class="sm mut" style="margin-top:28px">수공예품은 공급 단가 협의 전이라 '가격 협의 중'으로 표시합니다. 사진·제품 정보 출처 WWDA (Women with Disability Association) / LDWDC Catalogue · Ref 001–076.</p>
 </div></section>
 
 <section class="banner"><img src="assets/h/farm.webp" alt="라오스 침향나무 농장" loading="lazy">
@@ -152,7 +152,7 @@ function shopHTML() {
 
 <section class="band fband" id="give"><div class="in">
   <div class="sh"><div><h2>이 상점의 수익은 어디로 가나요?</h2><p>123kong.com에서 생긴 수익금과 기부 물품은 123kong.org의 세 가지 후원 현장에 쓰입니다.</p></div>${to('org', '후원 현장 자세히 보기', 'btn')}</div>
-  <div class="flow">${K.programs.map(p => `<div><b>${p.n} · ${esc(p.t)}</b><span class="mut">${esc(p.s)} · ${esc(p.where)}</span></div>`).join('')}</div>
+  <div class="flow">${K.programs.map(p => `<div class="fcard">${p.img ? `<div class="fph"><img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy"></div>` : ''}<b>${p.n} · ${esc(p.t)}</b><span class="mut">${esc(p.s)} · ${esc(p.where)}</span></div>`).join('')}</div>
 </div></section>`;
 }
 
@@ -199,7 +199,7 @@ function orgHTML(withIlto) {
       <h3>일토선명상 공식 후원 계좌</h3>
       <p class="sm mut" style="margin-top:6px">비영리 활동, 1·2·3 후원, 1인 1환우 후원금이 모이는 계좌입니다. 1인 1환우 후원금은 일토선명상이 모아 재단에 전달합니다.</p>
       <p class="num">개설 준비 중</p>
-      <dl><dt>단체명</dt><dd>${esc(K.org.name)} (${esc(K.org.kind)})</dd><dt>고유번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>입금자명</dt><dd>1인 1환우 후원 시 '환우 번호·성함'</dd></dl>
+      <dl><dt>법인</dt><dd>${esc(K.org.name)}</dd><dt>사업자번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>입금자명</dt><dd>1인 1환우 후원 시 '환우 번호·성함'</dd></dl>
       <p class="sm" id="ptnote" role="status"></p>
     </div>
     <div>
@@ -225,31 +225,30 @@ function iltoHTML(asSection) {
 <section class="banner" ${asSection ? 'id="ilto"' : ''}><img src="assets/h/jecheon-window.webp" alt="사자선원 창밖으로 보이는 제천의 산">
   <div class="in"><div class="txt"><span class="kick" style="--k:#8b3a2b;--kc:#fff6f2">${asSection ? '운영 주체' : '본원 · 비영리 공심 단체'}</span>
   ${asSection ? '<h2 style="font-size:clamp(30px,4.4vw,52px);margin-bottom:16px">일토선명상<br>제천 사자선원</h2>' : '<h1>일토선명상<br>제천 사자선원</h1>'}
-  <p class="lead">한국 충북 제천의 간화선·선명상 도량에서 시작해, 작은 콩 한 알(123KONG)의 마음으로 라오스 현지 이웃의 자립과 한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
+  <p class="lead" style="max-width:40em">한국 충북 제천의 간화선·선명상 도량에서 시작해,<br>작은 콩 한 알(123KONG)의 마음으로 라오스 현지 이웃의 자립과<br>한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
   ${asSection ? '' : `<div class="row">${to('shop', '123kong.com 상점 가기', 'btn light')}${to('org', '123kong.org 후원 보기', 'btn ghost')}</div>`}</div></div>
   <span class="cred">제천 사자선원</span></section>
 ${asSection ? '' : `<section class="band"><div class="in two">
-  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 자립할 수 있도록, 한국 온라인 판로(123kong.com)와 투명한 후원·교류(123kong.org)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
+  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 <span style="white-space:nowrap">자립할 수 있도록,</span><br>한국 온라인 판로(123kong.com)와 투명한 후원·교류(123kong.org)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
   ${LOOP}</div></section>`}
 <section class="band ${asSection ? '' : 'pale'}"><div class="in">
   <div class="facts">
-    <div><h3>단체 법적 지위</h3><dl><dt>지위</dt><dd>국세청 '법인으로 보는 단체'</dd><dt>고유번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>소재지</dt><dd>${esc(K.org.addr)}</dd></dl></div>
+    <div><h3>단체 법적 지위</h3><dl><dt>법인</dt><dd>${esc(K.org.name)}</dd><dt>사업자번호</dt><dd>${esc(K.org.no)}</dd><dt>대표</dt><dd>${esc(K.org.ceo)}</dd><dt>소재지</dt><dd>${esc(K.org.addr)}</dd></dl></div>
     <div><h3>투명한 운영과 서약</h3><ul><li>모든 후원·교류 기금은 공식 계좌로 투명하게 관리합니다.</li><li>비영리 운영규정과 윤리강령을 지킵니다.</li><li>모든 현지 협력자는 한국어·영어·라오어 3개 국어 준수 서약서를 씁니다.</li><li>공금을 개인 용도로 쓰지 않습니다.</li></ul></div>
   </div>
-  <div class="strip3">
+  <div class="strip3 full">
     <figure><img src="assets/h/jecheon-temple.webp" alt="사자선원 전경" loading="lazy"><figcaption>사자선원 전경</figcaption></figure>
     <figure><img src="assets/h/jecheon-sunset.webp" alt="선원 뒤 산마루의 노을" loading="lazy"><figcaption>산마루의 노을</figcaption></figure>
-    <figure><img src="assets/f/monk.webp" alt="일토스님" loading="lazy"><figcaption>일토스님</figcaption></figure>
   </div>
 </div></section>`;
 }
 
-const LOOP = `<svg class="loop" viewBox="0 0 520 370" role="img" aria-label="일토선명상이 운영·보증하고, 123kong.com 판매 수익이 123kong.org 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
+const LOOP = `<svg class="loop" viewBox="-30 -12 580 392" overflow="visible" role="img" aria-label="일토선명상이 운영·보증하고, 123kong.com 판매 수익이 123kong.org 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
  <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
  <g stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#ah)"><path d="M214 134 Q170 165 157 210"/><path d="M184 288 Q260 312 336 288"/><path d="M364 212 Q352 165 306 136"/></g>
  <g font-size="15" fill="currentColor" font-weight="600"><text x="166" y="158" text-anchor="end">운영·보증</text><text x="260" y="336" text-anchor="middle">판매 수익 · 기부 물품</text><text x="356" y="158">현장 기록 · 투명 보고</text><text x="260" y="218" text-anchor="middle" font-size="16" font-weight="800">123 Kindness</text><text x="260" y="238" text-anchor="middle" font-size="16" font-weight="800">in Action</text></g>
  <circle cx="260" cy="80" r="66" fill="#8b3a2b"/><circle cx="110" cy="270" r="66" fill="#2f7d52"/><circle cx="410" cy="270" r="66" fill="#167a86"/>
- <g text-anchor="middle" font-weight="800" font-size="20"><text x="260" y="78" fill="#fff">일토선명상</text><text x="110" y="268" fill="#fff">123kong.com</text><text x="410" y="268" fill="#fff">123kong.org</text></g>
+ <g text-anchor="middle" font-weight="800" font-size="17"><text x="260" y="78" fill="#fff">일토선명상</text><text x="110" y="268" fill="#fff">123kong.com</text><text x="410" y="268" fill="#fff">123kong.org</text></g>
  <g text-anchor="middle" font-size="15"><text x="260" y="101" fill="#f6dfe2">운영 주체 · 신뢰</text><text x="110" y="291" fill="#def2e4">라오스 상점</text><text x="410" y="291" fill="#dcf3f5">1·2·3 후원</text></g>
 </svg>`;
 
@@ -257,22 +256,25 @@ const LOOP = `<svg class="loop" viewBox="0 0 520 370" role="img" aria-label="일
 let cat = 'all', query = '';
 const badge = p => p.cat === 'g' || p.cat === 'k' || p.cat === 'm' ? '<span class="bdg">수익 환원</span>' : '<span class="bdg r">장애인 자립</span>';
 function cardHTML(p, rank) {
-  return `<div class="card">${rank ? `<span class="rk">${rank}</span>` : ''}<button class="open" data-p="${esc(p.id)}"><div class="ph">${imgHTML(p)}</div><div class="br">${esc(p.ref ? 'Ref ' + p.ref : p.brand)}</div><div class="nm">${esc(p.ko)}</div>${priceHTML(p)}${badge(p)}</button><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="${esc(p.ko)} 관심">${HEART}</button></div>`;
+  return `<div class="card">${rank ? `<span class="rk">${rank}</span>` : ''}<button class="open" data-p="${esc(p.id)}"><div class="ph">${imgHTML(p)}</div><div class="br">${esc(p.ref ? 'Ref ' + p.ref : p.brand)}</div><div class="nm">${esc(p.ko)}</div>${priceHTML(p)}<div class="meta"><span>♡ 찜 ${(p.likes || 0).toLocaleString('ko-KR')}</span><span>리뷰 ${(p.reviews || 0).toLocaleString('ko-KR')}</span></div>${badge(p)}</button><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="${esc(p.ko)} 관심">${HEART}</button></div>`;
 }
-function setQuery(v) { query = v; document.querySelectorAll('.qin').forEach(i => { if (i.value !== v) i.value = v; }); drawGrid(); }
+function setQuery(v) { query = v; shown = PAGE; document.querySelectorAll('.qin').forEach(i => { if (i.value !== v) i.value = v; }); drawGrid(); }
+const PAGE = 20; let shown = PAGE;
 function drawGrid() {
   const grid = document.getElementById('grid'); if (!grid) return;
   const q = query.trim().toLowerCase();
   const toks = q.split(/\s+/).filter(Boolean);
   const list = ALL.filter(p => (cat === 'all' || (cat === 'fav' ? favs.has(p.id) : p.cat === cat)) && toks.every(t => [p.id, p.ko, p.en, p.brand, p.desc, CATN[p.cat]].join(' ').toLowerCase().includes(t)));
-  grid.innerHTML = list.map(p => cardHTML(p)).join('');
+  grid.innerHTML = list.slice(0, shown).map(p => cardHTML(p)).join('');
+  const mb = document.getElementById('moreBtn');
+  if (mb) { mb.hidden = list.length <= shown; mb.textContent = `상품 더 보기 (${Math.min(shown, list.length)} / ${list.length})`; }
   document.getElementById('cnt').innerHTML = (cat === 'all' ? '' : `<b>${esc(CATN[cat])}</b> `) + `${list.length}개` + (q ? ` · "${esc(q)}" 검색` : '');
   const em = document.getElementById('empty');
   em.textContent = cat === 'fav' && !q ? '아직 담은 관심 상품이 없습니다. 상품 사진 위 하트를 눌러 담아 보세요.' : "찾는 상품이 없습니다. 다른 검색어를 넣거나 고른 분류를 한 번 더 눌러 주세요.";
   em.classList.toggle('show', !list.length);
 }
 function setCat(c) {
-  cat = c;
+  cat = c; shown = PAGE;
   document.querySelectorAll('button[data-c][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c));
   drawGrid();
 }
@@ -288,7 +290,7 @@ function toggleFav(id) {
 function openProduct(id) {
   const p = byId[id]; if (!p) return;
   const d = document.getElementById('pd');
-  const basis = p.ask ? '공급 단가 협의가 끝나면 가격을 표시합니다.' : p.guess ? '단가표가 없어 임시로 넣은 가격입니다.' : p.cat === 'g' ? '그린아그로 단가표(USD)를 1달러 1,400원으로 환산한 임시 가격입니다.' : '시장가를 참고한 임시 가격입니다.';
+  const basis = p.ask ? '공급 단가 협의가 끝나면 가격을 표시합니다.' : '';
   d.querySelector('.pd').innerHTML = `
    <div class="ph">${imgHTML(p)}</div>
    <div class="bd">
@@ -403,6 +405,7 @@ window.Kong = {
         document.getElementById('acct').scrollIntoView({ behavior: smooth, block: 'center' }); return;
       }
       if (t.id === 'cpAcct') return copy(K.fund.acct, '계좌번호를 복사했습니다.');
+      if (t.id === 'moreBtn') { shown += PAGE; drawGrid(); return; }
       if (t.id === 'pdX') return document.getElementById('pd').close();
       if (t.id === 'ask') {
         const p = byId[document.getElementById('pd').dataset.id], o = optLabel();

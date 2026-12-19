@@ -13,6 +13,19 @@
 <script src="data.js"></script>
 <script src="data-hand.js"></script>
 <script src="kong.js"></script>
+<script>document.documentElement.classList.add('js-reveal');</script>
 <script>{ Kong.mount(document.getElementById('app'), { mode: 'v1' }); }</script>
+<script>{
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('seen'); }), { threshold: .35 }) : null;
+  const watch = () => document.querySelectorAll('.banner:not([data-w])').forEach(b => { b.dataset.w = 1; io ? io.observe(b) : b.classList.add('seen'); });
+  watch(); new MutationObserver(watch).observe(document.getElementById('app'), { childList: true, subtree: true });
+  document.addEventListener('pointermove', e => {
+    const b = e.target.closest && e.target.closest('.banner'); if (!b) return;
+    const r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    b.style.setProperty('--px', ((.5 - x) * 28).toFixed(1) + 'px'); b.style.setProperty('--py', ((.5 - y) * 18).toFixed(1) + 'px');
+    b.style.setProperty('--lx', (x * 100).toFixed(1) + '%'); b.style.setProperty('--ly', (y * 100).toFixed(1) + '%');
+  });
+}</script>
+<script>{ document.addEventListener('pointermove', e => { const f = e.target.closest && e.target.closest('.fair'); if (!f) return; const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); }</script>
 </body>
 </html>
