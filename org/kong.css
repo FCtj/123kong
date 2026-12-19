@@ -452,11 +452,11 @@ main>section.band>.in{width:100%}
 .zlite .zdots{max-width:520px}
 .zlite .zdots{gap:7px}
 .zlite .zdots i{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(125,31,44,.22)}
-.zlite .zdots i.pub{background:radial-gradient(circle at 35% 30%,#ffc46b,#f08a1c 60%,#c4560c);box-shadow:0 2px 8px rgba(240,138,28,.55)}
-.zlite .zdots i.on{background:radial-gradient(circle at 35% 30%,#b9f09a,#3fa45b 65%);box-shadow:0 2px 8px rgba(63,164,91,.5)}
+.zlite .zdots i.pub{background:#e9a23b;box-shadow:none}
+.zlite .zdots i.on{background:#3fa45b;box-shadow:none}
 .zlite .zdots i.pub:nth-last-child(1 of .pub){animation:zpulse 1.8s ease-in-out infinite}
-@keyframes zpulse{50%{transform:scale(1.35);box-shadow:0 0 0 6px rgba(240,138,28,.18),0 2px 10px rgba(240,138,28,.6)}}
-.zlite .zprog b{background:linear-gradient(135deg,#f08a1c,#c4560c);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes zpulse{50%{transform:scale(1.3);box-shadow:0 0 0 5px rgba(233,162,59,.22)}}
+.zlite .zprog b{color:#c97d17}
 .zkey{display:flex;gap:16px;margin-top:12px;font-size:13px;color:#7a625a}.zkey i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 /* one-photo split for the 사자선원 facts */
 .fsplit{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
@@ -479,10 +479,10 @@ main>section.band>.in{width:100%}
 .zcalh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,.7)}
 .zcalh b{color:#fff;font-size:14px}
 .zcalh i{display:inline-block;width:9px;height:9px;border-radius:3px;margin:0 4px 0 10px;vertical-align:0}
-.zcalh .k1{background:#f08a1c}.zcalh .k2{background:#3fa45b}.zcalh .k3{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.zcalh .k1{background:#e9a23b}.zcalh .k2{background:#3fa45b}.zcalh .k3{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .zone .zcal{grid-template-columns:repeat(auto-fill,minmax(25px,1fr));gap:4px}
 .zone .zd{border-radius:6px;font-size:10px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.3);background:none}
-.zone button.zd{background:linear-gradient(160deg,#ffc46b,#f08a1c);border-color:transparent;color:#2a1305}
+.zone button.zd{background:#e9a23b;border-color:transparent;color:#2a1305}
 .zone button.zd:hover{background:#fff;color:#2a1305}
 .zone .zd.on{background:#3fa45b;color:#fff}
 .zone .zd[aria-current]{outline:2px solid #fff;outline-offset:1px}
@@ -499,7 +499,7 @@ main>section.band>.in{width:100%}
 .zone .zlist{grid-template-columns:minmax(0,1fr);gap:2px}
 .zone .zlist button{min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:none;color:#fff;gap:12px}
 .zone .zlist button:hover{background:rgba(255,255,255,.08)}
-.zone .zlist button[aria-current]{background:rgba(240,138,28,.28)}
+.zone .zlist button[aria-current]{background:rgba(233,162,59,.26)}
 .zone .zlist .zn{font-size:12px;color:#ffc98a}
 .zone .zlist .mut{color:rgba(255,255,255,.55)}
 .zone .zlist i{color:#b9f09a}
@@ -514,7 +514,7 @@ main>section.band>.in{width:100%}
 .zplayer h2{margin:6px 0 4px;color:#fff;font-size:clamp(24px,2.4vw,32px)}
 .zplayer .zk2{font-size:13px;color:rgba(255,255,255,.6)}
 .zwave{display:flex;align-items:center;gap:3px;height:64px;margin:26px 0 8px}
-.zwave i{flex:1;border-radius:3px;background:linear-gradient(180deg,#ffd08a,#f08a1c);opacity:.85;transform-origin:center;animation:zbar 2.4s var(--d) ease-in-out infinite}
+.zwave i{flex:1;border-radius:3px;background:#e9a23b;opacity:.85;transform-origin:center;animation:zbar 2.4s var(--d) ease-in-out infinite}
 @keyframes zbar{50%{transform:scaleY(.55);opacity:.55}}
 .ztime{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
 .zplayer iframe{background:rgba(255,255,255,.08);margin-top:20px}
@@ -522,7 +522,7 @@ main>section.band>.in{width:100%}
 .zctl svg{width:24px;height:24px;fill:currentColor}
 .zi{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
 .zi:hover{background:rgba(255,255,255,.2)}.zi:disabled{opacity:.3;cursor:default}
-.zgo{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:#2a1305;background:radial-gradient(circle at 35% 30%,#ffd593,#f08a1c 70%);box-shadow:0 12px 30px rgba(240,138,28,.5),0 0 0 8px rgba(240,138,28,.16);transition:transform .25s}
+.zgo{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;color:#2a1305;background:#e9a23b;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 8px rgba(233,162,59,.18);transition:transform .25s}
 .zgo svg{width:34px;height:34px;margin-left:4px}
 .zgo:hover{transform:scale(1.07)}
 .zfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;color:rgba(255,255,255,.6)}
@@ -563,3 +563,27 @@ button.zd:hover{background:var(--mar);color:#fff}
 .zdots{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:6px}
 .zdots i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.13)}
 .zdots i.pub{background:#f0b9a5}.zdots i.on{background:#a8dc8c}
+
+/* ---------- 일토선명상·명상: one warm palette (brick #8b3a2b, clay #c9876f, sand #efd9cb, deep #4a1f16, cream #fbf5ef) ---------- */
+#app[data-view=ilto],#app[data-view=zen]{--panel:#f6ece4;--rule:#ecdcd2;--mint:#f6ece4;--card:#fffaf6}
+#app[data-view=ilto] .pale,#app[data-view=zen] .pale{background:#f6ece4}
+#app[data-view=ilto] footer,#app[data-view=zen] footer{background:#2b1611;color:#e6d3c9}
+#app[data-view=ilto] footer a,#app[data-view=zen] footer a{color:#e6d3c9}
+#app[data-view=ilto] footer .fine,#app[data-view=zen] footer .fine{border-color:#4a2a21;color:#b99c8f}
+.zstat b,.zone #zmine{color:#efd9cb}
+.zbar i{background:#efd9cb}
+.zdots i.pub{background:#c9876f}.zdots i.on{background:#8b3a2b}
+.zlite .zdots i{box-shadow:inset 0 0 0 1.5px rgba(139,58,43,.25)}
+.zlite .zdots i.pub{background:#c9876f}
+.zlite .zdots i.on{background:#8b3a2b}
+@keyframes zpulse{50%{transform:scale(1.3);box-shadow:0 0 0 5px rgba(201,135,111,.25)}}
+.zlite .zprog b{color:#8b3a2b}
+.zcalh .k1{background:#efd9cb}.zcalh .k2{background:#8b3a2b;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.zone button.zd{background:#efd9cb;color:#4a1f16}
+.zone button.zd:hover{background:#fff;color:#4a1f16}
+.zone .zd.on{background:#8b3a2b;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.zone .zcopy a,.zone .zlist .zn,.zplayer .zk,.zone .zlist i{color:#efd9cb}
+.zone .zlist button[aria-current]{background:rgba(239,217,203,.18)}
+.zwave i{background:#efd9cb}
+.zgo{background:#efd9cb;color:#4a1f16;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 8px rgba(239,217,203,.16)}
+.zmark[aria-pressed=true]{background:#8b3a2b;border-color:#8b3a2b}

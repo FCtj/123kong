@@ -426,6 +426,7 @@ window.Kong = {
     const views = { ilto: () => iltoHTML(false), zen: zenHTML, shop: shopHTML, org: () => orgHTML(MODE === 'org') };
     let pendingFav = false;
     const show = v => {
+      root.dataset.view = v;
       main.innerHTML = views[v]();
       if (v === 'shop') { cat = 'all'; query = ''; document.querySelectorAll('.qin').forEach(i => i.value = ''); drawGrid(); startSlider(); if (pendingFav) { pendingFav = false; setCat('fav'); setTimeout(toGoods, 50); } }
       if (v === 'org') startGallery();
