@@ -433,6 +433,14 @@ main>section.band>.in{width:100%}
 .zbar{height:10px;border-radius:5px;background:rgba(255,255,255,.14);margin-top:12px;max-width:420px;overflow:hidden}
 .zbar i{display:block;height:100%;background:#a8dc8c;border-radius:5px}
 #zmine{margin:10px 0 0;color:#ecd9d0;min-height:1.4em}
+.zphoto{position:relative;overflow:hidden;isolation:isolate;background:#2a1712}
+.zphoto>.zbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 44%;z-index:-2}
+.zphoto::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(38,18,12,.58) 0%,rgba(38,18,12,.22) 40%,rgba(38,18,12,0) 62%)}
+.zphoto>.zbg{filter:brightness(1.12) saturate(1.08)}
+.zphoto h1,.zphoto h2,.zphoto .lead{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+@media(max-width:860px){.zphoto::before{background:linear-gradient(0deg,rgba(38,18,12,.8) 0%,rgba(38,18,12,.45) 55%,rgba(38,18,12,.1) 100%)}}
+.zphoto .zdots{background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:18px;border-radius:18px}
+.zphoto .zcard{background:rgba(255,250,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .zcard{background:#fffaf7;color:#2a1a14;border-radius:22px;padding:clamp(22px,3vw,34px);box-shadow:0 22px 60px rgba(0,0,0,.32)}
 .zcard .st{background:#f6e3da;color:var(--mar)}
 .zcard h2{margin:12px 0 4px;font-size:clamp(24px,2.6vw,32px)}
