@@ -765,3 +765,13 @@ button.zd:hover{background:var(--mar);color:#fff}
 .nat-band .strip3{align-items:stretch}
 .nat-band .strip3 figure{aspect-ratio:auto;height:clamp(200px,21vw,300px)}
 @media(max-width:700px){.nat-band .strip3 figure{height:180px}}
+
+/* 낭독 원고: follows the voice, current passage bright, the rest greyed */
+.zc-text{position:relative;font-size:clamp(20px,1.75vw,25px);line-height:1.9;max-height:54vh;scroll-behavior:smooth}
+.zc-text p{transition:color .8s ease,opacity .8s ease}
+.zc-text.live p{color:rgba(251,245,239,.32)}
+.zc-text.live p.on{color:#fffaf4;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.zc-text.live .zc-tag{opacity:.45}
+.zc-text .zc-tag{font-size:13px}
+.zc-play.has-text .zc-text{font-size:clamp(20px,1.7vw,25px);line-height:1.85;max-height:min(66vh,640px)}
+.zc-text.live .zc-tag{color:#efd9cb}

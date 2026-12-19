@@ -321,12 +321,22 @@ function drawZen(scroll, autoplay) {
   const sc = document.querySelector('.zc-script'); if (sc) sc.addEventListener('toggle', () => { zshow = sc.open; try { localStorage.setItem('kong-zen-text', zshow ? '1' : '0'); } catch (e) {} });
   const tx = document.getElementById('ztext'); let zhold = 0;
   if (tx) ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => tx.addEventListener(ev, () => { zhold = Date.now() + 8000; }, { passive: true }));
+  const ps = tx ? [...tx.querySelectorAll('p:not(.zc-tag)')] : [];
+  const wt = ps.map(p => Math.max(1, p.textContent.replace(/\s/g, '').length + 14)), wsum = wt.reduce((a, b) => a + b, 0);
+  let zon = -1;
+  const follow = f => {
+    if (!ps.length) return;
+    tx.classList.add('live');
+    let t = Math.min(.999, Math.max(0, f)) * wsum, i = 0; while (i < ps.length - 1 && t >= wt[i]) { t -= wt[i]; i++; }
+    if (i === zon) return; if (zon >= 0) ps[zon].classList.remove('on'); ps[i].classList.add('on'); zon = i;
+    if (tx.offsetParent && Date.now() > zhold) tx.scrollTo({ top: Math.max(0, ps[i].offsetTop - tx.clientHeight * .38), behavior: smooth });
+  };
   const au = document.getElementById('zaudio');
   if (au) {
     const b = document.querySelector('[data-zplay]'), fill = document.getElementById('zfill'), cur = document.getElementById('zcur');
     const sync = () => { b.innerHTML = ic(au.paused ? PLAY : PAUSE); b.classList.toggle('on', !au.paused); b.setAttribute('aria-label', au.paused ? `${zlabel(z)} ${z.t} 듣기` : '잠시 멈춤'); };
     au.addEventListener('play', sync); au.addEventListener('pause', sync);
-    au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); if (tx && tx.offsetParent && Date.now() > zhold) { const max = tx.scrollHeight - tx.clientHeight; if (max > 0) tx.scrollTo({ top: Math.max(0, au.currentTime / d * 1.04 - .03) * max, behavior: smooth }); } });
+    au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); if (tx) follow(au.currentTime / d); });
     document.getElementById('zbar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (au.duration || z.s) * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); });
     au.addEventListener('ended', () => { if (z.d) { zdone.add(z.d); saveZen(); } const n = ZEN.days.findIndex((x, k) => k > zsel && x.a); if (n > 0) { zsel = n; drawZen(false, true); } else drawZen(); });
     if (autoplay) au.play().catch(() => {});
