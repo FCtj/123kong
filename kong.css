@@ -83,20 +83,47 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);bac
 .banner h1{margin-bottom:18px;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .banner .lead{margin-bottom:28px;color:rgba(255,255,255,.92)}
 .banner .kick{display:inline-block;font-weight:700;font-size:15px;padding:5px 12px;border-radius:14px;margin-bottom:18px;background:var(--k,var(--saf));color:var(--kc,var(--safink))}
-/* banner wow: slow zoom, mouse parallax, staggered text reveal */
-.banner>img{animation:kb 22s ease-in-out infinite alternate;translate:var(--px,0) var(--py,0);transition:translate .9s cubic-bezier(.2,.8,.2,1)}
-@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.16)}}
-.banner::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(700px circle at var(--lx,30%) var(--ly,40%),rgba(255,236,200,.16),transparent 60%)}
-.js-reveal .banner .txt>*{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+/* banner wow: curtain open, blur-to-sharp, scroll parallax, headline wipe */
+.banner{background:#0d1f18}
+.banner>img{top:-12%;height:124%;translate:0 var(--sy,0px);will-change:translate}
+.js-reveal .banner>img{clip-path:inset(9% 7% round 36px);filter:blur(8px) brightness(.75);transform:scale(1.14);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1),filter 1.4s ease,transform 2.2s cubic-bezier(.2,.8,.2,1)}
+.js-reveal .banner.seen>img{clip-path:inset(0 0 round 0);filter:none;transform:none}
+.js-reveal .banner .txt>*{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .js-reveal .banner.seen .txt>*{opacity:1;transform:none}
-.js-reveal .banner .txt>*:nth-child(2){transition-delay:.12s}
-.js-reveal .banner .txt>*:nth-child(3){transition-delay:.24s}
-.js-reveal .banner .txt>*:nth-child(4){transition-delay:.36s}
-.js-reveal .banner .txt>*:nth-child(5){transition-delay:.48s}
-.banner h1{background:linear-gradient(100deg,#fff 0 40%,#ffe3a8 50%,#fff 60% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.banner.seen h1{animation:hshine 2.4s .5s ease both}
-@keyframes hshine{from{background-position:100% 0}to{background-position:0 0}}
-@media(prefers-reduced-motion:reduce){.banner>img,.banner.seen h1{animation:none}.js-reveal .banner .txt>*{opacity:1;transform:none}}
+.js-reveal .banner .kick{transform:translateX(-40px)}
+/* luxe layer: per-letter blur reveal, gold frame, light sweep, gold dust, scroll cue */
+.banner .in{position:relative;z-index:1}
+.js-reveal .banner .txt>h1,.js-reveal .banner .txt>h2{opacity:1;transform:none}
+.banner .w{display:inline-block;white-space:nowrap}
+.banner .ch{display:inline-block}
+.js-reveal .banner .ch{opacity:0;filter:blur(12px);transform:translateY(.45em) scale(1.15);transition:opacity .9s ease,filter 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.75s + var(--i) * 38ms)}
+.js-reveal .banner.seen .ch{opacity:1;filter:none;transform:none}
+.banner.seen h1 .ch,.banner.seen .txt>h2 .ch{text-shadow:0 0 0 rgba(255,214,140,0);animation:glint 1.6s calc(1.4s + var(--i) * 38ms) ease both}
+@keyframes glint{40%{color:#ffe2a6;text-shadow:0 0 18px rgba(255,205,120,.75)}100%{color:inherit;text-shadow:0 2px 24px rgba(0,0,0,.25)}}
+.banner .frame{position:absolute;inset:clamp(12px,2vw,26px);z-index:0;pointer-events:none;border:1px solid rgba(236,204,140,.55);border-radius:6px}
+.banner .frame::before,.banner .frame::after{content:"";position:absolute;width:42px;height:42px;border:2px solid #e9c780}
+.banner .frame::before{left:-6px;top:-6px;border-right:0;border-bottom:0}
+.banner .frame::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.js-reveal .banner .frame{clip-path:inset(0 100% 100% 0);opacity:0;transition:clip-path 1.8s cubic-bezier(.7,0,.2,1) .9s,opacity .6s .9s}
+.js-reveal .banner.seen .frame{clip-path:inset(-10px);opacity:1}
+.banner::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,226,170,.22) 48%,rgba(255,255,255,.32) 50%,rgba(255,226,170,.22) 52%,transparent 65%) 0 0/250% 100% no-repeat;background-position:150% 0;mix-blend-mode:screen}
+.banner.seen::after{animation:sweep 2.6s 1.5s cubic-bezier(.4,0,.2,1) both,sweep 3s 9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{from{background-position:150% 0}to{background-position:-60% 0}}
+.banner .dust{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.banner .dust i{position:absolute;bottom:-20px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,230,170,.95),rgba(240,190,90,.35) 45%,transparent 70%);mix-blend-mode:screen;opacity:0}
+.banner.seen .dust i{animation:rise var(--d) var(--dl) linear infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:var(--o)}85%{opacity:var(--o)}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+.banner .cue{position:absolute;left:50%;bottom:22px;z-index:1;width:1px;height:46px;background:rgba(255,255,255,.25);overflow:hidden;pointer-events:none}
+.banner .cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#e9c780;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{to{top:100%}}
+.slides .banner .cue{display:none}
+@media(prefers-reduced-motion:reduce){.js-reveal .banner .ch{opacity:1;filter:none;transform:none}.banner.seen .ch,.banner.seen::after,.banner.seen .dust i,.banner .cue::after{animation:none}.js-reveal .banner .frame{clip-path:none;opacity:1}}
+.js-reveal .banner .txt>*:nth-child(1){transition-delay:.7s}
+.js-reveal .banner .txt>*:nth-child(2){transition-delay:.85s}
+.js-reveal .banner .txt>*:nth-child(3){transition-delay:1.1s}
+.js-reveal .banner .txt>*:nth-child(4){transition-delay:1.25s}
+.js-reveal .banner .txt>*:nth-child(5){transition-delay:1.4s}
+@media(prefers-reduced-motion:reduce){.banner>img{translate:none}.js-reveal .banner>img,.js-reveal .banner .txt>*,.js-reveal .banner h1,.js-reveal .banner .txt>h2{clip-path:none;filter:none;opacity:1;transform:none}}
 .banner .cred{position:absolute;right:var(--gut);bottom:14px;font-size:12px;opacity:.75}
 @media(max-width:700px){
  .banner{align-items:flex-end;min-height:clamp(520px,82vh,700px)}

@@ -1,4 +1,4 @@
-/* 123KONG 공통 데이터 (수공예 76종은 data-hand.js) */
+/* KONG 공통 데이터 (수공예 76종은 data-hand.js) */
 window.KONG = {
   cats: [
     { id: 'c', name: '도자기', img: 'assets/p/015.webp' },

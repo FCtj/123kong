@@ -1,4 +1,4 @@
-/* 123KONG 공통 화면 코드. window.Kong.mount(root, {mode:'v1'|'com'|'org', links:{shop, org}}) */
+/* KONG 공통 화면 코드. window.Kong.mount(root, {mode:'v1'|'com'|'org', links:{shop, org}}) */
 {
 const K = window.KONG, HAND = window.KONG_HAND || [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -38,7 +38,7 @@ const ICO = {
   org: '<path d="M13 10.6s-3.6-2.2-3.6-4.8a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.6-3.6 4.8-3.6 4.8z"/><path d="M2.5 13.5h3v7h-3z"/><path d="M5.5 14.5h2.8l3.7 1.4h2.6a1.4 1.4 0 0 1 0 2.8h-3.3"/><path d="M14.4 18.5l4.4-2.2a1.5 1.5 0 0 1 1.6 2.5L15.2 21H9.3l-3.8-1.3"/>'
 };
 const ic = v => `<svg class="sic" viewBox="0 0 24 24" aria-hidden="true">${ICO[v]}</svg>`;
-const SITES = [['ilto', '일토선명상', '사자선원 · 본원'], ['shop', '123kong.com', '라오스 상점'], ['org', '123kong.org', '1·2·3 공심 후원']];
+const SITES = [['ilto', '일토선명상', '사자선원 · 본원'], ['shop', 'KONG MARKET', '라오스 상점'], ['org', 'KONG FOUNDATION', '1·2·3 공심 후원']];
 function headHTML() {
   const favBtn = `<button class="ico" id="favBtn" aria-label="관심 상품 보기">${HEART}<i id="favn" hidden></i></button>`;
   const logo = (t, s, href) => `<a class="logo" href="${href}">${LOGO}<div><b>${t}</b><span>${s}</span></div></a>`;
@@ -46,15 +46,15 @@ function headHTML() {
   if (MODE === 'v1') {
     menu = SITES.map(s => `<a class="site" href="#${s[0]}" data-v="${s[0]}"><i class="ib">${ic(s[0])}</i><span><b>${s[1]}</b><small>${s[2]}</small></span></a>`).join('');
     tools = favBtn;
-    return `<header class="top"><div class="bar">${logo('123KONG', '123 Kindness in Action', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+    return `<header class="top"><div class="bar">${logo('KONG', 'Eat · Drink · Shop · Give', '#ilto')}<nav class="menu" aria-label="사이트">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
   }
   if (MODE === 'com') {
-    tools = `${favBtn}<a class="pill" href="${esc(LINKS.org)}"><span class="lg">123kong.org&nbsp;</span>후원 ↗</a>`;
-    return `<header class="top mall"><div class="bar">${logo('123kong.com', '라오스 상점', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
+    tools = `${favBtn}<a class="pill" href="${esc(LINKS.org)}"><span class="lg">KONG FOUNDATION&nbsp;</span>후원 ↗</a>`;
+    return `<header class="top mall"><div class="bar">${logo('KONG MARKET', '라오스 나눔마켓', '#')}${searchHTML()}<div class="tools-r">${tools}</div></div>${mallNavHTML()}</header>`;
   }
-  menu = [['about', '123KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
-  tools = `<a class="pill" href="${esc(LINKS.shop)}"><span class="lg">123kong.com&nbsp;</span>상점 ↗</a>`;
-  return `<header class="top"><div class="bar">${logo('123kong.org', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
+  menu = [['about', 'KONG'], ['programs', '1·2·3 후원'], ['patient', '1인 1환우'], ['field', '현장 기록'], ['ilto', '운영 주체']].map(m => `<button data-go="${m[0]}">${m[1]}</button>`).join('');
+  tools = `<a class="pill" href="${esc(LINKS.shop)}"><span class="lg">KONG MARKET&nbsp;</span>상점 ↗</a>`;
+  return `<header class="top"><div class="bar">${logo('KONG FOUNDATION', '1·2·3 공심 후원', '#about')}<nav class="menu" aria-label="후원">${menu}</nav><div class="tools-r">${tools}</div></div></header>`;
 }
 const MALLMENU = [['c', '도자기'], ['p', '페이퍼'], ['s', '봉제·섬유'], ['g', '침향'], ['k', '커피'], ['m', '망고']];
 const searchHTML = () => `<label class="hsearch"><span hidden>상품 검색</span><input class="qin" type="search" placeholder="상품 검색 (예: 머그, 염주, 아파스)" autocomplete="off">${SEARCH}</label>`;
@@ -63,8 +63,8 @@ const mallNavHTML = () => `<div class="mnav"><button class="allcat" id="allcat" 
   <div class="catpanel" id="catpanel" hidden><div class="in">${K.cats.map(c => `<button data-cat-go="${c.id}"><img src="${esc(c.img)}" alt="" loading="lazy">${esc(c.name)}</button>`).join('')}</div></div>`;
 const dockHTML = () => MODE === 'v1' ? `<nav class="dock" aria-label="사이트">${SITES.map(s => `<button data-v="${s[0]}">${ic(s[0])}${s[1]}<span>${s[2]}</span></button>`).join('')}</nav>` : '';
 const footHTML = () => `<footer><div class="in">
-  <div><b>123KONG · 123 Kindness in Action</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
-  <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', '123kong.com 라오스 상점', '')}</p><p>${to('org', '123kong.org 1·2·3 후원', '')}</p></div>
+  <div><b>KONG · Eat · Drink · Shop · Give</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
+  <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', 'KONG MARKET 라오스 상점', '')}</p><p>${to('org', 'KONG FOUNDATION 1·2·3 후원', '')}</p></div>
   <div><b>1인 1환우 전달 협력처</b><p>${esc(K.fund.name)}</p><p>${esc(K.fund.bank)} ${esc(K.fund.acct)}</p><p>전화 ${esc(K.fund.tel)}</p></div>
   <p class="fine">수공예품 사진·정보: WWDA / LDWDC Catalogue. 자유 이용 사진: ${K.credits.map(c => esc(c[0] + ' — ' + c[1])).join(' / ')}.</p>
 </div></footer>`;
@@ -114,7 +114,7 @@ function shopHTML() {
 <section class="band tight" style="padding-top:0"><div class="in"><div class="sh"><h2>기획전</h2></div><div class="fairs">${FAIRS.map(f => `<button class="fair" style="--fc:${f[4]}" ${f[0] === 'org' ? 'data-org' : `data-cat-go="${f[0]}"`}><div><b>${f[1]}</b><span>${esc(f[2]).replace('\n', '<br>')}</span><em>view →</em></div><img src="${f[3]}" alt="" loading="lazy"></button>`).join('')}</div></div></section>
 
 <section class="band nat-band"><div class="in">
-  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>숲과 강이 지켜 온 땅에서 왔습니다</h2><p class="mut">메콩강과 남우강, 석회암 폭포가 흐르는 라오스의 숲. 123kong.com의 상품은 이 자연과 그 곁에 사는 이웃의 삶에서 나옵니다.</p></div></div>
+  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>숲과 강이 지켜 온 땅에서 왔습니다</h2><p class="mut">메콩강과 남우강, 석회암 폭포가 흐르는 라오스의 숲. KONG MARKET의 상품은 이 자연과 그 곁에 사는 이웃의 삶에서 나옵니다.</p></div></div>
   ${NATURE}
 </div></section>
 
@@ -151,7 +151,7 @@ function shopHTML() {
 </div></section>
 
 <section class="band fband" id="give"><div class="in">
-  <div class="sh"><div><h2>이 상점의 수익은 어디로 가나요?</h2><p>123kong.com에서 생긴 수익금과 기부 물품은 123kong.org의 세 가지 후원 현장에 쓰입니다.</p></div>${to('org', '후원 현장 자세히 보기', 'btn')}</div>
+  <div class="sh"><div><h2>이 상점의 수익은 어디로 가나요?</h2><p>KONG MARKET에서 생긴 수익금과 기부 물품은 KONG FOUNDATION의 세 가지 후원 현장에 쓰입니다.</p></div>${to('org', '후원 현장 자세히 보기', 'btn')}</div>
   <div class="flow">${K.programs.map(p => `<div class="fcard">${p.img ? `<div class="fph"><img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy"></div>` : ''}<b>${p.n} · ${esc(p.t)}</b><span class="mut">${esc(p.s)} · ${esc(p.where)}</span></div>`).join('')}</div>
 </div></section>`;
 }
@@ -159,16 +159,16 @@ function shopHTML() {
 function orgHTML(withIlto) {
   return `
 <section class="banner"><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이로 남우강이 흐르는 라오스 농키아우 마을">
-  <div class="in"><div class="txt"><span class="kick" style="--k:#93cc84;--kc:#10240d">123 Kindness in Action</span><h1>작은 콩 하나,<br>세상을 바꾸는 힘</h1>
+  <div class="in"><div class="txt"><span class="kick" style="--k:#93cc84;--kc:#10240d">KONG FOUNDATION</span><h1>작은 콩 하나,<br>세상을 바꾸는 힘</h1>
   <p class="lead">우리가 나누고자 하는 것은 단순한 물질이 아니라 스스로 살아갈 수 있는 기회와 인간으로서의 존엄, 그리고 함께 살아가는 세상입니다.</p>
   <div class="row">${to('shop', '제품 구매로 돕기', 'btn light')}<button class="btn ghost" data-go="patient">1인 1환우 돕기</button></div></div></div>
   <span class="cred">라오스 농키아우 · 사진 Ekrem Canli, CC BY-SA 4.0</span></section>
 
 <section class="band" id="about"><div class="in">
-  <h2 style="margin-bottom:22px">123KONG이 품은 네 가지 뜻</h2>
+  <h2 style="margin-bottom:22px">KONG이 품은 네 가지 뜻</h2>
   <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고, 그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다. 그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
   <div class="kong">${K.kong.map(k => `<div><b>${k[0]}</b><span>${esc(k[1])}</span><span class="mut">${esc(k[2])}</span></div>`).join('')}</div>
-  <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 123KONG의 정신입니다.</p>
+  <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 KONG의 정신입니다.</p>
 </div></section>
 
 <section class="band nat-band"><div class="in">
@@ -183,9 +183,9 @@ function orgHTML(withIlto) {
 </div></section>
 
 <section class="band gband" id="return"><div class="in">
-  <div class="sh"><div><h2>상점 수익이 후원이 되는 길</h2><p class="mut">123kong.com의 수익금과 기부 물품이 1·2·3 현장으로 갑니다.</p></div>${to('shop', '123kong.com 상점 가기', 'btn light')}</div>
+  <div class="sh"><div><h2>상점 수익이 후원이 되는 길</h2><p class="mut">KONG MARKET의 수익금과 기부 물품이 1·2·3 현장으로 갑니다.</p></div>${to('shop', 'KONG MARKET 상점 가기', 'btn light')}</div>
   <div class="flow">
-    <div><b>① 123kong.com 구매</b><span class="mut">라오스 수공예품 · 침향 · 커피 · 망고</span></div>
+    <div><b>① KONG MARKET 구매</b><span class="mut">라오스 수공예품 · 침향 · 커피 · 망고</span></div>
     <div><b>② 일토선명상 공식 계좌</b><span class="mut">수익금 · 후원금 · 기부 물품 취합</span></div>
     <div><b>③ 1·2·3 후원 현장</b><span class="mut">기술학교 · 불발탄 재활 · 급식</span></div>
   </div>
@@ -225,11 +225,11 @@ function iltoHTML(asSection) {
 <section class="banner" ${asSection ? 'id="ilto"' : ''}><img src="assets/h/jecheon-window.webp" alt="사자선원 창밖으로 보이는 제천의 산">
   <div class="in"><div class="txt"><span class="kick" style="--k:#8b3a2b;--kc:#fff6f2">${asSection ? '운영 주체' : '본원 · 비영리 공심 단체'}</span>
   ${asSection ? '<h2 style="font-size:clamp(30px,4.4vw,52px);margin-bottom:16px">일토선명상<br>제천 사자선원</h2>' : '<h1>일토선명상<br>제천 사자선원</h1>'}
-  <p class="lead" style="max-width:40em">한국 충북 제천의 간화선·선명상 도량에서 시작해,<br>작은 콩 한 알(123KONG)의 마음으로 라오스 현지 이웃의 자립과<br>한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
-  ${asSection ? '' : `<div class="row">${to('shop', '123kong.com 상점 가기', 'btn light')}${to('org', '123kong.org 후원 보기', 'btn ghost')}</div>`}</div></div>
+  <p class="lead" style="max-width:40em">한국 충북 제천의 간화선·선명상 도량에서 시작해,<br>작은 콩 한 알(KONG)의 마음으로 라오스 현지 이웃의 자립과<br>한·라오스 불교·문화 교류를 잇는 비영리 본부입니다.</p>
+  ${asSection ? '' : `<div class="row">${to('shop', 'KONG MARKET 상점 가기', 'btn light')}${to('org', 'KONG FOUNDATION 후원 보기', 'btn ghost')}</div>`}</div></div>
   <span class="cred">제천 사자선원</span></section>
 ${asSection ? '' : `<section class="band"><div class="in two">
-  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 <span style="white-space:nowrap">자립할 수 있도록,</span><br>한국 온라인 판로(123kong.com)와 투명한 후원·교류(123kong.org)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
+  <div><h2 style="margin-bottom:16px">세 곳이 하나로 이어집니다</h2><p class="lead">일회성 시혜가 아니라 라오스 장애인과 지역 농가가 정당한 노무의 대가로 <span style="white-space:nowrap">자립할 수 있도록,</span><br>한국 온라인 판로(KONG MARKET)와 투명한 후원·교류(KONG FOUNDATION)의 다리를 놓습니다.</p><span class="st">라오스 현지 협력 추진 중</span></div>
   ${LOOP}</div></section>`}
 <section class="band ${asSection ? '' : 'pale'}"><div class="in">
   <div class="facts">
@@ -243,13 +243,13 @@ ${asSection ? '' : `<section class="band"><div class="in two">
 </div></section>`;
 }
 
-const LOOP = `<svg class="loop" viewBox="-30 -12 580 392" overflow="visible" role="img" aria-label="일토선명상이 운영·보증하고, 123kong.com 판매 수익이 123kong.org 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
+const LOOP = `<svg class="loop" viewBox="-30 -12 580 392" overflow="visible" role="img" aria-label="일토선명상이 운영·보증하고, KONG MARKET 판매 수익이 KONG FOUNDATION 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">
  <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
  <g stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#ah)"><path d="M214 134 Q170 165 157 210"/><path d="M184 288 Q260 312 336 288"/><path d="M364 212 Q352 165 306 136"/></g>
- <g font-size="15" fill="currentColor" font-weight="600"><text x="166" y="158" text-anchor="end">운영·보증</text><text x="260" y="336" text-anchor="middle">판매 수익 · 기부 물품</text><text x="356" y="158">현장 기록 · 투명 보고</text><text x="260" y="218" text-anchor="middle" font-size="16" font-weight="800">123 Kindness</text><text x="260" y="238" text-anchor="middle" font-size="16" font-weight="800">in Action</text></g>
+ <g font-size="15" fill="currentColor" font-weight="600"><text x="166" y="158" text-anchor="end">운영·보증</text><text x="260" y="336" text-anchor="middle">판매 수익 · 기부 물품</text><text x="356" y="158">현장 기록 · 투명 보고</text><text x="260" y="218" text-anchor="middle" font-size="16" font-weight="800">Eat · Drink</text><text x="260" y="238" text-anchor="middle" font-size="16" font-weight="800">Shop · Give</text></g>
  <circle cx="260" cy="80" r="66" fill="#8b3a2b"/><circle cx="110" cy="270" r="66" fill="#2f7d52"/><circle cx="410" cy="270" r="66" fill="#167a86"/>
- <g text-anchor="middle" font-weight="800" font-size="17"><text x="260" y="78" fill="#fff">일토선명상</text><text x="110" y="268" fill="#fff">123kong.com</text><text x="410" y="268" fill="#fff">123kong.org</text></g>
- <g text-anchor="middle" font-size="15"><text x="260" y="101" fill="#f6dfe2">운영 주체 · 신뢰</text><text x="110" y="291" fill="#def2e4">라오스 상점</text><text x="410" y="291" fill="#dcf3f5">1·2·3 후원</text></g>
+ <g text-anchor="middle" font-weight="800" font-size="17"><text x="260" y="78" fill="#fff">일토선명상</text><text x="110" y="258" fill="#fff">KONG</text><text x="110" y="279" fill="#fff">MARKET</text><text x="410" y="258" fill="#fff">KONG</text><text x="410" y="279" fill="#fff" font-size="15">FOUNDATION</text></g>
+ <g text-anchor="middle" font-size="15"><text x="260" y="101" fill="#f6dfe2">운영 주체 · 신뢰</text><text x="110" y="300" fill="#def2e4">라오스 상점</text><text x="410" y="300" fill="#dcf3f5">1·2·3 후원</text></g>
 </svg>`;
 
 /* ---------- shop behaviour ---------- */
@@ -409,7 +409,7 @@ window.Kong = {
       if (t.id === 'pdX') return document.getElementById('pd').close();
       if (t.id === 'ask') {
         const p = byId[document.getElementById('pd').dataset.id], o = optLabel();
-        return copy(`[123kong.com 구매 문의] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.');
+        return copy(`[KONG MARKET 구매 문의] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.');
       }
     });
     root.addEventListener('input', e => {
