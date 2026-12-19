@@ -155,7 +155,7 @@ function shopHTML() {
 </div></section>`;
 }
 
-/* 1인 1환우 예시 카드: 이름·이야기는 모두 지어낸 예시입니다. 실제 환우 정보가 오면 이 목록을 바꿉니다. */
+/* 1인 1환우 예시 카드: 사진(assets/k, AI 생성)과 이름·이야기는 모두 지어낸 예시입니다. 실제 환우 정보가 오면 이 목록을 바꿉니다. */
 const PTX = [
   ['솜폰', 9, '축구공을 늘 품에 안고 다니는 아이. 병원에서도 친구들에게 공 차는 법을 가르쳐 줍니다.', '체육 선생님', '#2c1a10', '#e9dccb'],
   ['녹', 6, '그림 그리기를 좋아해 병실 창문에 메콩강과 코끼리를 그려 붙였습니다.', '화가', '#1a1410', '#dfe6d8'],
@@ -208,8 +208,8 @@ function orgHTML(withIlto) {
     <div class="pt-facts"><div><b>2011</b><span>비엔티안 라오스 지부</span></div><div><b>1 : 1</b><span>후원자 한 분 · 환우 한 명</span></div><div><b>국립아동병원</b><span>치료비 · 가족 쉼터</span></div></div></div>
   </div>
 </div>
-<p class="pt-note">아래 카드는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 그림과 이야기는 실제 환우가 아니며, 실제 사진과 이야기는 재단이 보호자 동의를 받은 뒤 등록합니다.</p>
-<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card"><div class="pt-ph" style="--bg:${x[5]}">${ptFace(x, i)}<span>예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button disabled>실제 환우 등록 후 결연</button></div></article>`).join('')}</div>`).join('')}</div>
+<p class="pt-note">아래 카드는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 사진은 AI로 만든 이미지이고 이야기도 지어낸 것으로, 실제 환우가 아닙니다. 실제 사진과 이야기는 재단이 보호자 동의를 받은 뒤 등록합니다.</p>
+<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card"><div class="pt-ph" style="--bg:${x[5]}"><img src="assets/k/${i + 1}.webp" alt="${esc(x[0])}, ${x[1]}살 (AI로 만든 예시 사진)" loading="lazy" width="640" height="640"><span>AI 생성 예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button disabled>실제 환우 등록 후 결연</button></div></article>`).join('')}</div>`).join('')}</div>
 <div class="in">
   <ol class="pt-steps"><li><b>아이를 고릅니다</b><span>마음이 가는 환우 번호를 정합니다.</span></li><li><b>지정해 입금합니다</b><span>입금자명에 '환우 번호·성함'을 적습니다.</span></li><li><b>재단에 전달됩니다</b><span>일토선명상이 모아 조계종 사회복지재단에 전합니다.</span></li></ol>
   <div class="acct" id="acct">
