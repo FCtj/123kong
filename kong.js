@@ -265,38 +265,28 @@ function zenHTML() {
   zsel = Math.max(0, ZEN.days.findIndex(z => z.d && !zdone.has(z.d)));
   if (ZD.length && ZD.every(z => zdone.has(z.d))) zsel = ZEN.days.length - 1;
   return `${ztabs('zen')}
-<section class="zhero zphoto zone"><img class="zbg" src="assets/h/jecheon-window.webp" alt="활짝 열린 사자선원 선방 창밖으로 보이는 제천의 산과 하늘"><div class="in zgrid">
-  <div class="zleft"><span class="eyebrow">일토선명상 · 제천 사자선원</span><h1>163일간의 일토禪 명상</h1>
-  <p class="lead">일토스님의 낭독을 들으며 하루 한 편, 각자의 자리에서 함께 앉습니다.</p>
-  <div class="zstat"><b>${ZD.length}</b><span>/ ${ZEN.total}일 공개</span><span class="sm" id="zmine" role="status"></span></div><div class="zbar"><i style="width:${(ZD.length / ZEN.total * 100).toFixed(1)}%"></i></div>
-  <div class="zcalw"><div class="zcalh"><b>명상 달력</b><span><i class="k1"></i>공개 <i class="k2"></i>마침 <i class="k3"></i>준비 중</span></div><div class="zcal" id="zcal"></div></div>
-  <p class="zsteps1">${STEPS.map(s => esc(s[0])).join(' → ')}</p>
-  <p class="zcopy">낭독 원고와 음원 ⓒ 일토 日土 · 제천 사자선원. 허락 없이 복제·배포할 수 없습니다. · <a href="${esc(ZEN.playlist)}" target="_blank" rel="noopener">Suno 재생목록 ↗</a></p></div>
-  <div class="zright"><div class="zplay" id="zplay"></div><div class="zlistw"><b>공개된 낭독</b><ol class="zlist" id="zlist"></ol></div></div></div></section>`;
+<section class="zcalm"><img class="zbg" src="assets/h/jecheon-window.webp" alt="활짝 열린 사자선원 선방 창밖으로 보이는 제천의 산과 하늘">
+  <div class="zc-in">
+    <p class="zc-eye">163일간의 일토禪 명상</p>
+    <div id="zplay"></div>
+    <details class="zc-all"><summary>모든 날 보기 <span id="zmine"></span></summary><ol class="zc-list" id="zlist"></ol></details>
+    <p class="zc-copy">낭독 원고와 음원 ⓒ 일토 日土 · 제천 사자선원 · <a href="${esc(ZEN.playlist)}" target="_blank" rel="noopener">Suno 재생목록</a></p>
+  </div></section>`;
 }
 function drawZen(scroll) {
   const z = ZEN.days[zsel]; if (!z) return;
   const url = `https://suno.com/song/${encodeURIComponent(z.id)}`;
-  const latest = ZD.length && z.d === ZD[ZD.length - 1].d;
-  const seed = [...z.id].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7);
-  const bars = Array.from({ length: 46 }, (_, i) => 22 + Math.round(Math.abs(Math.sin(seed + i * 1.7) * 52 + Math.sin(i * .45) * 22))).map((h, i) => `<i style="height:${Math.min(100, h)}%;--d:${(i % 9) * .11}s"></i>`).join('');
   const ic = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
-  document.getElementById('zplay').innerHTML = `<div class="zcard zplayer">
-  <div class="ztop"><div class="zart"><img src="assets/h/jecheon-sunset.webp" alt=""><span>${z.d ? `<b>${z.d}</b>일차` : '노래'}</span></div>
-  <div class="zmeta"><span class="zk">${latest ? '가장 최근 · ' : ''}일토스님 낭독</span><h2>${esc(z.t)}</h2><span class="zk2">163일간의 일토禪 명상</span></div></div>
-  ${CAN_FRAME ? `<iframe src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : `<div class="zwave" aria-hidden="true">${bars}</div><div class="ztime"><span>0:00</span><span>${fmt(z.s)}</span></div>`}
-  <div class="zctl"><button class="zi" data-zgo="-1" aria-label="이전 날"${zsel === 0 ? ' disabled' : ''}>${ic('M6 5h2v14H6zM20 5v14L9 12z')}</button>
-  <a class="zgo" href="${url}" target="_blank" rel="noopener" aria-label="${esc(zlabel(z) + ' ' + z.t)} Suno에서 듣기">${ic('M8 5v14l11-7z')}</a>
-  <button class="zi" data-zgo="1" aria-label="다음 날"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>${ic('M16 5h2v14h-2zM4 5v14l11-7z')}</button></div>
-  <div class="zfoot">${z.d ? `<button class="zmark" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '✓ 오늘 명상 마쳤어요' : '오늘 명상 마침'}</button>` : '<span></span>'}<span>▶ 누르면 Suno에서 재생됩니다</span></div></div>`;
-  document.getElementById('zcal').innerHTML = Array.from({ length: ZEN.total }, (_, i) => {
-    const n = i + 1, k = ZEN.days.findIndex(x => x.d === n), x = ZEN.days[k];
-    return x ? `<button class="zd${zdone.has(n) ? ' on' : ''}" data-zsel="${k}" title="${n}일차 · ${esc(x.t)}"${k === zsel ? ' aria-current="true"' : ''}>${n}</button>` : `<span class="zd" title="${n}일차 · 준비 중">${n}</span>`;
-  }).join('');
-  document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span class="zn">${zlabel(x)}</span><b>${esc(x.t)}</b><span class="mut">${fmt(x.s)}${x.d && zdone.has(x.d) ? ' <i>✓</i>' : ''}</span></button></li>`).join('');
+  document.getElementById('zplay').innerHTML = `<div class="zc-play">
+  <p class="zc-day">${z.d ? `${z.d}일차` : '노래'} <span>· ${ZD.length} / ${ZEN.total}</span></p>
+  <h1 class="zc-title">${esc(z.t)}</h1>
+  <p class="zc-sub">일토스님 낭독 · ${fmt(z.s)}</p>
+  ${CAN_FRAME ? `<iframe class="zc-frame" src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : `<a class="zc-btn" href="${url}" target="_blank" rel="noopener" aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic('M8 5v14l11-7z')}</a>`}
+  <div class="zc-nav"><button data-zgo="-1"${zsel === 0 ? ' disabled' : ''}>이전 날</button>${z.d ? `<button class="zc-done" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '오늘의 명상을 마쳤습니다' : '명상을 마쳤어요'}</button>` : '<span></span>'}<button data-zgo="1"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>다음 날</button></div></div>`;
+  document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span>${zlabel(x)}</span>${esc(x.t)}${x.d && zdone.has(x.d) ? ' <i>·</i>' : ''}</button></li>`).join('');
   const m = ZD.filter(x => zdone.has(x.d)).length;
-  document.getElementById('zmine').textContent = m ? `내가 함께한 날: ${m}일` : '';
-  if (scroll) document.getElementById('zplay').scrollIntoView({ behavior: smooth, block: 'center' });
+  document.getElementById('zmine').textContent = m ? `· 함께한 날 ${m}일` : '';
+  if (scroll) { const d = document.querySelector('.zc-all'); if (d) d.open = false; document.getElementById('zplay').scrollIntoView({ behavior: smooth, block: 'center' }); }
 }
 
 const LOOP = `<svg class="loop" viewBox="-30 -12 580 392" overflow="visible" role="img" aria-label="일토선명상이 운영·보증하고, KONG MARKET 판매 수익이 KONG FOUNDATION 후원으로, 후원 현장 기록이 다시 일토선명상의 신뢰로 돌아오는 순환">

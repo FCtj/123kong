@@ -587,3 +587,40 @@ button.zd:hover{background:var(--mar);color:#fff}
 .zwave i{background:#efd9cb}
 .zgo{background:#efd9cb;color:#4a1f16;box-shadow:0 10px 26px rgba(0,0,0,.3),0 0 0 8px rgba(239,217,203,.16)}
 .zmark[aria-pressed=true]{background:#8b3a2b;border-color:#8b3a2b}
+
+
+/* ---------- 명상: calm single screen ---------- */
+.zcalm{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - var(--hh,72px) - 65px);display:grid;place-items:center;padding:48px var(--gut);background:#2b1611;color:#fbf5ef;text-align:center}
+.zcalm>.zbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.85);transform:scale(1.04);animation:zbreath 16s ease-in-out infinite alternate}
+.zcalm::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(43,22,17,.42) 0%,rgba(43,22,17,.62) 70%)}
+@keyframes zbreath{to{transform:scale(1.1)}}
+.zc-in{width:min(100%,560px);display:flex;flex-direction:column;align-items:center}
+.zc-eye{margin:0 0 34px;font-size:14px;letter-spacing:.32em;color:rgba(251,245,239,.75)}
+.zc-play{display:flex;flex-direction:column;align-items:center}
+.zc-day{margin:0;font-size:15px;color:#efd9cb;letter-spacing:.06em}.zc-day span{color:rgba(251,245,239,.55)}
+.zc-title{margin:14px 0 10px;font-size:clamp(34px,4.6vw,56px);font-weight:600;letter-spacing:-.01em;line-height:1.2;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+.zc-sub{margin:0;color:rgba(251,245,239,.7)}
+.zc-btn{margin:40px 0 36px;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;color:#fbf5ef;border:1px solid rgba(251,245,239,.55);background:rgba(251,245,239,.08);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .6s ease,transform .6s ease;position:relative}
+.zc-btn::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(251,245,239,.25);animation:zring 5s ease-in-out infinite}
+@keyframes zring{0%,100%{transform:scale(.94);opacity:.2}50%{transform:scale(1.08);opacity:.7}}
+.zc-btn svg{width:34px;height:34px;fill:currentColor;margin-left:5px}
+.zc-btn:hover{background:rgba(251,245,239,.18);transform:scale(1.03)}
+.zc-frame{width:100%;height:200px;border:0;border-radius:16px;margin:32px 0 28px;background:rgba(255,255,255,.06)}
+.zc-nav{display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap}
+.zc-nav button{border:0;background:none;color:rgba(251,245,239,.7);font:inherit;font-size:14px;cursor:pointer;padding:8px 4px;transition:color .4s}
+.zc-nav button:hover{color:#fbf5ef}.zc-nav button:disabled{opacity:.3;cursor:default}
+.zc-nav .zc-done{border:1px solid rgba(251,245,239,.4);border-radius:22px;padding:9px 18px;color:#fbf5ef}
+.zc-nav .zc-done[aria-pressed=true]{background:rgba(239,217,203,.22);border-color:transparent}
+.zc-all{margin-top:42px;width:100%}
+.zc-all summary{list-style:none;cursor:pointer;font-size:13px;color:rgba(251,245,239,.6);letter-spacing:.06em}
+.zc-all summary::-webkit-details-marker{display:none}
+.zc-all summary:hover{color:#fbf5ef}
+.zc-list{list-style:none;margin:16px 0 0;padding:8px;max-height:240px;overflow:auto;text-align:left;border-radius:16px;background:rgba(43,22,17,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.zc-list button{width:100%;display:flex;gap:14px;align-items:baseline;border:0;background:none;color:#fbf5ef;font:inherit;font-size:15px;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer}
+.zc-list button span{flex:none;width:44px;font-size:12px;color:rgba(251,245,239,.55)}
+.zc-list button:hover{background:rgba(251,245,239,.08)}
+.zc-list button[aria-current]{background:rgba(239,217,203,.16)}
+.zc-list i{font-style:normal;color:#efd9cb}
+.zc-copy{margin:36px 0 0;font-size:12px;color:rgba(251,245,239,.45)}
+.zc-copy a{color:rgba(251,245,239,.65)}
+@media(prefers-reduced-motion:reduce){.zcalm>.zbg,.zc-btn::after{animation:none}}
