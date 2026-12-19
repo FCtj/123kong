@@ -185,16 +185,23 @@ function orgHTML(withIlto) {
   <div class="sh"><div><h2>상점 수익이 후원이 되는 길</h2><p class="mut">KONG MARKET의 수익금과 기부 물품이 1·2·3 현장으로 갑니다.</p></div>${to('shop', 'KONG MARKET 상점 가기', 'btn light')}</div>
   <div class="mflow" role="img" aria-label="KONG MARKET에서 구매하면 수익금이 일토선명상 공식 계좌로 입금되고, 그 돈이 1·2·3 후원 현장으로 전달됩니다">
     <div class="mnode" style="--k:0s"><i><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.2 12H6.7L5.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><small>STEP 1</small><b>KONG MARKET 구매</b><span>라오스 수공예품 · 침향 · 커피 · 망고</span></div>
-    <div class="mtrack"><em>수익금 입금</em><s></s><s></s><s></s></div>
+    <div class="mtrack"><span class="mlight"></span></div>
     <div class="mnode" style="--k:2s"><i><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3 20h18"/></svg></i><small>STEP 2</small><b>일토선명상 공식 계좌</b><span>수익금 · 후원금 · 기부 물품 취합</span></div>
-    <div class="mtrack"><em>현장 전달</em><s></s><s></s><s></s></div>
+    <div class="mtrack"><span class="mlight"></span></div>
     <div class="mnode" style="--k:4s"><i><svg viewBox="0 0 24 24"><path d="M13 10.6s-3.6-2.2-3.6-4.8a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.6-3.6 4.8-3.6 4.8z"/><path d="M2.5 13.5h3v7h-3z"/><path d="M5.5 14.5h2.8l3.7 1.4h2.6a1.4 1.4 0 0 1 0 2.8h-3.3"/><path d="M14.4 18.5l4.4-2.2a1.5 1.5 0 0 1 1.6 2.5L15.2 21H9.3l-3.8-1.3"/></svg></i><small>STEP 3</small><b>1·2·3 후원 현장</b><span>기술학교 · 불발탄 재활 · 급식</span></div>
   </div>
 </div></section>
 
-<section class="band pale" id="patient"><div class="in">
-  <div class="sh"><div><h2>라오스 백혈병·난치병 어린이<br>1인 1환우 지정 후원</h2><p>대한불교조계종 사회복지재단은 2011년 비엔티안 라오스 지부를 세운 뒤 라오스 국립아동병원과 함께 백혈병·소아암 어린이의 치료비와 환아·가족 쉼터를 지원해 왔습니다. 후원자가 "나는 이 아이를 돕고 싶다"고 정한 환우와 1:1로 이어집니다.</p></div></div>
-  <div class="slots">${[1, 2, 3, 4].map(n => `<div class="slot"><div class="av">${n}호</div><b>환우 ${n}호 · 결연 대기</b><span class="sm mut">사진·나이·치료 현황이 등록되면 후원자 한 분과 1:1로 이어집니다.</span><button data-pt="환우 ${n}호">이 아이 돕기</button></div>`).join('')}</div>
+<section class="band ptband" id="patient"><div class="in">
+  <div class="pt-head">
+    <div><span class="pt-eye">1인 1환우 지정 후원</span><h2>한 아이를 정해<br>끝까지 함께합니다</h2></div>
+    <div><p>라오스 백혈병·난치병 어린이를 위한 후원입니다. 대한불교조계종 사회복지재단은 2011년 비엔티안 라오스 지부를 세운 뒤 라오스 국립아동병원과 함께 백혈병·소아암 어린이의 치료비와 환아·가족 쉼터를 지원해 왔습니다.</p>
+    <div class="pt-facts"><div><b>2011</b><span>비엔티안 라오스 지부</span></div><div><b>1 : 1</b><span>후원자 한 분 · 환우 한 명</span></div><div><b>국립아동병원</b><span>치료비 · 가족 쉼터</span></div></div></div>
+  </div>
+</div>
+<div class="pt-rail" aria-label="결연을 기다리는 환우">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<article class="pt-card"><div class="pt-ph"><svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="22"/><path d="M12 120c2-26 18-40 38-40s36 14 38 40z"/></svg><span>사진 등록 예정</span></div><div class="pt-bd"><small>환우 ${n}호 · 결연 대기</small><b>이 자리에 아이의 이야기가 들어갑니다</b><p>재단이 보호자 동의를 받은 사진과 이야기를 등록하면 공개됩니다.</p><button data-pt="환우 ${n}호"${dup ? ' tabindex="-1"' : ''}>이 아이와 결연하기</button></div></article>`).join('')}</div>`).join('')}</div>
+<div class="in">
+  <ol class="pt-steps"><li><b>아이를 고릅니다</b><span>마음이 가는 환우 번호를 정합니다.</span></li><li><b>지정해 입금합니다</b><span>입금자명에 '환우 번호·성함'을 적습니다.</span></li><li><b>재단에 전달됩니다</b><span>일토선명상이 모아 조계종 사회복지재단에 전합니다.</span></li></ol>
   <div class="acct" id="acct">
     <div>
       <h3>일토선명상 공식 후원 계좌</h3>

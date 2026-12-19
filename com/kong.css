@@ -644,3 +644,60 @@ button.zd:hover{background:var(--mar);color:#fff}
 .zc-copy{margin:36px 0 0;font-size:12px;color:rgba(251,245,239,.45)}
 .zc-copy a{color:rgba(251,245,239,.65)}
 @media(prefers-reduced-motion:reduce){.zcalm>.zbg,.zc-btn::after{animation:none}}
+
+
+/* ---------- 1인 1환우: editorial charity layout ---------- */
+.ptband{background:#f7f1e8;color:#1f2a24;overflow:hidden}
+.ptband .pt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,72px);align-items:end}
+@media(max-width:860px){.ptband .pt-head{grid-template-columns:minmax(0,1fr)}}
+.pt-eye{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--grntx);margin-bottom:14px}
+.ptband h2{font-size:clamp(36px,4.8vw,64px);line-height:1.08;letter-spacing:-.03em;font-weight:800}
+.ptband .pt-head p{font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:#4a564f;margin:0 0 22px}
+.pt-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #d9d0c2}
+.pt-facts div{padding:16px 12px 0 0}
+.pt-facts b{display:block;font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.02em;color:var(--grntx)}
+.pt-facts span{font-size:13px;color:#6b746e}
+.pt-rail{display:flex;width:max-content;margin:clamp(36px,5vw,64px) 0 8px;animation:ptscroll 70s linear infinite}
+.pt-rail:hover,.pt-rail:focus-within{animation-play-state:paused}
+@keyframes ptscroll{to{transform:translateX(-50%)}}
+.pt-set{display:flex;gap:20px;padding-right:20px}
+.pt-card{flex:none;width:clamp(230px,22vw,290px);background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px -22px rgba(40,30,20,.35);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pt-card:hover{transform:translateY(-6px)}
+.pt-ph{position:relative;aspect-ratio:4/4.4;background:linear-gradient(160deg,#efe3d2,#e2d2bc);display:grid;place-items:end center;overflow:hidden}
+.pt-ph svg{width:70%;fill:#f7efe4}
+.pt-ph span{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;color:#8a7a66;background:rgba(255,255,255,.7);padding:4px 10px;border-radius:12px}
+.pt-bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px}
+.pt-bd small{font-size:12px;font-weight:700;color:var(--grntx);letter-spacing:.04em}
+.pt-bd b{font-size:17px;line-height:1.35}
+.pt-bd p{margin:0;font-size:13px;color:#6b746e;line-height:1.55}
+.pt-bd button{margin-top:10px;min-height:42px;border-radius:21px;border:1.5px solid #1f2a24;background:none;font:inherit;font-weight:700;cursor:pointer;transition:background .3s,color .3s}
+.pt-bd button:hover{background:#1f2a24;color:#fff}
+.pt-steps{list-style:none;counter-reset:pt;margin:clamp(32px,4vw,52px) 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.pt-steps{grid-template-columns:minmax(0,1fr)}}
+.pt-steps li{counter-increment:pt;border-top:2px solid #1f2a24;padding-top:14px;display:flex;flex-direction:column;gap:4px}
+.pt-steps li::before{content:"0" counter(pt);font-size:13px;font-weight:800;color:var(--grntx)}
+.pt-steps b{font-size:18px}.pt-steps span{font-size:14px;color:#6b746e}
+.ptband .acct>div{background:#fff}
+@media(prefers-reduced-motion:reduce){.pt-rail{animation:none;width:auto;overflow-x:auto}}
+
+/* money flow: quieter, more careful */
+.mtrack::before{border-top:1px solid rgba(255,255,255,.28)}
+.mtrack::after{display:none}
+.mlight{position:absolute;top:50%;left:0;width:56px;height:1px;margin-top:-.5px;background:linear-gradient(90deg,transparent,rgba(255,246,220,.95),transparent);box-shadow:0 0 12px 2px rgba(255,240,200,.35);animation:mlight 6s cubic-bezier(.45,0,.25,1) infinite}
+.mflow .mtrack:nth-of-type(4) .mlight{animation-delay:2s}
+@keyframes mlight{0%{left:0;opacity:0}15%{opacity:1}55%{left:calc(100% - 56px);opacity:1}70%,100%{left:calc(100% - 56px);opacity:0}}
+.mnode i{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);animation:mglow 6s var(--k) ease-in-out infinite}
+@keyframes mglow{0%,100%{box-shadow:0 0 0 0 rgba(255,246,220,0);border-color:rgba(255,255,255,.3)}12%,28%{box-shadow:0 0 0 10px rgba(255,246,220,.07),0 0 40px rgba(255,240,200,.22);border-color:rgba(255,246,220,.85)}40%{box-shadow:0 0 0 0 rgba(255,246,220,0);border-color:rgba(255,255,255,.3)}}
+.mnode svg{stroke-width:1.3}
+.mnode small{font-weight:600;letter-spacing:.24em;font-size:11px}
+.mnode b{font-weight:600;letter-spacing:-.01em}
+@media(max-width:760px){.mtrack::before{border-left:1px solid rgba(255,255,255,.28)}.mlight{left:50%;top:0;width:1px;height:40px;margin:0;background:linear-gradient(180deg,transparent,rgba(255,246,220,.95),transparent);animation-name:mlightv}}
+@keyframes mlightv{0%{top:0;opacity:0}15%{opacity:1}55%{top:calc(100% - 40px);opacity:1}70%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.mlight,.mnode i{animation:none}}
+.mflow{max-width:880px;margin-left:auto;margin-right:auto;grid-template-columns:minmax(0,1fr) minmax(56px,100px) minmax(0,1fr) minmax(56px,100px) minmax(0,1fr)}
+.mflow .mnode span{max-width:13em}
+@media(max-width:760px){.mflow{grid-template-columns:minmax(0,1fr)}}
+#return .sh{flex-direction:column;align-items:center;text-align:center;gap:16px}
+#return .sh p{margin-left:auto;margin-right:auto}
+.pt-card{width:clamp(220px,19vw,260px)}
+.pt-ph{aspect-ratio:1}
