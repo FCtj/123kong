@@ -171,7 +171,7 @@ const SHIRT = ['#3f7d63', '#c46b4b', '#5a74a8', '#d1a23f', '#7d5aa0', '#3f8f9a',
 const ptFace = (x, i) => { const k = SKIN[i % 8], c = SHIRT[i % 8], h = x[4], g = i % 2 === 1;
   return `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M14 110c2-24 17-36 36-36s34 12 36 36z" fill="${c}"/><rect x="43" y="62" width="14" height="14" rx="5" fill="${k}"/><circle cx="50" cy="44" r="21" fill="${k}"/>${g ? `<path d="M27 46c-3-18 8-29 23-29s27 11 23 29c-2-9-9-15-23-15s-21 6-23 15z" fill="${h}"/><path d="M27 44c-2 10-1 20 3 26M73 44c2 10 1 20-3 26" stroke="${h}" stroke-width="6" stroke-linecap="round" fill="none"/>` : `<path d="M29 41c0-14 9-22 21-22s21 8 21 22c-5-7-12-9-21-9s-16 2-21 9z" fill="${h}"/>`}<circle cx="42" cy="46" r="2.2" fill="#2a1a10"/><circle cx="58" cy="46" r="2.2" fill="#2a1a10"/><path d="M43 54c4 4 10 4 14 0" stroke="#7a3d2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="37" cy="52" r="3.5" fill="#e88" opacity=".35"/><circle cx="63" cy="52" r="3.5" fill="#e88" opacity=".35"/></svg>`; };
 function orgHTML(withIlto) {
-  return `
+  return `${MODE === 'v1' ? `<nav class="ztabs otabs" aria-label="KONG FOUNDATION">${[['about', '네 가지 뜻'], ['programs', '1·2·3 후원 사업'], ['return', '수익이 후원이 되는 길'], ['patient', '1인 1환우'], ['field', '현장 기록']].map(x => `<button data-go="${x[0]}">${x[1]}</button>`).join('')}</nav>` : ''}
 <section class="banner"><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이로 남우강이 흐르는 라오스 농키아우 마을">
   <div class="in"><div class="txt"><span class="kick" style="--k:#93cc84;--kc:#10240d">KONG FOUNDATION</span><h1>작은 콩 하나,<br>세상을 바꾸는 힘</h1>
   <p class="lead">우리가 나누고자 하는 것은 단순한 물질이 아니라 스스로 살아갈 수 있는 기회와 인간으로서의 존엄, 그리고 함께 살아가는 세상입니다.</p>
@@ -213,7 +213,7 @@ function orgHTML(withIlto) {
 <div class="in">
   <ol class="pt-steps"><li><b>아이를 고릅니다</b><span>마음이 가는 환우 번호를 정합니다.</span></li><li><b>지정해 입금합니다</b><span>입금자명에 '환우 번호·성함'을 적습니다.</span></li><li><b>재단에 전달됩니다</b><span>일토선명상이 모아 조계종 사회복지재단에 전합니다.</span></li></ol>
   <div class="acct" id="acct">
-    <div>
+    <div class="soon" aria-label="일토선명상 공식 후원 계좌 · 준비 중">
       <h3>일토선명상 공식 후원 계좌</h3>
       <p class="sm mut" style="margin-top:6px">비영리 활동, 1·2·3 후원, 1인 1환우 후원금이 모이는 계좌입니다. 1인 1환우 후원금은 일토선명상이 모아 재단에 전달합니다.</p>
       <p class="num">개설 준비 중</p>
@@ -233,7 +233,6 @@ function orgHTML(withIlto) {
 <section class="band" id="field"><div class="in">
   <div class="sh"><div><h2>현장 기록 · 스님과 아이들</h2><p class="mut">현장에서 이어 온 인연을 담은 사진입니다. 몇 초마다 한 칸씩 다른 사진으로 바뀝니다.</p></div></div>
   <div class="gal" id="gal"></div>
-  <p class="sm mut" style="margin-top:12px">사진: 일토스님 페이스북 사진첩</p>
 </div></section>
 
 <section class="band nat-band"><div class="in">
@@ -280,11 +279,15 @@ const ztabs = v => MODE === 'v1' ? `<nav class="ztabs" aria-label="일토선명�
 const zdots = () => Array.from({ length: ZEN.total }, (_, i) => { const n = i + 1, z = ZD.find(x => x.d === n); return `<i class="${z ? (zdone.has(n) ? 'on' : 'pub') : ''}"></i>`; }).join('');
 const STEPS = [['자리를 정합니다', '매일 같은 시간, 같은 자리에 앉습니다. 방석 하나면 충분합니다.'], ['낭독을 따라 듣습니다', '스님의 목소리를 따라 몸을 풀고, 숨을 세고, 화두를 듭니다.'], ['하루 한 편을 이어 갑니다', '하루를 놓쳤다면 그다음 날부터 다시 이어 가면 됩니다.']];
 function zteaserHTML() {
-  const last = ZD[ZD.length - 1];
-  return `<section class="band zteaser zlite"><div class="in two">
-  <div><span class="eyebrow">매일매일 함께하는 명상</span><h2>163일간의 일토禪 명상</h2><p class="lead">일토스님의 낭독을 들으며 하루 한 편, 각자의 자리에서 함께 앉습니다.${last ? ` 지금 ${last.d}일차까지 공개되었습니다.` : ''}</p><div class="row"><a class="btn fill" href="#zen">명상 시작하기</a></div>
-  <div class="zprog"><b>${ZD.length}</b><span>/ ${ZEN.total}일 공개</span></div><div class="zdots" aria-hidden="true">${zdots()}</div></div>
-  <figure class="zpic"><img src="assets/h/jecheon-sunset.webp" alt="사자선원 뒤 산마루의 새벽, 멀리 앉아 있는 좌상" loading="lazy"><figcaption>사자선원 산마루의 새벽</figcaption></figure></div></section>`;
+  const last = ZD[ZD.length - 1], pct = (ZD.length / ZEN.total * 100).toFixed(1);
+  return `<section class="band zt2"><div class="zt2-in">
+  <p class="zt2-eye">매일매일 함께하는 명상</p>
+  <div class="zt2-num" aria-hidden="true">163</div>
+  <h2 class="zt2-title">일토禪 명상</h2>
+  <p class="zt2-lead">일토스님의 낭독을 들으며 하루 한 편,<br>각자의 자리에서 함께 앉습니다.</p>
+  ${last ? `<a class="zt2-today" href="#zen"><span class="zt2-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="zt2-t"><small>오늘의 낭독 · ${last.d}일차</small><b>${esc(last.t)}</b></span><span class="zt2-go" aria-hidden="true">→</span></a>` : ''}
+  <div class="zt2-prog"><div class="zt2-bar"><i style="width:${pct}%"></i></div><span>${ZD.length} / ${ZEN.total}일</span></div>
+</div></section>`;
 }
 function zenHTML() {
   zsel = Math.max(0, ZEN.days.findIndex(z => z.d && !zdone.has(z.d)));

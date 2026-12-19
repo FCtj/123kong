@@ -709,3 +709,44 @@ button.zd:hover{background:var(--mar);color:#fff}
 .pt-bd button:disabled{opacity:.55;cursor:default;border-style:dashed}
 .pt-bd button:disabled:hover{background:none;color:inherit}
 .pt-note{max-width:1240px;margin:28px auto -28px;padding:0 var(--gut);font-size:13px;color:#6b746e}
+
+
+/* ---------- 명상 소개 (일토선명상 탭): typographic, calm ---------- */
+.zt2{background:#fbf5ef;color:#2b1611;display:grid;place-items:center;text-align:center}
+.zt2-in{width:min(100%,640px);display:flex;flex-direction:column;align-items:center}
+.zt2-eye{margin:0;font-size:13px;letter-spacing:.32em;color:#8b3a2b}
+.zt2-num{font-size:clamp(120px,19vw,230px);font-weight:200;line-height:.9;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.2px #c9876f;margin:18px 0 0}
+.zt2-num{font-variant-numeric:tabular-nums}
+.zt2-title{font-size:clamp(28px,3.2vw,40px);font-weight:600;letter-spacing:.02em;margin:10px 0 18px}
+.zt2-lead{margin:0 0 40px;font-size:clamp(16px,1.3vw,18px);line-height:1.8;color:#6e5850}
+.zt2-today{display:flex;align-items:center;gap:18px;width:100%;max-width:460px;padding:14px 22px 14px 14px;border-radius:60px;background:#fff;text-decoration:none;color:inherit;box-shadow:0 18px 40px -24px rgba(80,40,25,.45);border:1px solid #efe3da;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.zt2-today:hover{transform:translateY(-3px);box-shadow:0 24px 48px -24px rgba(80,40,25,.55)}
+.zt2-play{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#8b3a2b;color:#fbf5ef}
+.zt2-play svg{width:20px;height:20px;fill:currentColor;margin-left:3px}
+.zt2-t{flex:1;display:flex;flex-direction:column;text-align:left;gap:2px;min-width:0}
+.zt2-t small{font-size:12px;color:#a07a6c;letter-spacing:.04em}
+.zt2-t b{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zt2-go{color:#c9876f;font-size:20px;transition:transform .4s}
+.zt2-today:hover .zt2-go{transform:translateX(4px)}
+.zt2-prog{display:flex;align-items:center;gap:14px;width:100%;max-width:460px;margin-top:28px;font-size:13px;color:#a07a6c;font-variant-numeric:tabular-nums}
+.zt2-bar{flex:1;height:2px;background:#ecdcd2;border-radius:1px;overflow:hidden}
+.zt2-bar i{display:block;height:100%;background:#8b3a2b}
+.ztabs{position:sticky;top:var(--hh,0px);z-index:25;background:rgba(251,245,239,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* sub-navigation: quiet underline tabs, unlike the pill buttons in the header */
+.ztabs{gap:clamp(18px,3vw,40px);padding:0 var(--gut);min-height:52px;align-items:stretch;justify-content:flex-start;border-bottom:1px solid var(--rule)}
+.ztabs a,.ztabs button{flex:none;display:inline-flex;align-items:center;min-height:52px;padding:0;border:0;border-radius:0;background:none;font:inherit;font-size:15px;font-weight:600;color:#8a7468;text-decoration:none;cursor:pointer;box-shadow:inset 0 -2px 0 transparent;transition:color .3s,box-shadow .3s}
+.ztabs a:hover,.ztabs button:hover{color:var(--ink);border:0}
+.ztabs a[aria-current]{background:none;color:var(--mar);box-shadow:inset 0 -2px 0 var(--mar)}
+.otabs{background:rgba(255,255,255,.94)}
+.otabs button{color:#5f6f68}
+.otabs button:hover{color:var(--grntx);box-shadow:inset 0 -2px 0 var(--grntx)}
+
+/* account not open yet: greyed out with a 준비 중 tag */
+.acct>.soon{position:relative;background:#f1f1ef!important}
+.acct>.soon>*{opacity:.38;filter:grayscale(1);pointer-events:none}
+.acct>.soon>#ptnote{opacity:1;filter:none}
+.acct>.soon::before{content:"준비 중";position:absolute;top:18px;right:18px;z-index:1;font-size:13px;font-weight:800;letter-spacing:.06em;color:#fff;background:#6f6f6b;padding:6px 14px;border-radius:16px}
+.nat-band .strip3{align-items:stretch}
+.nat-band .strip3 figure{aspect-ratio:auto;height:clamp(200px,21vw,300px)}
+@media(max-width:700px){.nat-band .strip3 figure{height:180px}}

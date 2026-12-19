@@ -37,6 +37,13 @@
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(par); } }, { passive: true });
   par();
 }</script>
+<script>{
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = el => { const to = +el.dataset.to || 163, t0 = performance.now(), dur = 2200; const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(to * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  const cio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cio.unobserve(e.target); run(e.target); } }), { threshold: .5 }) : null;
+  const hook = () => document.querySelectorAll('.zt2-num:not([data-c])').forEach(n => { n.dataset.c = 1; n.dataset.to = n.textContent.trim(); if (still || !cio) return; n.textContent = '0'; cio.observe(n); });
+  hook(); new MutationObserver(hook).observe(document.getElementById('app'), { childList: true, subtree: true });
+}</script>
 <script>{ document.addEventListener('pointermove', e => { const f = e.target.closest && e.target.closest('.fair'); if (!f) return; const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px'); }); }</script>
 </body>
 </html>
