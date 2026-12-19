@@ -20,12 +20,11 @@
   const split = el => { let i = 0; const walk = n => [...n.childNodes].forEach(c => { if (c.nodeType === 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(part => { if (!part) return; if (/^\s+$/.test(part)) { f.append(part); return; } const w = document.createElement('span'); w.className = 'w'; [...part].forEach(ch => { const s = document.createElement('span'); s.className = 'ch'; s.style.setProperty('--i', i++); s.textContent = ch; w.append(s); }); f.append(w); }); c.replaceWith(f); } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c); }); el.setAttribute('aria-label', el.textContent); walk(el); };
   const luxe = b => {
     b.querySelectorAll('.txt>h1,.txt>h2').forEach(split);
-    const fr = document.createElement('div'); fr.className = 'frame';
     const du = document.createElement('div'); du.className = 'dust';
     for (let k = 0; k < 22; k++) { const d = document.createElement('i'), r = Math.random; d.style.cssText = `--x:${(r() * 100).toFixed(1)}%;--s:${(3 + r() * 9).toFixed(1)}px;--d:${(9 + r() * 10).toFixed(1)}s;--dl:${(r() * 9).toFixed(1)}s;--dx:${((r() - .5) * 160).toFixed(0)}px;--o:${(.35 + r() * .55).toFixed(2)}`; du.append(d); }
     const cue = document.createElement('div'); cue.className = 'cue';
-    fr.setAttribute('aria-hidden', 'true'); du.setAttribute('aria-hidden', 'true'); cue.setAttribute('aria-hidden', 'true');
-    b.append(fr, du, cue);
+    du.setAttribute('aria-hidden', 'true'); cue.setAttribute('aria-hidden', 'true');
+    b.append(du, cue);
   };
   const watch = () => document.querySelectorAll('.banner:not([data-w])').forEach(b => { b.dataset.w = 1; luxe(b); io ? io.observe(b) : b.classList.add('seen'); });
   watch(); new MutationObserver(watch).observe(document.getElementById('app'), { childList: true, subtree: true });
