@@ -855,3 +855,10 @@ footer .in{grid-template-columns:1.4fr 1fr}
 .kback span{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);background:var(--bg);padding:0 12px;font-size:13px;font-weight:700;color:var(--saf);white-space:nowrap}
 .kback::before{content:"";position:absolute;left:-7px;top:-6px;width:10px;height:10px;border-top:2px solid var(--saf);border-left:2px solid var(--saf);transform:rotate(45deg)}
 @media(max-width:860px){.kloop{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.karr,.kback{display:none}.kcard{aspect-ratio:4/5}}
+
+/* 언어 선택 */
+.langsw{display:inline-flex;border:1px solid var(--rule);border-radius:18px;overflow:hidden;margin-right:8px;flex:none}
+.langsw button{border:0;background:none;font:inherit;font-size:12.5px;font-weight:700;padding:6px 10px;color:#6b746e;cursor:pointer;min-height:32px}
+.langsw button[aria-pressed=true]{background:#1f2a24;color:#fff}
+:lang(lo) body{font-family:'Noto Sans Lao','Pretendard Variable',Pretendard,sans-serif}
+@media(max-width:700px){.langsw button{padding:5px 8px;font-size:12px}}
