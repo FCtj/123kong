@@ -64,7 +64,6 @@ const mallNavHTML = () => `<div class="mnav"><button class="allcat" id="allcat" 
 const dockHTML = () => MODE === 'v1' ? `<nav class="dock" aria-label="사이트">${SITES.map(s => `<button data-v="${s[0]}">${ic(s[0])}${s[1]}<span>${s[2]}</span></button>`).join('')}</nav>` : '';
 const footHTML = () => `<footer><div class="in">
   <div><b>123KONG · Eat · Drink · Shop · Give</b><p>법인: ${esc(K.org.name)}</p><p>사업자번호: ${esc(K.org.no)}</p><p>대표자: ${esc(K.org.ceo)}</p><p>주소: ${esc(K.org.addr)}</p></div>
-  <div><b>사이트</b><p>${to('ilto', '일토선명상 본원', '')}</p><p>${to('shop', 'KONG MARKET 라오스 상점', '')}</p><p>${to('org', 'KONG FOUNDATION 1·2·3 후원', '')}</p></div>
   <div><b>1인 1환우 전달 협력처</b><p>${esc(K.fund.name)}</p><p>${esc(K.fund.bank)} ${esc(K.fund.acct)}</p><p>전화 ${esc(K.fund.tel)}</p></div>
 </div></footer>`;
 
@@ -170,6 +169,55 @@ const SKIN = ['#c98d62', '#b97d55', '#d29a6e', '#a96f4a', '#c48759', '#b5784f', 
 const SHIRT = ['#3f7d63', '#c46b4b', '#5a74a8', '#d1a23f', '#7d5aa0', '#3f8f9a', '#a8553f', '#5e8a3e'];
 const ptFace = (x, i) => { const k = SKIN[i % 8], c = SHIRT[i % 8], h = x[4], g = i % 2 === 1;
   return `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M14 110c2-24 17-36 36-36s34 12 36 36z" fill="${c}"/><rect x="43" y="62" width="14" height="14" rx="5" fill="${k}"/><circle cx="50" cy="44" r="21" fill="${k}"/>${g ? `<path d="M27 46c-3-18 8-29 23-29s27 11 23 29c-2-9-9-15-23-15s-21 6-23 15z" fill="${h}"/><path d="M27 44c-2 10-1 20 3 26M73 44c2 10 1 20-3 26" stroke="${h}" stroke-width="6" stroke-linecap="round" fill="none"/>` : `<path d="M29 41c0-14 9-22 21-22s21 8 21 22c-5-7-12-9-21-9s-16 2-21 9z" fill="${h}"/>`}<circle cx="42" cy="46" r="2.2" fill="#2a1a10"/><circle cx="58" cy="46" r="2.2" fill="#2a1a10"/><path d="M43 54c4 4 10 4 14 0" stroke="#7a3d2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="37" cy="52" r="3.5" fill="#e88" opacity=".35"/><circle cx="63" cy="52" r="3.5" fill="#e88" opacity=".35"/></svg>`; };
+/* ---------- 1인 1환우 결연 흐름 (테스트 모드) ----------
+   실제 결제·입금·전송은 일어나지 않습니다. 결연 기록은 이 기기의 브라우저에만 저장됩니다. */
+const PT_KEY = 'kong-pt-test';
+const ptLoad = () => { try { return JSON.parse(localStorage.getItem(PT_KEY) || '{}'); } catch (e) { return {}; } };
+const ptSave = o => { try { localStorage.setItem(PT_KEY, JSON.stringify(o)); } catch (e) {} };
+const ptTaken = i => !!ptLoad()[i];
+const PT_AMT = [30000, 50000, 100000];
+let ptState = null;
+function ptOpen(i) {
+  const x = PTX[i]; if (!x) return;
+  let dlg = document.getElementById('ptdlg');
+  if (!dlg) { dlg = document.createElement('dialog'); dlg.id = 'ptdlg'; dlg.className = 'ptdlg'; dlg.setAttribute('aria-label', '1인 1환우 결연'); document.body.append(dlg);
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('click', ptClick); dlg.addEventListener('submit', e => { e.preventDefault(); ptSubmit(); }); }
+  const rec = ptLoad()[i];
+  ptState = { i, step: rec ? 4 : 1, amt: rec ? rec.amt : PT_AMT[0], name: rec ? rec.name : '', tel: rec ? rec.tel : '', at: rec ? rec.at : '' };
+  ptDraw(); if (!dlg.open) dlg.showModal();
+}
+function ptDraw() {
+  const st = ptState, x = PTX[st.i], dlg = document.getElementById('ptdlg');
+  const steps = ['아이 확인', '후원 금액', '후원자 정보', '결연 완료'];
+  const head = `<div class="pd-test">테스트 모드 · 실제 결제·입금은 일어나지 않습니다</div><button class="pd-x" data-ptclose aria-label="닫기">×</button>
+  <ol class="pd-steps">${steps.map((t, k) => `<li class="${k + 1 === st.step ? 'on' : k + 1 < st.step ? 'done' : ''}"><i>${k + 1}</i>${t}</li>`).join('')}</ol>`;
+  const kid = `<div class="pd-kid"><img src="assets/k/${st.i + 1}.webp" alt=""><div><small>환우 ${st.i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><span>꿈 · ${esc(x[3])}</span></div></div>`;
+  let body = '';
+  if (st.step === 1) body = `${kid}<p class="pd-p">${esc(x[2])}</p><p class="pd-s">한 아이와 1:1로 이어져 치료가 끝날 때까지 매달 함께합니다. 후원금은 일토선명상이 모아 대한불교조계종 사회복지재단에 전달합니다.</p><div class="pd-act"><button class="btn" data-ptclose>다음에 할게요</button><button class="btn fill" data-ptstep="2">이 아이와 결연하기</button></div>`;
+  if (st.step === 2) body = `${kid}<p class="pd-q">매달 얼마를 함께할까요?</p><div class="pd-amts">${PT_AMT.map(a => `<button type="button" data-ptamt="${a}" aria-pressed="${st.amt === a}">${(a / 10000)}만 원<small>매달</small></button>`).join('')}</div><label class="pd-own">직접 입력 <input id="ptown" type="number" min="10000" step="10000" inputmode="numeric" placeholder="예: 20000" value="${PT_AMT.includes(st.amt) ? '' : st.amt}"> 원</label><div class="pd-act"><button class="btn" data-ptstep="1">이전</button><button class="btn fill" data-ptstep="3">다음</button></div>`;
+  if (st.step === 3) body = `<form class="pd-form"><p class="pd-q">후원자 정보</p><label>이름 <input id="ptname" required maxlength="20" value="${esc(st.name)}" placeholder="홍길동"></label><label>연락처 <input id="pttel" type="tel" maxlength="20" value="${esc(st.tel)}" placeholder="010-0000-0000 (선택)"></label><p class="pd-s">테스트 모드에서는 입력한 정보가 어디에도 보내지지 않고 이 기기의 브라우저에만 남습니다.</p><div class="pd-sum"><span>${esc(x[0])} · 환우 ${st.i + 1}호</span><b>매달 ${st.amt.toLocaleString('ko-KR')}원</b></div><div class="pd-act"><button type="button" class="btn" data-ptstep="2">이전</button><button class="btn fill" type="submit">결연 신청하기</button></div></form>`;
+  if (st.step === 4) body = `<div class="pd-done"><div class="pd-ok" aria-hidden="true">✓</div><p class="pd-q">${esc(st.name)}님, ${esc(x[0])}와 이어졌습니다</p>${kid}<dl class="pd-dl"><dt>후원 금액</dt><dd>매달 ${st.amt.toLocaleString('ko-KR')}원</dd><dt>입금자명</dt><dd>환우 ${st.i + 1}호·${esc(st.name)}</dd><dt>신청일</dt><dd>${esc(st.at)}</dd></dl><p class="pd-s">실제 운영에서는 여기서 공식 후원 계좌 안내와 첫 소식 안내가 이어집니다. 지금은 테스트라 입금 안내를 보여 드리지 않습니다.</p><div class="pd-act"><button class="btn" data-ptcancel>테스트 결연 취소</button><button class="btn fill" data-ptclose>확인</button></div></div>`;
+  dlg.innerHTML = `<div class="pd-in">${head}${body}</div>`;
+  const f = dlg.querySelector('input'); if (f && st.step === 3) setTimeout(() => f.focus(), 30);
+}
+function ptReadAmt() { const o = document.getElementById('ptown'); if (o && o.value) { const v = Math.round(+o.value / 1000) * 1000; if (v >= 10000) ptState.amt = v; } }
+function ptClick(e) {
+  const t = e.target.closest('button'); if (!t) return;
+  if ('ptclose' in t.dataset) { document.getElementById('ptdlg').close(); return; }
+  if (t.dataset.ptamt) { ptState.amt = +t.dataset.ptamt; const o = document.getElementById('ptown'); if (o) o.value = ''; ptDraw(); return; }
+  if (t.dataset.ptstep) { if (ptState.step === 2) ptReadAmt(); if (ptState.step === 3) { ptState.name = document.getElementById('ptname').value.trim(); ptState.tel = document.getElementById('pttel').value.trim(); } ptState.step = +t.dataset.ptstep; ptDraw(); return; }
+  if ('ptcancel' in t.dataset) { const o = ptLoad(); delete o[ptState.i]; ptSave(o); ptMark(); document.getElementById('ptdlg').close(); toast('테스트 결연을 취소했습니다.'); }
+}
+function ptSubmit() {
+  const n = document.getElementById('ptname').value.trim(); if (!n) return;
+  ptState.name = n; ptState.tel = document.getElementById('pttel').value.trim();
+  ptState.at = new Date().toLocaleDateString('ko-KR');
+  const o = ptLoad(); o[ptState.i] = { amt: ptState.amt, name: ptState.name, tel: ptState.tel, at: ptState.at }; ptSave(o);
+  ptState.step = 4; ptDraw(); ptMark();
+}
+function ptMark() { const o = ptLoad(); document.querySelectorAll('[data-ptc]').forEach(c => { const k = +c.dataset.ptc; c.classList.toggle('taken', !!o[k]); const b = c.querySelector('[data-ptx]'); if (b) b.textContent = o[k] ? '결연 중 · 테스트' : '이 아이와 결연하기 · 테스트'; }); }
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ptx]'); if (b) { e.preventDefault(); ptOpen(+b.dataset.ptx); } });
 function orgHTML(withIlto) {
   return `${MODE === 'v1' ? `<nav class="ztabs otabs" aria-label="KONG FOUNDATION">${[['about', '네 가지 뜻'], ['programs', '1·2·3 후원 사업'], ['return', '수익이 후원이 되는 길'], ['patient', '1인 1환우'], ['field', '현장 기록']].map(x => `<button data-go="${x[0]}">${x[1]}</button>`).join('')}</nav>` : ''}
 <section class="banner"><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이로 남우강이 흐르는 라오스 농키아우 마을">
@@ -180,8 +228,9 @@ function orgHTML(withIlto) {
 
 <section class="band" id="about"><div class="in">
   <h2 style="margin-bottom:22px">123KONG이 품은 네 가지 뜻</h2>
-  <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고, 그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다. 그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
-  <div class="kong">${K.kong.map(k => `<div><b>${k[0]}</b><span>${esc(k[1])}</span><span class="mut">${esc(k[2])}</span></div>`).join('')}</div>
+  <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고,<br>그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다.<br>그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
+  <div class="kloop">${K.kong.map((k, i) => `<figure class="kcard"><img src="${['assets/f/offering.webp', 'assets/p/051.webp', 'assets/f/kids.webp', 'assets/f/forest.webp'][i]}" alt="" loading="lazy"><b>${k[0]}</b><figcaption><span>${esc(k[1])}</span><em>${esc(k[2])}</em></figcaption></figure>${i < 3 ? '<i class="karr" aria-hidden="true"></i>' : ''}`).join('')}</div>
+  <div class="kback" aria-hidden="true"><span>또 다른 생명의 씨앗으로 · 다시 Kindness로</span></div>
   <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 123KONG의 정신입니다.</p>
 </div></section>
 
@@ -209,9 +258,14 @@ function orgHTML(withIlto) {
   </div>
 </div>
 <p class="pt-note">아래 카드는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 사진은 AI로 만든 이미지이고 이야기도 지어낸 것으로, 실제 환우가 아닙니다. 실제 사진과 이야기는 재단이 보호자 동의를 받은 뒤 등록합니다.</p>
-<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card"><div class="pt-ph" style="--bg:${x[5]}"><img src="assets/k/${i + 1}.webp" alt="${esc(x[0])}, ${x[1]}살 (AI로 만든 예시 사진)" loading="lazy" width="640" height="640"><span>AI 생성 예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button disabled>실제 환우 등록 후 결연</button></div></article>`).join('')}</div>`).join('')}</div>
+<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card${ptTaken(i) ? ' taken' : ''}" data-ptc="${i}"><div class="pt-ph" style="--bg:${x[5]}"><img src="assets/k/${i + 1}.webp" alt="${esc(x[0])}, ${x[1]}살 (AI로 만든 예시 사진)" loading="lazy" width="640" height="640"><span>AI 생성 예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button data-ptx="${i}"${dup ? ' tabindex="-1"' : ''}>${ptTaken(i) ? '결연 중 · 테스트' : '이 아이와 결연하기 · 테스트'}</button></div></article>`).join('')}</div>`).join('')}</div>
 <div class="in">
-  <ol class="pt-steps"><li><b>아이를 고릅니다</b><span>마음이 가는 환우 번호를 정합니다.</span></li><li><b>지정해 입금합니다</b><span>입금자명에 '환우 번호·성함'을 적습니다.</span></li><li><b>재단에 전달됩니다</b><span>일토선명상이 모아 조계종 사회복지재단에 전합니다.</span></li></ol>
+  <ol class="pt-flow" aria-label="결연 순서">
+    <li><i><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i><small>01</small><b>한 아이와 인연을 맺습니다</b><span>마음이 닿는 환우 한 명을 정합니다.</span></li>
+    <li><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></i><small>02</small><b>매달 함께합니다</b><span>입금자명에 '환우 번호·성함'을 적어 보냅니다.</span></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3 20h18"/></svg></i><small>03</small><b>일토선명상이 모아</b><span>후원금을 투명하게 모아 한 번에 전합니다.</span></li>
+    <li><i><svg viewBox="0 0 24 24"><path d="M13 10.6s-3.6-2.2-3.6-4.8a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.6-3.6 4.8-3.6 4.8z"/><path d="M2.5 13.5h3v7h-3z"/><path d="M5.5 14.5h2.8l3.7 1.4h2.6a1.4 1.4 0 0 1 0 2.8h-3.3"/><path d="M14.4 18.5l4.4-2.2a1.5 1.5 0 0 1 1.6 2.5L15.2 21H9.3l-3.8-1.3"/></svg></i><small>04</small><b>아이의 치료로 이어집니다</b><span>조계종 사회복지재단이 치료비와 쉼터에 씁니다.</span></li>
+  </ol>
   <div class="acct" id="acct">
     <div class="soon" aria-label="일토선명상 공식 후원 계좌 · 준비 중">
       <h3>일토선명상 공식 후원 계좌</h3>
