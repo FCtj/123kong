@@ -183,10 +183,12 @@ function orgHTML(withIlto) {
 
 <section class="band gband" id="return"><div class="in">
   <div class="sh"><div><h2>상점 수익이 후원이 되는 길</h2><p class="mut">KONG MARKET의 수익금과 기부 물품이 1·2·3 현장으로 갑니다.</p></div>${to('shop', 'KONG MARKET 상점 가기', 'btn light')}</div>
-  <div class="flow">
-    <div><b>① KONG MARKET 구매</b><span class="mut">라오스 수공예품 · 침향 · 커피 · 망고</span></div>
-    <div><b>② 일토선명상 공식 계좌</b><span class="mut">수익금 · 후원금 · 기부 물품 취합</span></div>
-    <div><b>③ 1·2·3 후원 현장</b><span class="mut">기술학교 · 불발탄 재활 · 급식</span></div>
+  <div class="mflow" role="img" aria-label="KONG MARKET에서 구매하면 수익금이 일토선명상 공식 계좌로 입금되고, 그 돈이 1·2·3 후원 현장으로 전달됩니다">
+    <div class="mnode" style="--k:0s"><i><svg viewBox="0 0 24 24"><path d="M5.5 8h13l-1.2 12H6.7L5.5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></i><small>STEP 1</small><b>KONG MARKET 구매</b><span>라오스 수공예품 · 침향 · 커피 · 망고</span></div>
+    <div class="mtrack"><em>수익금 입금</em><s></s><s></s><s></s></div>
+    <div class="mnode" style="--k:2s"><i><svg viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7"/><path d="M3 20h18"/></svg></i><small>STEP 2</small><b>일토선명상 공식 계좌</b><span>수익금 · 후원금 · 기부 물품 취합</span></div>
+    <div class="mtrack"><em>현장 전달</em><s></s><s></s><s></s></div>
+    <div class="mnode" style="--k:4s"><i><svg viewBox="0 0 24 24"><path d="M13 10.6s-3.6-2.2-3.6-4.8a1.9 1.9 0 0 1 3.6-.9 1.9 1.9 0 0 1 3.6.9c0 2.6-3.6 4.8-3.6 4.8z"/><path d="M2.5 13.5h3v7h-3z"/><path d="M5.5 14.5h2.8l3.7 1.4h2.6a1.4 1.4 0 0 1 0 2.8h-3.3"/><path d="M14.4 18.5l4.4-2.2a1.5 1.5 0 0 1 1.6 2.5L15.2 21H9.3l-3.8-1.3"/></svg></i><small>STEP 3</small><b>1·2·3 후원 현장</b><span>기술학교 · 불발탄 재활 · 급식</span></div>
   </div>
 </div></section>
 

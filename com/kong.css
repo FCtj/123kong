@@ -226,6 +226,26 @@ dialog::backdrop{background:rgba(20,12,8,.6)}
 .gband{background:var(--grn);color:var(--grnink)}
 .gband .flow div{background:rgba(255,255,255,.1);color:var(--grnink)}
 .gband .mut{color:rgba(241,248,238,.8)}
+/* money flow visual */
+.mflow{display:grid;grid-template-columns:minmax(0,1fr) minmax(70px,150px) minmax(0,1fr) minmax(70px,150px) minmax(0,1fr);align-items:start;margin-top:30px}
+.mnode{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.mnode i{width:clamp(84px,9vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.35);margin-bottom:10px;animation:mpulse 6s var(--k) ease-in-out infinite}
+.mnode svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mnode small{font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.7}
+.mnode b{font-size:clamp(17px,1.6vw,20px)}
+.mnode span{font-size:14px;opacity:.8;max-width:16em}
+@keyframes mpulse{0%,100%{transform:none;background:rgba(255,255,255,.1);color:inherit;box-shadow:none}8%,22%{transform:scale(1.08);background:#fff3cf;color:#3d2a06;box-shadow:0 0 0 10px rgba(255,243,207,.18),0 12px 30px rgba(0,0,0,.25)}30%{transform:none;background:rgba(255,255,255,.1);color:inherit;box-shadow:none}}
+.mtrack{position:relative;height:clamp(84px,9vw,112px)}
+.mtrack::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px dashed rgba(255,255,255,.4)}
+.mtrack::after{content:"";position:absolute;right:-2px;top:50%;width:10px;height:10px;border-top:2px solid rgba(255,255,255,.6);border-right:2px solid rgba(255,255,255,.6);transform:translateY(-50%) rotate(45deg)}
+.mtrack em{position:absolute;left:50%;top:calc(50% + 14px);transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;opacity:.85}
+.mtrack s{position:absolute;top:50%;left:0;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#f3c969;box-shadow:0 2px 8px rgba(0,0,0,.25);text-decoration:none;animation:mcoin 3s linear infinite}
+.mtrack s::before{content:"₩";position:absolute;inset:0;display:grid;place-items:center;font-size:12px;font-weight:800;color:#5a3d06}
+.mtrack s:nth-of-type(2){animation-delay:1s}.mtrack s:nth-of-type(3){animation-delay:2s}
+@keyframes mcoin{0%{left:0;opacity:0;transform:scale(.6)}15%{opacity:1;transform:none}85%{opacity:1}100%{left:calc(100% - 22px);opacity:0;transform:scale(.6)}}
+@media(max-width:760px){.mflow{grid-template-columns:minmax(0,1fr)}.mtrack{height:78px;width:2px;margin:6px auto}.mtrack::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed rgba(255,255,255,.4)}.mtrack::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%) rotate(135deg)}.mtrack em{left:16px;top:50%;transform:translateY(-50%)}.mtrack s{left:50%;top:0;margin:0 0 0 -11px;animation-name:mcoinv}}
+@keyframes mcoinv{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 22px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mnode i,.mtrack s{animation:none}.mtrack s{left:calc(50% - 11px)}}
 .progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media(max-width:900px){.progs{grid-template-columns:minmax(0,1fr)}}
 .prog{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
