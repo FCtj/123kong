@@ -303,6 +303,21 @@ function zenHTML() {
 }
 const zpara = s => s.split(/\n{2,}/).map(p => /^\[[^\]]+\]$/.test(p.trim()) ? `<p class="zc-tag">${esc(p.trim().slice(1, -1))}</p>` : (p.match(/^\[([^\]]+)\]\n/) ? `<p class="zc-tag">${esc(p.match(/^\[([^\]]+)\]/)[1])}</p><p>${esc(p.replace(/^\[[^\]]+\]\n/, '')).replace(/\n/g, '<br>')}</p>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)).join('');
 let zshow = true; try { zshow = localStorage.getItem('kong-zen-text') !== '0'; } catch (e) {}
+/* 소리 구간 찾기: 음원을 직접 분석해 목소리가 시작·끝나는 초를 잡고, 원고 따라가기를 그 구간에 맞춥니다. */
+const ZSPAN = {};
+const zspan = (src, cb) => {
+  if (ZSPAN[src]) return cb(ZSPAN[src]);
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC || !window.fetch) return;
+  fetch(src).then(r => r.arrayBuffer()).then(buf => new Promise((ok, no) => { const ac = new AC(); ac.decodeAudioData(buf, b => { ac.close && ac.close(); ok(b); }, no); })).then(b => {
+    const d = b.getChannelData(0), sr = b.sampleRate, w = Math.round(sr / 2), r = [];
+    for (let i = 0; i + w <= d.length; i += w) { let q = 0; for (let j = i; j < i + w; j += 8) q += d[j] * d[j]; r.push(Math.sqrt(q / (w / 8))); }
+    const sm = r.map((_, i) => { const a = r.slice(Math.max(0, i - 1), i + 2); return a.reduce((x, y) => x + y, 0) / a.length; });
+    const thr = [...r].sort((x, y) => x - y)[Math.floor(r.length * .9)] * .4;
+    let s0 = sm.findIndex(v => v >= thr), s1 = sm.length - 1; while (s1 > 0 && sm[s1] < thr) s1--;
+    const span = s0 >= 0 && s1 > s0 ? [s0 * .5, s1 * .5 + .5] : [0, b.duration];
+    ZSPAN[src] = span; cb(span);
+  }).catch(() => {});
+};
 const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h3.6v14H7zM13.4 5H17v14h-3.6z';
 function drawZen(scroll, autoplay) {
   const z = ZEN.days[zsel]; if (!z) return;
@@ -332,14 +347,16 @@ function drawZen(scroll, autoplay) {
     if (tx.offsetParent && Date.now() > zhold) tx.scrollTo({ top: Math.max(0, ps[i].offsetTop - tx.clientHeight * .09), behavior: smooth });
   };
   const au = document.getElementById('zaudio');
+  let sp = null;
+  if (au && tx) zspan(z.a, v => { sp = v; });
   if (au) {
     const b = document.querySelector('[data-zplay]'), fill = document.getElementById('zfill'), cur = document.getElementById('zcur');
     const sync = () => { b.innerHTML = ic(au.paused ? PLAY : PAUSE); b.classList.toggle('on', !au.paused); b.setAttribute('aria-label', au.paused ? `${zlabel(z)} ${z.t} 듣기` : '잠시 멈춤'); };
     au.addEventListener('play', sync); au.addEventListener('pause', sync);
-    au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); if (tx) follow(au.currentTime / d); });
+    au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); if (tx) follow(sp ? (au.currentTime - sp[0]) / (sp[1] - sp[0]) : au.currentTime / d); });
     document.getElementById('zbar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (au.duration || z.s) * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); });
     au.addEventListener('ended', () => { if (z.d) { zdone.add(z.d); saveZen(); } const n = ZEN.days.findIndex((x, k) => k > zsel && x.a); if (n > 0) { zsel = n; drawZen(false, true); } else drawZen(); });
-    ps.forEach((p, i) => { p.classList.add('seek'); p.title = '여기부터 듣기'; p.addEventListener('click', () => { if (getSelection && String(getSelection()).length > 1) return; const d = au.duration || z.s, st = wt.slice(0, i).reduce((a, b) => a + b, 0) / wsum; au.currentTime = Math.max(0, st * d - .3); zon = -1; zhold = 0; follow(st + 1e-4); au.play().catch(() => {}); }); });
+    ps.forEach((p, i) => { p.classList.add('seek'); p.title = '여기부터 듣기'; p.addEventListener('click', () => { if (getSelection && String(getSelection()).length > 1) return; const d = au.duration || z.s, st = wt.slice(0, i).reduce((a, b) => a + b, 0) / wsum; au.currentTime = Math.max(0, (sp ? sp[0] + st * (sp[1] - sp[0]) : st * d) - .3); zon = -1; zhold = 0; follow(st + 1e-4); au.play().catch(() => {}); }); });
     if (autoplay) au.play().catch(() => {});
   }
   document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span>${zlabel(x)}</span>${esc(x.t)}${x.d && zdone.has(x.d) ? ' <i>·</i>' : ''}</button></li>`).join('');
