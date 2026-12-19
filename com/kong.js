@@ -329,7 +329,7 @@ function drawZen(scroll, autoplay) {
     tx.classList.add('live');
     let t = Math.min(.999, Math.max(0, f)) * wsum, i = 0; while (i < ps.length - 1 && t >= wt[i]) { t -= wt[i]; i++; }
     if (i === zon) return; if (zon >= 0) ps[zon].classList.remove('on'); ps[i].classList.add('on'); zon = i;
-    if (tx.offsetParent && Date.now() > zhold) tx.scrollTo({ top: Math.max(0, ps[i].offsetTop - tx.clientHeight * .38), behavior: smooth });
+    if (tx.offsetParent && Date.now() > zhold) tx.scrollTo({ top: Math.max(0, ps[i].offsetTop - tx.clientHeight * .09), behavior: smooth });
   };
   const au = document.getElementById('zaudio');
   if (au) {
@@ -339,6 +339,7 @@ function drawZen(scroll, autoplay) {
     au.addEventListener('timeupdate', () => { const d = au.duration || z.s; fill.style.width = `${Math.min(100, au.currentTime / d * 100)}%`; cur.textContent = fmt(Math.floor(au.currentTime)); if (tx) follow(au.currentTime / d); });
     document.getElementById('zbar').addEventListener('click', e => { const r = e.currentTarget.getBoundingClientRect(); au.currentTime = (au.duration || z.s) * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); });
     au.addEventListener('ended', () => { if (z.d) { zdone.add(z.d); saveZen(); } const n = ZEN.days.findIndex((x, k) => k > zsel && x.a); if (n > 0) { zsel = n; drawZen(false, true); } else drawZen(); });
+    ps.forEach((p, i) => { p.classList.add('seek'); p.title = '여기부터 듣기'; p.addEventListener('click', () => { if (getSelection && String(getSelection()).length > 1) return; const d = au.duration || z.s, st = wt.slice(0, i).reduce((a, b) => a + b, 0) / wsum; au.currentTime = Math.max(0, st * d - .3); zon = -1; zhold = 0; follow(st + 1e-4); au.play().catch(() => {}); }); });
     if (autoplay) au.play().catch(() => {});
   }
   document.getElementById('zlist').innerHTML = ZEN.days.map((x, k) => `<li><button data-zsel="${k}"${k === zsel ? ' aria-current="true"' : ''}><span>${zlabel(x)}</span>${esc(x.t)}${x.d && zdone.has(x.d) ? ' <i>·</i>' : ''}</button></li>`).join('');

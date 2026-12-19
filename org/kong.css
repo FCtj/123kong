@@ -775,3 +775,10 @@ button.zd:hover{background:var(--mar);color:#fff}
 .zc-text .zc-tag{font-size:13px}
 .zc-play.has-text .zc-text{font-size:clamp(20px,1.7vw,25px);line-height:1.85;max-height:min(66vh,640px)}
 .zc-text.live .zc-tag{color:#efd9cb}
+.zc-text p{font-family:'Gowun Batang','Nanum Myeongjo','AppleMyungjo','Batang',serif;letter-spacing:.01em;word-break:keep-all}
+.zc-play.has-text .zc-text{line-height:2}
+.zc-text .zc-tag{font-family:'Gowun Batang',serif;font-style:normal;letter-spacing:.2em}
+
+.zc-text::after{content:"";display:block;height:calc(min(66vh,640px) - 6em)}
+.zc-text p.seek{cursor:pointer;border-radius:8px;margin-left:-10px;margin-right:-10px;padding:2px 10px;transition:color .8s ease,background .3s}
+.zc-text p.seek:hover{background:rgba(251,245,239,.07);color:#fffaf4}
