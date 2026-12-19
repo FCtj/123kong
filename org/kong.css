@@ -634,8 +634,10 @@ button.zd:hover{background:var(--mar);color:#fff}
 .zc-script summary{list-style:none;cursor:pointer;font-size:13px;color:rgba(251,245,239,.7);letter-spacing:.06em}
 .zc-script summary::-webkit-details-marker{display:none}
 .zc-script summary:hover{color:#fbf5ef}
-.zc-text{margin-top:16px;max-height:46vh;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(43,22,17,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;font-size:15.5px;line-height:1.95;color:rgba(251,245,239,.9)}
-.zc-text p{margin:0 0 1em}.zc-text p:last-child{margin:0}
+.zc-main{display:flex;flex-direction:column;align-items:center}
+.zc-text{margin-top:16px;max-height:46vh;-webkit-mask-image:linear-gradient(transparent,#000 7%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 7%,#000 88%,transparent);padding-top:34px;padding-bottom:64px;scrollbar-width:thin;scrollbar-color:rgba(251,245,239,.25) transparent;overflow:auto;padding:22px 24px;border-radius:16px;background:rgba(43,22,17,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);text-align:left;font-size:15.5px;line-height:1.95;color:rgba(251,245,239,.9)}
+.zc-text p{margin:0 0 1em}
+@media(min-width:1000px){.zc-in.wide{width:min(100%,1180px)}.zc-play.has-text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center;width:100%}.zc-play.has-text .zc-script{margin-top:0;text-align:left}.zc-play.has-text .zc-text{max-height:min(64vh,600px);font-size:16.5px}}.zc-text p:last-child{margin:0}
 .zc-text .zc-tag{margin:1.4em 0 .3em;font-size:12px;letter-spacing:.14em;color:#efd9cb}
 .zc-text .zc-tag:first-child{margin-top:0}
 .zc-frame{width:100%;height:200px;border:0;border-radius:16px;margin:32px 0 28px;background:rgba(255,255,255,.06)}
