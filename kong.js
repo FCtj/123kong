@@ -155,6 +155,21 @@ function shopHTML() {
 </div></section>`;
 }
 
+/* 1인 1환우 예시 카드: 이름·이야기는 모두 지어낸 예시입니다. 실제 환우 정보가 오면 이 목록을 바꿉니다. */
+const PTX = [
+  ['솜폰', 9, '축구공을 늘 품에 안고 다니는 아이. 병원에서도 친구들에게 공 차는 법을 가르쳐 줍니다.', '체육 선생님', '#2c1a10', '#e9dccb'],
+  ['녹', 6, '그림 그리기를 좋아해 병실 창문에 메콩강과 코끼리를 그려 붙였습니다.', '화가', '#1a1410', '#dfe6d8'],
+  ['캄라', 11, '동생을 아끼는 의젓한 누나. 치료가 끝나면 다시 학교에 가는 날을 손꼽아 기다립니다.', '간호사', '#20140c', '#e8d6cf'],
+  ['분미', 7, '노래를 부르면 병실이 환해지는 아이. 라오스 민요를 가장 좋아합니다.', '가수', '#2a1b12', '#dde3ea'],
+  ['씨부', 10, '수학 문제 푸는 시간을 가장 좋아합니다. 의사 선생님께 덧셈 퀴즈를 내곤 합니다.', '의사', '#18120c', '#ece2cf'],
+  ['라타', 5, '엄마 손을 꼭 잡고 잠드는 막내. 쉼터 마당의 닭들과 노는 것을 좋아합니다.', '동물 친구', '#2b1d14', '#e4ddea'],
+  ['퐁', 8, '스님께 배운 짧은 명상을 아침마다 혼자서도 해 봅니다.', '스님', '#16100a', '#dfe9e2'],
+  ['마니', 12, '영어 단어장을 늘 들고 다니는 아이. 한국어 인사말도 배우고 있습니다.', '통역사', '#241710', '#efe0d3']
+];
+const SKIN = ['#c98d62', '#b97d55', '#d29a6e', '#a96f4a', '#c48759', '#b5784f', '#cf9466', '#ad7350'];
+const SHIRT = ['#3f7d63', '#c46b4b', '#5a74a8', '#d1a23f', '#7d5aa0', '#3f8f9a', '#a8553f', '#5e8a3e'];
+const ptFace = (x, i) => { const k = SKIN[i % 8], c = SHIRT[i % 8], h = x[4], g = i % 2 === 1;
+  return `<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M14 110c2-24 17-36 36-36s34 12 36 36z" fill="${c}"/><rect x="43" y="62" width="14" height="14" rx="5" fill="${k}"/><circle cx="50" cy="44" r="21" fill="${k}"/>${g ? `<path d="M27 46c-3-18 8-29 23-29s27 11 23 29c-2-9-9-15-23-15s-21 6-23 15z" fill="${h}"/><path d="M27 44c-2 10-1 20 3 26M73 44c2 10 1 20-3 26" stroke="${h}" stroke-width="6" stroke-linecap="round" fill="none"/>` : `<path d="M29 41c0-14 9-22 21-22s21 8 21 22c-5-7-12-9-21-9s-16 2-21 9z" fill="${h}"/>`}<circle cx="42" cy="46" r="2.2" fill="#2a1a10"/><circle cx="58" cy="46" r="2.2" fill="#2a1a10"/><path d="M43 54c4 4 10 4 14 0" stroke="#7a3d2a" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="37" cy="52" r="3.5" fill="#e88" opacity=".35"/><circle cx="63" cy="52" r="3.5" fill="#e88" opacity=".35"/></svg>`; };
 function orgHTML(withIlto) {
   return `
 <section class="banner"><img src="assets/h/nongkhiaw.webp" alt="푸른 산 사이로 남우강이 흐르는 라오스 농키아우 마을">
@@ -168,12 +183,6 @@ function orgHTML(withIlto) {
   <p class="quote">자비와 친절(Kindness)은 배움과 자립의 기회(Opportunity)를 만들고, 그 기회는 함께 살아가는 이웃(Neighbour)에게 새로운 희망이 된다. 그리고 그 희망은 나눔의 실천(Giving)을 통해 또 다른 생명의 씨앗으로 이어진다.</p>
   <div class="kong">${K.kong.map(k => `<div><b>${k[0]}</b><span>${esc(k[1])}</span><span class="mut">${esc(k[2])}</span></div>`).join('')}</div>
   <p class="mut" style="margin-top:26px">작은 콩 한 알에서 시작되는 변화, 그것이 123KONG의 정신입니다.</p>
-</div></section>
-
-<section class="band nat-band"><div class="in">
-  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>우리가 함께 지키고 싶은 라오스</h2><p class="mut">숲과 강이 그대로 살아 있는 땅. 그 곁의 이웃이 자연을 해치지 않고도 스스로 살아가도록 돕습니다.</p></div></div>
-  ${NATURE}
-  <div class="strip3"><figure><img src="assets/h/school.webp" alt="라오스 학교 나무 심기 행사에 함께한 스님과 아이들" loading="lazy"><figcaption>라오스 학교 나무 심기 행사</figcaption></figure><figure><img src="assets/f/kids.webp" alt="현장의 아이들" loading="lazy"><figcaption>현장의 아이들</figcaption></figure><figure><img src="assets/f/forest.webp" alt="숲길" loading="lazy"><figcaption>숲길</figcaption></figure></div>
 </div></section>
 
 <section class="band pale" id="programs"><div class="in">
@@ -199,7 +208,8 @@ function orgHTML(withIlto) {
     <div class="pt-facts"><div><b>2011</b><span>비엔티안 라오스 지부</span></div><div><b>1 : 1</b><span>후원자 한 분 · 환우 한 명</span></div><div><b>국립아동병원</b><span>치료비 · 가족 쉼터</span></div></div></div>
   </div>
 </div>
-<div class="pt-rail" aria-label="결연을 기다리는 환우">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${[1, 2, 3, 4, 5, 6, 7, 8].map(n => `<article class="pt-card"><div class="pt-ph"><svg viewBox="0 0 100 120" aria-hidden="true"><circle cx="50" cy="44" r="22"/><path d="M12 120c2-26 18-40 38-40s36 14 38 40z"/></svg><span>사진 등록 예정</span></div><div class="pt-bd"><small>환우 ${n}호 · 결연 대기</small><b>이 자리에 아이의 이야기가 들어갑니다</b><p>재단이 보호자 동의를 받은 사진과 이야기를 등록하면 공개됩니다.</p><button data-pt="환우 ${n}호"${dup ? ' tabindex="-1"' : ''}>이 아이와 결연하기</button></div></article>`).join('')}</div>`).join('')}</div>
+<p class="pt-note">아래 카드는 화면 구성을 보여 드리기 위한 <b>예시</b>입니다. 그림과 이야기는 실제 환우가 아니며, 실제 사진과 이야기는 재단이 보호자 동의를 받은 뒤 등록합니다.</p>
+<div class="pt-rail" aria-label="결연 카드 예시">${[0, 1].map(dup => `<div class="pt-set"${dup ? ' aria-hidden="true"' : ''}>${PTX.map((x, i) => `<article class="pt-card"><div class="pt-ph" style="--bg:${x[5]}">${ptFace(x, i)}<span>예시</span></div><div class="pt-bd"><small>환우 ${i + 1}호 · 예시</small><b>${esc(x[0])}, ${x[1]}살</b><p>${esc(x[2])}</p><p class="pt-dream">꿈 · ${esc(x[3])}</p><button disabled>실제 환우 등록 후 결연</button></div></article>`).join('')}</div>`).join('')}</div>
 <div class="in">
   <ol class="pt-steps"><li><b>아이를 고릅니다</b><span>마음이 가는 환우 번호를 정합니다.</span></li><li><b>지정해 입금합니다</b><span>입금자명에 '환우 번호·성함'을 적습니다.</span></li><li><b>재단에 전달됩니다</b><span>일토선명상이 모아 조계종 사회복지재단에 전합니다.</span></li></ol>
   <div class="acct" id="acct">
@@ -224,6 +234,12 @@ function orgHTML(withIlto) {
   <div class="sh"><div><h2>현장 기록 · 스님과 아이들</h2><p class="mut">현장에서 이어 온 인연을 담은 사진입니다. 몇 초마다 한 칸씩 다른 사진으로 바뀝니다.</p></div></div>
   <div class="gal" id="gal"></div>
   <p class="sm mut" style="margin-top:12px">사진: 일토스님 페이스북 사진첩</p>
+</div></section>
+
+<section class="band nat-band"><div class="in">
+  <div class="sh"><div><span class="eyebrow">LAOS · 청정 자연</span><h2>우리가 함께 지키고 싶은 라오스</h2><p class="mut">숲과 강이 그대로 살아 있는 땅. 그 곁의 이웃이 자연을 해치지 않고도 스스로 살아가도록 돕습니다.</p></div></div>
+  ${NATURE}
+  <div class="strip3"><figure><img src="assets/h/school.webp" alt="라오스 학교 나무 심기 행사에 함께한 스님과 아이들" loading="lazy"><figcaption>라오스 학교 나무 심기 행사</figcaption></figure><figure><img src="assets/f/kids.webp" alt="현장의 아이들" loading="lazy"><figcaption>현장의 아이들</figcaption></figure><figure><img src="assets/f/forest.webp" alt="숲길" loading="lazy"><figcaption>숲길</figcaption></figure></div>
 </div></section>
 ${withIlto ? iltoHTML(true) : ''}`;
 }

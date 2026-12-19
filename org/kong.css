@@ -701,3 +701,11 @@ button.zd:hover{background:var(--mar);color:#fff}
 #return .sh p{margin-left:auto;margin-right:auto}
 .pt-card{width:clamp(220px,19vw,260px)}
 .pt-ph{aspect-ratio:1}
+
+.pt-ph{background:var(--bg,#efe3d2)}
+.pt-ph svg{width:74%}
+.pt-ph span{background:#1f2a24;color:#fff}
+.pt-dream{font-size:12px!important;font-weight:700;color:var(--grntx)!important}
+.pt-bd button:disabled{opacity:.55;cursor:default;border-style:dashed}
+.pt-bd button:disabled:hover{background:none;color:inherit}
+.pt-note{max-width:1240px;margin:28px auto -28px;padding:0 var(--gut);font-size:13px;color:#6b746e}
