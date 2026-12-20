@@ -2,6 +2,8 @@
 {
 const K = window.KONG, HAND = window.KONG_HAND || [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* 영어·라오어 화면일 때만 값이 있습니다(i18n.js). 한국어 화면에서는 null */
+const I18 = window.KongI18n && window.KongI18n.lang !== 'ko' ? window.KongI18n : null;
 const won = n => n.toLocaleString('ko-KR') + '원';
 const ALL = [...HAND.map(h => ({ ...h, brand: 'LDWDC 수공예', ref: h.id, ask: true })), ...K.goods];
 const byId = Object.fromEntries(ALL.map(p => [p.id, p]));
@@ -375,7 +377,7 @@ function drawZen(scroll, autoplay) {
   <p class="zc-sub">일토스님 낭독 · ${fmt(z.s)}</p>
   ${z.a ? `<button class="zc-btn" data-zplay aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic(PLAY)}</button><audio id="zaudio" src="${esc(z.a)}" preload="metadata"></audio><div class="zc-bar" id="zbar"><i id="zfill"></i></div><p class="zc-time"><span id="zcur">0:00</span> / ${fmt(z.s)}</p>` : CAN_FRAME ? `<iframe class="zc-frame" src="https://suno.com/embed/${encodeURIComponent(z.id)}" title="${esc(zlabel(z) + ' ' + z.t)} 듣기" allow="autoplay; encrypted-media; fullscreen"></iframe>` : `<a class="zc-btn" href="${url}" target="_blank" rel="noopener" aria-label="${esc(zlabel(z) + ' ' + z.t)} 듣기">${ic('M8 5v14l11-7z')}</a>`}
   <div class="zc-nav"><button data-zgo="-1"${zsel === 0 ? ' disabled' : ''}>이전 날</button>${z.d ? `<button class="zc-done" data-zdone="${z.d}" aria-pressed="${zdone.has(z.d)}">${zdone.has(z.d) ? '오늘의 명상을 마쳤습니다' : '명상을 마쳤어요'}</button>` : '<span></span>'}<button data-zgo="1"${zsel === ZEN.days.length - 1 ? ' disabled' : ''}>다음 날</button></div></div>
-  ${txt ? `<details class="zc-script"${zshow ? ' open' : ''}><summary>${z.d ? '낭독 원고' : '노랫말'}</summary><div class="zc-text" id="ztext">${zpara(txt)}</div></details>` : ''}</div>`;
+  ${txt ? `<details class="zc-script"${zshow ? ' open' : ''}><summary>${z.d ? '낭독 원고' : '노랫말'}</summary>${I18 ? '<p class="zc-orig">낭독과 원고는 한국어 원문입니다. 스님의 목소리를 따라 소리로 들어 보세요.</p>' : ''}<div class="zc-text" id="ztext" lang="ko">${zpara(txt)}</div></details>` : ''}</div>`;
   const zin = document.querySelector('.zc-in'); if (zin) zin.classList.toggle('wide', !!txt);
   const sc = document.querySelector('.zc-script'); if (sc) sc.addEventListener('toggle', () => { zshow = sc.open; try { localStorage.setItem('kong-zen-text', zshow ? '1' : '0'); } catch (e) {} });
   const tx = document.getElementById('ztext'); let zhold = 0;
@@ -430,7 +432,7 @@ function drawGrid() {
   const grid = document.getElementById('grid'); if (!grid) return;
   const q = query.trim().toLowerCase();
   const toks = q.split(/\s+/).filter(Boolean);
-  const list = ALL.filter(p => (cat === 'all' || (cat === 'fav' ? favs.has(p.id) : p.cat === cat)) && toks.every(t => [p.id, p.ko, p.en, p.brand, p.desc, CATN[p.cat]].join(' ').toLowerCase().includes(t)));
+  const list = ALL.filter(p => (cat === 'all' || (cat === 'fav' ? favs.has(p.id) : p.cat === cat)) && toks.every(t => [p.id, p.ko, p.en, p.brand, p.desc, CATN[p.cat], ...(I18 ? [p.enName, p.lo, I18.t(p.desc), I18.t(p.brand), I18.t(CATN[p.cat])] : [])].join(' ').toLowerCase().includes(t)));
   grid.innerHTML = list.slice(0, shown).map(p => cardHTML(p)).join('');
   const mb = document.getElementById('moreBtn');
   if (mb) { mb.hidden = list.length <= shown; mb.textContent = `상품 더 보기 (${Math.min(shown, list.length)} / ${list.length})`; }
@@ -461,7 +463,7 @@ function openProduct(id) {
    <div class="ph">${imgHTML(p)}</div>
    <div class="bd">
      <div class="mut sm">${esc(p.ref ? 'Ref ' + p.ref + ' · ' + CATN[p.cat] : p.brand + ' · ' + CATN[p.cat])}</div>
-     <h3>${esc(p.ko)}</h3><div class="mut">${esc(p.en)}</div>
+     <h3>${esc(p.ko)}</h3><div class="mut"${I18 ? ' data-ko lang="ko"' : ''}>${esc(I18 ? p.ko : p.en)}</div>
      <p>${esc(p.desc)}</p>
      ${p.size ? `<div><span class="mut">크기·구성</span> ${esc(p.size)}</div>` : ''}
      ${p.opts ? `<div class="opts" role="radiogroup" aria-label="옵션">${p.opts.map((o, i) => `<label><span><input type="radio" name="opt" value="${i}" ${i ? '' : 'checked'}>${esc(o[0])}</span><b>${won(o[1])}</b></label>`).join('')}</div>` : ''}
@@ -583,6 +585,7 @@ window.Kong = {
       if (t.id === 'pdX') return document.getElementById('pd').close();
       if (t.id === 'ask') {
         const p = byId[document.getElementById('pd').dataset.id], o = optLabel();
+        if (I18) { const on = o ? I18.t(o[0]) || o[0] : ''; return copy(`[KONG MARKET purchase inquiry] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.enName || p.en}${on ? ' (' + on + ')' : ''}: I would like to buy this item. / ${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.'); }
         return copy(`[KONG MARKET 구매 문의] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.');
       }
     });

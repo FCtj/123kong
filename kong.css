@@ -877,3 +877,5 @@ footer .in{grid-template-columns:1.4fr 1fr}
   .pd-act .btn{width:100%;justify-content:center}
 }
 .pt-facts span{word-break:keep-all}
+/* 영어·라오어 화면: 낭독 원고는 한국어 원문이라는 안내 */
+.zc-orig{margin:10px 0 0;font-size:13px;line-height:1.6;color:rgba(251,245,239,.62)}
