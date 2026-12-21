@@ -4,6 +4,9 @@ const K = window.KONG, HAND = window.KONG_HAND || [];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 /* 영어·라오어 화면일 때만 값이 있습니다(i18n.js). 한국어 화면에서는 null */
 const I18 = window.KongI18n && window.KongI18n.lang !== 'ko' ? window.KongI18n : null;
+/* 접속 기록용 신호. 홈페이지에서만 track.js가 받아 익명으로 보냅니다(아티팩트에서는 받는 쪽이 없어 아무 일도 없음).
+   이름·연락처 같은 개인 정보는 절대 넣지 않습니다. */
+const kev = (ev, label) => { try { dispatchEvent(new CustomEvent('kong:ev', { detail: { ev, label: label == null ? null : String(label), path: (document.getElementById('app') || {}).dataset?.view || null } })); } catch (e) {} };
 const won = n => n.toLocaleString('ko-KR') + '원';
 const ALL = [...HAND.map(h => ({ ...h, brand: 'LDWDC 수공예', ref: h.id, ask: true })), ...K.goods];
 const byId = Object.fromEntries(ALL.map(p => [p.id, p]));
@@ -178,6 +181,7 @@ function ptOpen(i) {
   const rec = ptLoad()[i];
   ptState = { i, step: rec ? 4 : 1, amt: rec ? rec.amt : PT_AMT[0], name: rec ? rec.name : '', tel: rec ? rec.tel : '', at: rec ? rec.at : '' };
   ptDraw(); if (!dlg.open) dlg.showModal();
+  kev('pt_open', `환우 ${i + 1}호`);
 }
 function ptDraw() {
   const st = ptState, dlg = document.getElementById('ptdlg');
@@ -198,7 +202,7 @@ function ptClick(e) {
   const t = e.target.closest('button'); if (!t) return;
   if ('ptclose' in t.dataset) { document.getElementById('ptdlg').close(); return; }
   if (t.dataset.ptamt) { ptState.amt = +t.dataset.ptamt; const o = document.getElementById('ptown'); if (o) o.value = ''; ptDraw(); return; }
-  if (t.dataset.ptstep) { if (ptState.step === 2) ptReadAmt(); if (ptState.step === 3) { ptState.name = document.getElementById('ptname').value.trim(); ptState.tel = document.getElementById('pttel').value.trim(); } ptState.step = +t.dataset.ptstep; ptDraw(); return; }
+  if (t.dataset.ptstep) { if (ptState.step === 2) ptReadAmt(); if (ptState.step === 3) { ptState.name = document.getElementById('ptname').value.trim(); ptState.tel = document.getElementById('pttel').value.trim(); } ptState.step = +t.dataset.ptstep; ptDraw(); if (ptState.step > 1) kev('pt_step' + ptState.step, `환우 ${ptState.i + 1}호`); return; }
   if ('ptcancel' in t.dataset) { const o = ptLoad(); delete o[ptState.i]; ptSave(o); ptMark(); document.getElementById('ptdlg').close(); toast('테스트 결연을 취소했습니다.'); }
 }
 function ptSubmit() {
@@ -207,6 +211,7 @@ function ptSubmit() {
   ptState.at = new Date().toLocaleDateString('ko-KR');
   const o = ptLoad(); o[ptState.i] = { amt: ptState.amt, name: ptState.name, tel: ptState.tel, at: ptState.at }; ptSave(o);
   ptState.step = 4; ptDraw(); ptMark();
+  kev('pt_apply', `환우 ${ptState.i + 1}호 · ${ptState.amt}`);
 }
 function ptMark() { const o = ptLoad(); document.querySelectorAll('[data-ptc]').forEach(c => { const k = +c.dataset.ptc; c.classList.toggle('taken', !!o[k]); const b = c.querySelector('[data-ptx]'); if (b) b.textContent = o[k] ? '결연 중 · 테스트' : '이 아이와 결연하기 · 테스트'; }); }
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-ptx]'); if (b) { e.preventDefault(); ptOpen(+b.dataset.ptx); } });
@@ -426,7 +431,9 @@ const badge = p => p.cat === 'g' || p.cat === 'k' || p.cat === 'm' ? '<span clas
 function cardHTML(p, rank) {
   return `<div class="card">${rank ? `<span class="rk">${rank}</span>` : ''}<button class="open" data-p="${esc(p.id)}"><div class="ph">${imgHTML(p)}</div><div class="br">${esc(p.ref ? 'Ref ' + p.ref : p.brand)}</div><div class="nm">${esc(p.ko)}</div>${priceHTML(p)}<div class="meta"><span>♡ 찜 ${(p.likes || 0).toLocaleString('ko-KR')}</span><span>리뷰 ${(p.reviews || 0).toLocaleString('ko-KR')}</span></div>${badge(p)}</button><button class="heart" data-fav="${esc(p.id)}" aria-pressed="${favs.has(p.id)}" aria-label="${esc(p.ko)} 관심">${HEART}</button></div>`;
 }
-function setQuery(v) { query = v; shown = PAGE; document.querySelectorAll('.qin').forEach(i => { if (i.value !== v) i.value = v; }); drawGrid(); }
+let qTimer;
+function setQuery(v) { clearTimeout(qTimer); const qv = String(v || '').trim(); if (qv.length > 1) qTimer = setTimeout(() => kev('search', qv.slice(0, 60)), 1500);
+  query = v; shown = PAGE; document.querySelectorAll('.qin').forEach(i => { if (i.value !== v) i.value = v; }); drawGrid(); }
 const PAGE = 20; let shown = PAGE;
 function drawGrid() {
   const grid = document.getElementById('grid'); if (!grid) return;
@@ -450,6 +457,7 @@ const toGoods = () => document.getElementById('goods')?.scrollIntoView({ behavio
 function favCount() { const el = document.getElementById('favn'); if (el) { el.textContent = favs.size; el.hidden = !favs.size; } }
 function toggleFav(id) {
   favs.has(id) ? favs.delete(id) : favs.add(id); saveFav();
+  if (favs.has(id)) kev('fav', `${id} ${(byId[id] || {}).ko || ''}`.trim());
   document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.setAttribute('aria-pressed', favs.has(id)));
   favCount();
   if (cat === 'fav') drawGrid();
@@ -457,6 +465,7 @@ function toggleFav(id) {
 
 function openProduct(id) {
   const p = byId[id]; if (!p) return;
+  kev('product', `${p.id} ${p.ko}`);
   const d = document.getElementById('pd');
   const basis = p.ask ? '공급 단가 협의가 끝나면 가격을 표시합니다.' : '';
   d.querySelector('.pd').innerHTML = `
@@ -539,6 +548,7 @@ window.Kong = {
     let pendingFav = false;
     const show = v => {
       root.dataset.view = v;
+      kev('view', v);
       main.innerHTML = views[v]();
       if (window.KongI18n) KongI18n.apply(root);
       if (v === 'shop') { cat = 'all'; query = ''; document.querySelectorAll('.qin').forEach(i => i.value = ''); drawGrid(); startSlider(); if (pendingFav) { pendingFav = false; setCat('fav'); setTimeout(toGoods, 50); } }
@@ -557,10 +567,10 @@ window.Kong = {
       const t = e.target.closest('button,a'); if (!t) return;
       if (t.dataset.fav) { e.stopPropagation(); toggleFav(t.dataset.fav); if (t.id === 'pdFav') t.textContent = favs.has(t.dataset.fav) ? '관심 상품' : '관심 담기'; return; }
       if (t.dataset.p) return openProduct(t.dataset.p);
-      if ('zplay' in t.dataset) { const a = document.getElementById('zaudio'); if (a) a.paused ? a.play().catch(() => {}) : a.pause(); return; }
+      if ('zplay' in t.dataset) { const a = document.getElementById('zaudio'); if (a) { if (a.paused) { a.play().catch(() => {}); const z = ZEN.days[zsel]; if (z && !a.currentTime) kev('zen_play', z.d ? `${z.d}일차 ${z.t}` : z.t); } else a.pause(); } return; }
       if (t.dataset.zsel) { zsel = +t.dataset.zsel; return drawZen(true); }
       if (t.dataset.zgo) { zsel = Math.min(ZEN.days.length - 1, Math.max(0, zsel + +t.dataset.zgo)); return drawZen(); }
-      if (t.dataset.zdone) { const n = +t.dataset.zdone; zdone.has(n) ? zdone.delete(n) : zdone.add(n); saveZen(); drawZen(); return; }
+      if (t.dataset.zdone) { const n = +t.dataset.zdone; if (!zdone.has(n)) { const z = ZEN.days[zsel]; kev('zen_done', z ? `${z.d}일차 ${z.t}` : `${n}일차`); } zdone.has(n) ? zdone.delete(n) : zdone.add(n); saveZen(); drawZen(); return; }
       if (t.dataset.c) { setCat(t.dataset.c === cat && !('scroll' in t.dataset) ? 'all' : t.dataset.c); if ('scroll' in t.dataset) toGoods(); return; }
       if (t.dataset.best) { document.querySelectorAll('[data-best]').forEach(b => b.setAttribute('aria-selected', b === t)); document.querySelectorAll('[data-bp]').forEach(r => r.hidden = r.dataset.bp !== t.dataset.best); return; }
       if ('org' in t.dataset && t.tagName === 'BUTTON') { if (MODE === 'v1') location.hash = 'org'; else location.href = LINKS.org; return; }
@@ -584,6 +594,7 @@ window.Kong = {
       if (t.id === 'moreBtn') { shown += PAGE; drawGrid(); return; }
       if (t.id === 'pdX') return document.getElementById('pd').close();
       if (t.id === 'ask') {
+        { const ap = byId[document.getElementById('pd').dataset.id]; if (ap) kev('ask', `${ap.id} ${ap.ko}`); }
         const p = byId[document.getElementById('pd').dataset.id], o = optLabel();
         if (I18) { const on = o ? I18.t(o[0]) || o[0] : ''; return copy(`[KONG MARKET purchase inquiry] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.enName || p.en}${on ? ' (' + on + ')' : ''}: I would like to buy this item. / ${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.'); }
         return copy(`[KONG MARKET 구매 문의] ${p.ref ? 'Ref ' + p.ref + ' ' : ''}${p.ko}${o ? ' (' + o[0] + ')' : ''} 상품을 구매하고 싶습니다.`, '문의 문구를 복사했습니다. 문의 창구에 붙여 주세요.');

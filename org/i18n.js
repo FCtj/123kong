@@ -610,7 +610,7 @@ const walk = root => {
   els.forEach(attrs);
 };
 const sw = () => { const box = document.querySelector('header .tools-r'); if (!box || box.querySelector('.langsw')) return; const d = document.createElement('div'); d.className = 'langsw'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'Language'); d.innerHTML = LANGS.map(([c, t]) => `<button type="button" data-lang="${c}" aria-pressed="${c === lang}">${t}</button>`).join(''); box.prepend(d); };
-document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-lang]'); if (!b) return; try { localStorage.setItem('kong-lang', b.dataset.lang); } catch (x) {} location.reload(); });
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-lang]'); if (!b) return; try { localStorage.setItem('kong-lang', b.dataset.lang); } catch (x) {} try { dispatchEvent(new CustomEvent('kong:ev', { detail: { ev: 'lang', label: b.dataset.lang } })); } catch (x) {} setTimeout(() => location.reload(), 120); });
 document.documentElement.lang = lang;
 window.KongI18n = { lang, t: s => (lang === 'ko' ? null : tr(String(s).trim())), apply: root => { sw(); walk(root); } };
 const start = () => { const app = document.getElementById('app'); if (!app) return; KongI18n.apply(app); new MutationObserver(ms => { sw(); if (lang === 'ko') return; ms.forEach(m => { if (m.type === 'attributes') return attrs(m.target); m.addedNodes.forEach(nd => { if (nd.nodeType === 1) walk(nd); else if (nd.nodeType === 3 && nd.parentElement) walk(nd.parentElement); }); }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ATTRS }); };
